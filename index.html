@@ -1,0 +1,1348 @@
+```html
+<!DOCTYPE html>
+<html lang="lo" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ບັນທຶກຂາຍໄອດີ & ແບ່ງກຳໄລຮ້ານ</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Noto Sans Lao & Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Lao"', '"Inter"', 'sans-serif'],
+                        mono: ['"Inter"', 'monospace']
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070B17',
+                            900: '#0C1124',
+                            800: '#141B34',
+                            700: '#1D2749'
+                        },
+                        gold: {
+                            400: '#F4CE74',
+                            500: '#E8B64C',
+                            600: '#C7942A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0C1124;
+            color: #F8FAFC;
+            font-family: 'Noto Sans Lao', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+            font-family: 'Inter', 'Noto Sans Lao', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0C1124;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1D2749;
+            border-radius: 9999px;
+        }
+        .glass-card {
+            background: linear-gradient(155deg, rgba(20, 27, 52, 0.96), rgba(14, 20, 40, 0.98));
+            border: 1px solid rgba(232, 182, 76, 0.16);
+            box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.5);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #E8B64C 0%, #C7942A 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-28 selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md border-b border-navy-700/80 px-4 py-3">
+        <div class="max-w-lg mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-navy-950 font-bold shadow-md">
+                    <i class="fa-solid fa-crown text-base"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-white leading-tight">ບັນທຶກຂາຍໄອດີ & ແບ່ງກຳໄລ</h1>
+                    <p class="text-[11px] text-gold-400/90">ບັນທຶກອັດຕະໂນມັດໃນເຄື່ອງ</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button onclick="copyWeeklySummary()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/35 text-gold-400 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy ສະຫຼຸບ</span>
+                </button>
+                <button onclick="switchTab('saveweb')" class="px-2.5 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-400 text-xs font-semibold flex items-center gap-1 transition active:scale-95" title="ບັນທຶກເປັນເວັບໃຊ້ຖາວອນ">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">ບັນທຶກເວັບ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+        <!-- Top 4-Card Summary Grid -->
+        <section aria-label="ສະຫຼຸບຍອດລວມ" class="grid grid-cols-2 gap-2.5">
+            <!-- Realized Net Profit -->
+            <div class="glass-card rounded-2xl p-3.5 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs text-emerald-300 font-medium">ກຳໄລລວມ (ນຳມາແບ່ງ)</span>
+                    <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-coins"></i>
+                    </span>
+                </div>
+                <div id="stat-profit" class="text-xl font-bold text-emerald-400 tabular-nums tracking-tight">0₭</div>
+                <div id="stat-margin" class="text-[11px] text-slate-400 mt-0.5 tabular-nums">ສະເລ່ຍ +0%</div>
+            </div>
+
+            <!-- Pending Stock Capital -->
+            <div class="glass-card rounded-2xl p-3.5 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs text-amber-300 font-medium">ທຶນຄ້າງສະຕັອກ</span>
+                    <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-box-open"></i>
+                    </span>
+                </div>
+                <div id="stat-pending" class="text-xl font-bold text-amber-400 tabular-nums tracking-tight">0₭</div>
+                <div id="stat-pending-count" class="text-[11px] text-slate-400 mt-0.5">0 ລາຍການລໍຖ້າຂາຍ</div>
+            </div>
+
+            <!-- Recovered Capital -->
+            <div class="bg-navy-800/90 border border-navy-700/80 rounded-2xl p-3">
+                <div class="text-[11px] text-slate-400 mb-0.5 flex items-center justify-between">
+                    <span>ທຶນທີ່ໄດ້ຄືນ (ຫ້າມແຕະ)</span>
+                    <i class="fa-solid fa-lock text-[10px] text-gold-400/70"></i>
+                </div>
+                <div id="stat-recovered" class="text-base font-bold text-gold-400 tabular-nums">0₭</div>
+            </div>
+
+            <!-- Total Sales Revenue -->
+            <div class="bg-navy-800/90 border border-navy-700/80 rounded-2xl p-3">
+                <div class="text-[11px] text-slate-400 mb-0.5">ຍອດຂາຍລວມທັງໝົດ</div>
+                <div id="stat-revenue" class="text-base font-bold text-white tabular-nums">0₭</div>
+            </div>
+        </section>
+
+        <!-- Sample Data Banner -->
+        <div id="sample-banner" class="hidden bg-gold-500/10 border border-gold-500/35 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="text-xs text-gold-400 leading-snug">
+                <i class="fa-solid fa-sparkles mr-1"></i> ຂໍ້ມູນຕົວຢ່າງຈາກບັນທຶກຂອງເຈົ້າ (ກົດລ້າງເພື່ອເລີ່ມຈົດໃໝ່)
+            </div>
+            <button onclick="clearSampleData()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-gold-500 text-navy-950 font-bold text-xs hover:bg-gold-400 transition active:scale-95">
+                ລ້າງຕົວຢ່າງ
+            </button>
+        </div>
+
+        <!-- 4-Tab Navigation Bar -->
+        <nav class="bg-navy-800 p-1 rounded-2xl border border-navy-700/80 grid grid-cols-4 gap-1">
+            <button id="tab-btn-pending" onclick="switchTab('pending')" class="py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+                <span>ຄ້າງສະຕັອກ</span>
+                <span id="badge-pending" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-300 tabular-nums">0</span>
+            </button>
+            <button id="tab-btn-sold" onclick="switchTab('sold')" class="py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+                <span>ຂາຍແລ້ວ</span>
+                <span id="badge-sold" class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 tabular-nums">0</span>
+            </button>
+            <button id="tab-btn-allocate" onclick="switchTab('allocate')" class="py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+                <i class="fa-solid fa-chart-pie text-xs"></i>
+                <span>ແບ່ງກຳໄລ</span>
+            </button>
+            <button id="tab-btn-saveweb" onclick="switchTab('saveweb')" class="py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+                <i class="fa-solid fa-floppy-disk text-xs"></i>
+                <span>ບັນທຶກເວັບ</span>
+            </button>
+        </nav>
+
+        <!-- TAB 1: PENDING STOCK (ຄ້າງສະຕັອກ) -->
+        <section id="view-pending" class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-bold text-slate-200">ຄ້າງສະຕັອກ (ລໍຖ້າຂາຍ)</h2>
+                <span class="text-[11px] text-amber-400">ຕົ້ນທຶນ ÷ ຈຳນວນ ອັດຕະໂນມັດ</span>
+            </div>
+            <div id="list-pending" class="space-y-2.5"></div>
+        </section>
+
+        <!-- TAB 2: SOLD ITEMS (ຂາຍອອກແລ້ວ) -->
+        <section id="view-sold" class="hidden space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-bold text-slate-200">ຂາຍອອກແລ້ວ (ປິດຍອດ)</h2>
+                <button onclick="confirmClearSold()" class="text-xs text-rose-400 hover:text-rose-300 font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-left"></i> ເລີ່ມອາທິດໃໝ່
+                </button>
+            </div>
+            <div id="list-sold" class="space-y-2.5"></div>
+        </section>
+
+        <!-- TAB 3: WEEKLY PROFIT SHARING (ແບ່ງກຳໄລປະຈຳອາທິດ) -->
+        <section id="view-allocate" class="hidden space-y-4">
+            <!-- Capital Separation Reminder Card -->
+            <div class="bg-navy-800/95 border border-gold-500/35 rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-gold-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved"></i> ທຶນທີ່ໄດ້ຄືນ (ຫ້າມແຕະ - ເກັບຊື້ສະຕັອກຕໍ່)
+                    </span>
+                    <span id="alloc-recovered-cap" class="text-sm font-bold text-white tabular-nums">0₭</span>
+                </div>
+                <div class="flex items-center justify-between border-t border-navy-700/80 pt-2">
+                    <span class="text-xs font-semibold text-emerald-300">ກຳໄລລວມທີ່ນຳມາແບ່ງ (100%)</span>
+                    <span id="alloc-total-profit" class="text-lg font-bold text-emerald-400 tabular-nums">0₭</span>
+                </div>
+            </div>
+
+            <!-- Partner Split Card -->
+            <div class="glass-card rounded-2xl p-4 space-y-4">
+                <div>
+                    <h2 class="text-base font-bold text-white">ເລືອກຮູບແບບການແບ່ງກຳໄລ</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">ແບ່ງສະເພາະສ່ວນ "ກຳໄລ" ເທົ່ານັ້ນ (ຫັກກອງກາງຮ້ານ 35% ກ່ອນ)</p>
+                </div>
+
+                <!-- 2 Quick Preset Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="preset-btn-2" onclick="applyPreset('2p')" class="p-3 rounded-xl border text-left transition active:scale-[0.98]">
+                        <div class="text-xs font-bold flex items-center justify-between">
+                            <span>ແບບ 2 ຄົນ (ຂ້ອຍ + ໝູ່)</span>
+                            <i class="fa-solid fa-user-group text-xs"></i>
+                        </div>
+                        <div class="text-[11px] mt-1 opacity-85 tabular-nums">ຮ້ານ 35% • ຂ້ອຍ 40% • ໝູ່ 25%</div>
+                    </button>
+
+                    <button id="preset-btn-3" onclick="applyPreset('3p')" class="p-3 rounded-xl border text-left transition active:scale-[0.98]">
+                        <div class="text-xs font-bold flex items-center justify-between">
+                            <span>ແບບ 3 ຄົນ (ຂ້ອຍ + 2 ໝູ່)</span>
+                            <i class="fa-solid fa-users text-xs"></i>
+                        </div>
+                        <div class="text-[11px] mt-1 opacity-85 tabular-nums">ຮ້ານ 35% • ຂ້ອຍ 35% • 15% • 15%</div>
+                    </button>
+                </div>
+
+                <!-- Editable Percentage Rows -->
+                <div class="space-y-2.5 pt-1">
+                    <!-- 1. Shop Reserve (35%) -->
+                    <div class="bg-navy-900/90 border border-gold-500/30 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-gold-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                                <span>ກອງກາງຮ້ານ (ທຶນໝຸນວຽນ/ຄ່າເຊົ່າ)</span>
+                            </div>
+                            <div id="amt-shop" class="text-base font-bold text-white tabular-nums mt-0.5">0₭</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <input type="number" id="pct-shop" min="0" max="100" value="35" oninput="onCustomPctChange()" class="w-14 bg-navy-800 border border-navy-600 rounded-lg px-2 py-1.5 text-right text-xs font-bold text-gold-400 tabular-nums focus:outline-none focus:border-gold-500">
+                            <span class="text-xs text-slate-400">%</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Me (Owner) -->
+                    <div class="bg-navy-900/90 border border-navy-700 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>ຂ້ອຍ (ເຈົ້າຂອງຮ້ານ)</span>
+                            </div>
+                            <div id="amt-me" class="text-base font-bold text-white tabular-nums mt-0.5">0₭</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <input type="number" id="pct-me" min="0" max="100" value="40" oninput="onCustomPctChange()" class="w-14 bg-navy-800 border border-navy-600 rounded-lg px-2 py-1.5 text-right text-xs font-bold text-emerald-400 tabular-nums focus:outline-none focus:border-emerald-400">
+                            <span class="text-xs text-slate-400">%</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Friend 1 -->
+                    <div class="bg-navy-900/90 border border-navy-700 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-sky-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                                <span>ໝູ່ 1</span>
+                            </div>
+                            <div id="amt-f1" class="text-base font-bold text-white tabular-nums mt-0.5">0₭</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <input type="number" id="pct-f1" min="0" max="100" value="25" oninput="onCustomPctChange()" class="w-14 bg-navy-800 border border-navy-600 rounded-lg px-2 py-1.5 text-right text-xs font-bold text-sky-400 tabular-nums focus:outline-none focus:border-sky-400">
+                            <span class="text-xs text-slate-400">%</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Friend 2 (Visible when 3p mode or pct > 0) -->
+                    <div id="row-f2" class="hidden bg-navy-900/90 border border-navy-700 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-purple-400 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                                <span>ໝູ່ 2</span>
+                            </div>
+                            <div id="amt-f2" class="text-base font-bold text-white tabular-nums mt-0.5">0₭</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <input type="number" id="pct-f2" min="0" max="100" value="0" oninput="onCustomPctChange()" class="w-14 bg-navy-800 border border-navy-600 rounded-lg px-2 py-1.5 text-right text-xs font-bold text-purple-400 tabular-nums focus:outline-none focus:border-purple-400">
+                            <span class="text-xs text-slate-400">%</span>
+                        </div>
+                    </div>
+
+                    <!-- Warning if sum != 100% -->
+                    <div id="pct-warning" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2 text-center font-medium">
+                        ຜົນລວມເປີເຊັນຕ້ອງເທົ່າກັບ 100% (ຕອນນີ້: <span id="pct-sum">100</span>%)
+                    </div>
+                </div>
+
+                <!-- Next Week Shop Capital Total -->
+                <div class="bg-gradient-to-r from-gold-500/15 to-amber-500/10 border border-gold-500/40 rounded-2xl p-3.5">
+                    <div class="text-xs text-gold-300 font-semibold">
+                        <i class="fa-solid fa-vault mr-1"></i> ເງິນກອງກາງຮ້ານລວມທຶນເດີມ (ພ້ອມຊື້ຮອບຕໍ່ໄປ)
+                    </div>
+                    <div id="next-week-capital" class="text-2xl font-bold text-white tabular-nums mt-0.5">0₭</div>
+                    <div class="text-[11px] text-slate-300 mt-1 tabular-nums">
+                        = ທຶນໄດ້ຄືນ (<span id="formula-recovered">0₭</span>) + ກອງກາງຮ້ານ 35% (<span id="formula-shop">0₭</span>)
+                    </div>
+                </div>
+
+                <!-- Action Buttons for Weekly Closing -->
+                <div class="space-y-2 pt-1">
+                    <button onclick="copyWeeklySummary()" class="w-full py-3 rounded-xl gold-gradient text-navy-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:brightness-105 transition active:scale-[0.98]">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>ປິດຍອດປະຈຳອາທິດ & Copy ບົດສະຫຼຸບສົ່ງໝູ່</span>
+                    </button>
+                    <button onclick="confirmClearSold()" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-rose-500/15 border border-navy-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>ເລີ່ມອາທິດໃໝ່ (ລ້າງລາຍການທີ່ຂາຍແລ້ວ ເກັບຄ້າງສະຕັອກໄວ້)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SAVE WEB APP PERMANENTLY & BACKUP (ບັນທຶກເປັນເວັບໃຊ້ຖາວອນ) -->
+        <section id="view-saveweb" class="hidden space-y-4">
+            <div class="glass-card rounded-2xl p-4 space-y-4">
+                <div class="border-b border-navy-700 pb-3">
+                    <h2 class="text-base font-bold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen-button"></i> ວິທີເອົາເວັບນີ້ໄປໃຊ້ຖາວອນໃນມືຖື
+                    </h2>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        ຂໍ້ມູນທຸກຢ່າງທີ່ເຈົ້າຈົດຈະຖືກບັນທຶກໄວ້ໃນເຄື່ອງຂອງເຈົ້າອັດຕະໂນມັດ. ຖ້າຢາກເປີດໃຊ້ງານຕະຫຼອດເວລາ ໃຫ້ເລືອກວິທີໃດໜຶ່ງລຸ່ມນີ້:
+                    </p>
+                </div>
+
+                <!-- Step 1: Download .html file -->
+                <div class="bg-navy-900/90 border border-gold-500/30 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="text-xs font-bold text-white">ວິທີທີ 1: ດາວໂຫຼດໄຟລ໌ເວັບ (.html) ເກັບໄວ້ໃນມືຖື</div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        ກົດດາວໂຫຼດໄຟລ໌ <code class="text-gold-400">id-shop-tracker.html</code> ແລ້ວເປີດຜ່ານ Chrome / Safari ຫຼື ແອັບ Acode ກໍໃຊ້ງານໄດ້ເລີຍ (ບໍ່ຕ້ອງງໍ້ເນັດກໍຈົດໄດ້!).
+                    </p>
+                    <button onclick="downloadFullHTML()" class="w-full py-3 rounded-xl gold-gradient text-navy-950 font-bold text-xs flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition">
+                        <i class="fa-solid fa-file-code"></i>
+                        <span>ດາວໂຫຼດໄຟລ໌ເວັບ (.html)</span>
+                    </button>
+                </div>
+
+                <!-- Step 2: Copy Full HTML Code -->
+                <div class="bg-navy-900/90 border border-navy-700 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="text-xs font-bold text-white">ວິທີທີ 2: Copy ໂຄ້ດ HTML ທັງໝົດ (ສຳລັບ GitHub Pages / ຝາກເວັບຟຣີ)</div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        ກ໋ອບປີ້ໂຄ້ດທັງໝົດໄປວາງໃນ GitHub Pages ຫຼື Netlify ເພື່ອສ້າງເປັນລິ້ງເວັບສ່ວນຕົວ ແລ້ວກົດ <strong>"Add to Home Screen"</strong> ໄວ້ໜ້າຈໍມືຖືຄືແອັບແທ້.
+                    </p>
+                    <button onclick="copyFullHTMLCode()" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-400 font-bold text-xs flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy ໂຄ້ດ HTML ທັງໝົດ</span>
+                    </button>
+                </div>
+
+                <!-- Step 3: Data Backup / Restore -->
+                <div class="bg-navy-900/90 border border-navy-700 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="text-xs font-bold text-white">ສຳຮອງຂໍ້ມູນຍອດຂາຍ (ກັນຫາຍເວລາປ່ຽນເຄື່ອງ)</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="exportJSON()" class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-download text-gold-400"></i>
+                            <span>Export ຂໍ້ມູນ</span>
+                        </button>
+                        <label class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-upload text-sky-400"></i>
+                            <span>Import ຂໍ້ມູນ</span>
+                            <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                    <button onclick="resetAllDataPrompt()" class="w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center justify-center gap-1.5 mt-1">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>ລ້າງຂໍ້ມູນທັງໝົດເລີ່ມໃໝ່</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Action Button (Add New Item) -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 w-full max-w-lg px-4 pointer-events-none">
+        <button onclick="openItemModal()" class="pointer-events-auto w-full py-3.5 px-5 rounded-2xl gold-gradient text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2 hover:brightness-105 transition active:scale-[0.98]">
+            <i class="fa-solid fa-plus text-base"></i>
+            <span>ເພີ່ມລາຍການໄອດີ</span>
+        </button>
+    </div>
+
+    <!-- MODAL 1: ADD / EDIT ITEM -->
+    <div id="item-modal" class="fixed inset-0 z-40 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-navy-800 border-t sm:border border-navy-700 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-navy-700 pb-3">
+                <h3 id="modal-title" class="text-base font-bold text-white">ເພີ່ມລາຍການໄອດີ</h3>
+                <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-navy-700 text-slate-300 flex items-center justify-center hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="item-form" onsubmit="saveItem(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-id">
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">ຊື່ໄອດີ / ປະເພດ *</label>
+                    <input type="text" id="input-name" required placeholder="ເຊັ່ນ: ໄກ່3-5, ໄກ່2ແດງ, ໄກ່6..." class="w-full bg-navy-900 border border-navy-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">ຈຳນວນສິນຄ້າ (ໄອດີ) *</label>
+                        <input type="number" id="input-qty" min="1" value="1" required oninput="updateFormPreview()" class="w-full bg-navy-900 border border-navy-600 rounded-xl px-3.5 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">ສະຖານະ</label>
+                        <select id="input-status" onchange="toggleSellFieldVisibility()" class="w-full bg-navy-900 border border-navy-600 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                            <option value="pending">ຄ້າງສະຕັອກ (ລໍຖ້າຂາຍ)</option>
+                            <option value="sold">ຂາຍອອກແລ້ວ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">ຕົ້ນທຶນລວມທັງໝົດ (₭) *</label>
+                    <input type="number" id="input-cost" min="0" step="1" required placeholder="ເຊັ່ນ: 129960" oninput="updateFormPreview()" class="w-full bg-navy-900 border border-navy-600 rounded-xl px-3.5 py-2.5 text-sm text-white tabular-nums placeholder-slate-500 focus:outline-none focus:border-gold-500">
+                    <div class="text-[11px] text-amber-400 mt-1 tabular-nums flex items-center justify-between">
+                        <span>ສະເລ່ຍຕົ້ນທຶນຕໍ່ 1 ໄອດີ (ທຶນ ÷ ຈຳນວນ):</span>
+                        <strong id="preview-unit-cost">0₭ / ໄອດີ</strong>
+                    </div>
+                </div>
+
+                <!-- Selling Price Section (Shown always as optional target, required if status = sold) -->
+                <div id="sell-price-group" class="space-y-2 pt-1 border-t border-navy-700/80">
+                    <div class="flex items-center justify-between">
+                        <label id="label-sell" class="block text-xs font-medium text-slate-300">ລາຄາຂາຍລວມ (₭) <span class="text-slate-500">(ໃສ່ຕອນຂາຍອອກກໍໄດ້)</span></label>
+                    </div>
+                    <input type="number" id="input-sell" min="0" step="1" placeholder="ເຊັ່ນ: 171000" oninput="updateFormPreview()" class="w-full bg-navy-900 border border-navy-600 rounded-xl px-3.5 py-2.5 text-sm text-white tabular-nums placeholder-slate-500 focus:outline-none focus:border-gold-500">
+                    
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>ຕັ້ງລາຄາຂາຍແນະນຳ:</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="applyMarkup(30)" class="px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-700 text-gold-400 font-semibold border border-gold-500/25">+30%</button>
+                            <button type="button" onclick="applyMarkup(35)" class="px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-700 text-gold-400 font-semibold border border-gold-500/25">+35%</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Profit Calculation Preview -->
+                <div class="bg-navy-950/90 border border-navy-700 rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] text-slate-400">ກຳໄລ (ລາຄາຂາຍ - ທຶນ)</div>
+                        <div id="preview-profit" class="text-sm font-bold text-emerald-400 tabular-nums">0₭</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[11px] text-slate-400">ກຳໄລຕໍ່ 1 ໄອດີ</div>
+                        <div id="preview-unit-profit" class="text-sm font-bold text-gold-400 tabular-nums">0₭</div>
+                    </div>
+                </div>
+
+                <div class="pt-1 flex gap-2.5">
+                    <button type="button" onclick="closeItemModal()" class="flex-1 py-3 rounded-xl bg-navy-700 text-slate-300 font-semibold text-sm hover:bg-navy-600 transition">ຍົກເລີກ</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl gold-gradient text-navy-950 font-bold text-sm hover:brightness-105 transition">ບັນທຶກ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: MARK AS SOLD (ປິດຍອດຂາຍ) -->
+    <div id="sell-modal" class="fixed inset-0 z-40 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-800 border border-navy-700 w-full max-w-sm rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-emerald-400 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> ປິດຍອດຂາຍໄອດີ
+                </h3>
+                <button onclick="closeSellModal()" class="w-8 h-8 rounded-full bg-navy-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-navy-900 rounded-2xl p-3 space-y-1">
+                <div id="sell-item-name" class="text-sm font-bold text-white">ຊື່ໄອດີ</div>
+                <div class="flex items-center justify-between text-xs text-slate-400 tabular-nums">
+                    <span>ທຶນລວມ: <strong id="sell-item-cost" class="text-amber-400">0₭</strong></span>
+                    <span id="sell-item-unit-cost">0₭ / ໄອດີ</span>
+                </div>
+            </div>
+
+            <!-- Input Mode Toggle: Total Price vs Per-Unit Price -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-medium text-slate-300">ລາຄາຂາຍລວມທີ່ໄດ້ຮັບ (₭) *</label>
+                    <button type="button" onclick="fillUnitSellHelper()" id="btn-unit-helper" class="text-[11px] text-gold-400 underline">
+                        ຄິດໄລ່ຈາກລາຄາຕໍ່ໂຕ
+                    </button>
+                </div>
+                <input type="number" id="sell-final-price" min="0" step="1" oninput="updateSellModalPreview()" class="w-full bg-navy-900 border border-emerald-500/50 rounded-xl px-3.5 py-3 text-base font-bold text-white tabular-nums focus:outline-none focus:border-emerald-400">
+                
+                <!-- Optional Per-Unit Calculator Box -->
+                <div id="unit-sell-box" class="hidden bg-navy-950/80 border border-navy-700 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <span class="text-[11px] text-slate-400">ຂາຍໂຕລະ (₭):</span>
+                    <input type="number" id="sell-unit-input" placeholder="ລາຄາຕໍ່ 1 ໄອດີ" oninput="calcTotalFromUnitSell()" class="w-32 bg-navy-800 border border-navy-600 rounded-lg px-2.5 py-1 text-right text-xs font-bold text-gold-400 tabular-nums">
+                </div>
+            </div>
+
+            <div class="bg-navy-950/70 rounded-xl p-3 flex items-center justify-between text-xs">
+                <span class="text-slate-400">ກຳໄລທີ່ຈະນຳໄປແບ່ງ:</span>
+                <span id="sell-modal-profit" class="text-sm font-bold text-emerald-400 tabular-nums">0₭ (+0%)</span>
+            </div>
+
+            <div class="flex gap-2.5 pt-1">
+                <button onclick="closeSellModal()" class="flex-1 py-2.5 rounded-xl bg-navy-700 text-slate-300 font-semibold text-sm">ຍົກເລີກ</button>
+                <button onclick="confirmMarkSold()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-sm transition">ຢືນຢັນຂາຍແລ້ວ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-800 border border-navy-700 w-full max-w-xs rounded-3xl p-5 space-y-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h4 id="confirm-title" class="text-base font-bold text-white">ຢືນຢັນການດຳເນີນການ</h4>
+                <p id="confirm-desc" class="text-xs text-slate-400 mt-1 leading-relaxed">ທ່ານແນ່ໃຈບໍ່?</p>
+            </div>
+            <div class="flex gap-2.5">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-navy-700 text-slate-300 font-semibold text-xs">ຍົກເລີກ</button>
+                <button id="confirm-action-btn" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs">ຢືນຢັນ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // STATE & STORAGE CONFIGURATION
+        // ==========================================
+        const STORAGE_KEY = 'lao_id_shop_items_v2';
+        const CONFIG_KEY = 'lao_id_shop_config_v2';
+
+        let items = [];
+        let config = {
+            isSampleData: false,
+            mode: '2p', // '2p' or '3p'
+            pctShop: 35,
+            pctMe: 40,
+            pctF1: 25,
+            pctF2: 0
+        };
+        let currentTab = 'pending';
+        let activeSellItemId = null;
+        let confirmCallback = null;
+
+        // Pre-loaded sample items matching user's exact notebook
+        const SAMPLE_ITEMS = [
+            {
+                id: 'sample-1',
+                name: 'ໄກ່3-5',
+                qty: 9,
+                cost: 129960,
+                sell: 171000,
+                status: 'sold',
+                date: 'ອາທິດນີ້'
+            },
+            {
+                id: 'sample-2',
+                name: 'ໄກ່6',
+                qty: 4,
+                cost: 95760,
+                sell: 156000,
+                status: 'sold',
+                date: 'ອາທິດນີ້'
+            },
+            {
+                id: 'sample-3',
+                name: 'ໄກ່2ແດງ',
+                qty: 1,
+                cost: 177840,
+                sell: 0,
+                status: 'pending',
+                date: 'ຫາກໍຊື້ເຂົ້າ'
+            },
+            {
+                id: 'sample-4',
+                name: 'ໄກ່3ແດງ',
+                qty: 1,
+                cost: 37240,
+                sell: 0,
+                status: 'pending',
+                date: 'ຫາກໍຊື້ເຂົ້າ'
+            }
+        ];
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            switchTab('pending');
+            renderAll();
+        });
+
+        function loadData() {
+            try {
+                const savedItems = localStorage.getItem(STORAGE_KEY);
+                const savedConfig = localStorage.getItem(CONFIG_KEY);
+
+                if (savedConfig) {
+                    config = { ...config, ...JSON.parse(savedConfig) };
+                }
+
+                if (savedItems !== null) {
+                    items = JSON.parse(savedItems);
+                } else {
+                    items = JSON.parse(JSON.stringify(SAMPLE_ITEMS));
+                    config.isSampleData = true;
+                    saveData();
+                }
+
+                syncAllocationInputs();
+            } catch (e) {
+                console.error('Storage error:', e);
+                items = [];
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+            } catch (e) {
+                showToast('ບໍ່ສາມາດບັນທຶກຂໍ້ມູນລົງເຄື່ອງໄດ້', 'error');
+            }
+        }
+
+        // ==========================================
+        // FORMATTING HELPERS
+        // ==========================================
+        function formatKip(num) {
+            const val = Math.round(Number(num) || 0);
+            return val.toLocaleString('en-US') + '₭';
+        }
+
+        function calcMarkup(cost, sell) {
+            if (!cost || cost <= 0 || !sell || sell <= 0) return 0;
+            return (((sell - cost) / cost) * 100).toFixed(1);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-rose-600 text-white'
+                : 'bg-navy-800 border border-gold-500/45 text-white';
+            const icon = type === 'error'
+                ? '<i class="fa-solid fa-circle-exclamation text-rose-200"></i>'
+                : '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2.5 transition-all duration-300`;
+            toast.innerHTML = `${icon}<span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // ==========================================
+        // RENDER ENGINE
+        // ==========================================
+        function renderAll() {
+            const pendingItems = items.filter(i => i.status === 'pending');
+            const soldItems = items.filter(i => i.status === 'sold');
+
+            const totalRevenue = soldItems.reduce((sum, i) => sum + (Number(i.sell) || 0), 0);
+            const recoveredCapital = soldItems.reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
+            const netProfit = totalRevenue - recoveredCapital;
+            const pendingCapital = pendingItems.reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
+            const avgMarkup = recoveredCapital > 0 ? ((netProfit / recoveredCapital) * 100).toFixed(1) : 0;
+
+            // Update Dashboard Cards
+            document.getElementById('stat-profit').textContent = formatKip(netProfit);
+            document.getElementById('stat-margin').textContent = `ສະເລ່ຍ +${avgMarkup}% ຈາກທຶນ`;
+            document.getElementById('stat-pending').textContent = formatKip(pendingCapital);
+            document.getElementById('stat-pending-count').textContent = `${pendingItems.length} ລາຍການລໍຖ້າຂາຍ`;
+            document.getElementById('stat-recovered').textContent = formatKip(recoveredCapital);
+            document.getElementById('stat-revenue').textContent = formatKip(totalRevenue);
+
+            // Update Badges
+            document.getElementById('badge-pending').textContent = pendingItems.length;
+            document.getElementById('badge-sold').textContent = soldItems.length;
+
+            // Sample Banner
+            const banner = document.getElementById('sample-banner');
+            if (config.isSampleData && items.length > 0) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            renderPendingList(pendingItems);
+            renderSoldList(soldItems);
+            renderAllocation(netProfit, recoveredCapital);
+        }
+
+        function renderPendingList(list) {
+            const container = document.getElementById('list-pending');
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-navy-800/40 border border-dashed border-navy-700 rounded-2xl p-8 text-center space-y-2">
+                        <div class="w-10 h-10 rounded-full bg-navy-800 text-slate-500 flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <p class="text-xs text-slate-400">ບໍ່ມີໄອດີຄ້າງສະຕັອກ ກົດປຸ່ມ "ເພີ່ມລາຍການໄອດີ" ດ້ານລຸ່ມໄດ້ເລີຍ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const qty = Math.max(1, Number(item.qty) || 1);
+                const unitCost = Math.round(item.cost / qty);
+                return `
+                    <div class="glass-card rounded-2xl p-3.5 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-white">${escapeHTML(item.name)}</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-navy-700 text-gold-400 text-[11px] font-semibold tabular-nums">${qty} ໄອດີ</span>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHTML(item.date || 'ລໍຖ້າຂາຍ')}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openItemModal('${item.id}')" class="w-8 h-8 rounded-xl bg-navy-900 hover:bg-navy-700 text-slate-300 flex items-center justify-center text-xs transition" title="ແກ້ໄຂ">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button onclick="deleteItemPrompt('${item.id}')" class="w-8 h-8 rounded-xl bg-navy-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center text-xs transition" title="ລຶບ">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 bg-navy-950/65 rounded-xl p-2.5 text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">ທຶນລວມທີ່ຄ້າງຢູ່</span>
+                                <span class="font-bold text-amber-400 tabular-nums">${formatKip(item.cost)}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">ສະເລ່ຍຕໍ່ 1 ໄອດີ (ທຶນ÷ຈຳນວນ)</span>
+                                <span class="font-bold text-slate-200 tabular-nums">${formatKip(unitCost)}</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openSellModal('${item.id}')" class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-navy-950 border border-emerald-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                            <i class="fa-solid fa-check"></i>
+                            <span>ຂາຍອອກແລ້ວ (ປິດຍອດ)</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSoldList(list) {
+            const container = document.getElementById('list-sold');
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-navy-800/40 border border-dashed border-navy-700 rounded-2xl p-8 text-center space-y-2">
+                        <div class="w-10 h-10 rounded-full bg-navy-800 text-slate-500 flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <p class="text-xs text-slate-400">ຍັງບໍ່ມີລາຍການທີ່ຂາຍອອກໃນອາທິດນີ້</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const qty = Math.max(1, Number(item.qty) || 1);
+                const profit = (item.sell || 0) - item.cost;
+                const unitCost = Math.round(item.cost / qty);
+                const unitSell = Math.round((item.sell || 0) / qty);
+                return `
+                    <div class="bg-navy-800/90 border border-emerald-500/25 rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-white">${escapeHTML(item.name)}</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold tabular-nums">${qty} ໄອດີ</span>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-0.5 tabular-nums">
+                                    ${escapeHTML(item.date || 'ຂາຍແລ້ວ')} • ສະເລ່ຍທຶນ ${formatKip(unitCost)} / ຂາຍ ${formatKip(unitSell)}
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-bold text-emerald-400 tabular-nums">+${formatKip(profit)}</div>
+                                <div class="text-[10px] text-slate-400">ກຳໄລສຸດທິ</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-navy-700/80 text-xs">
+                            <div class="flex gap-3 tabular-nums">
+                                <span class="text-slate-400">ທຶນ: <strong class="text-slate-200">${formatKip(item.cost)}</strong></span>
+                                <span class="text-slate-400">ຂາຍລວມ: <strong class="text-gold-400">${formatKip(item.sell)}</strong></span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="moveBackToPending('${item.id}')" class="px-2 py-1 rounded-lg bg-navy-900 text-slate-400 hover:text-amber-400 text-[11px]" title="ຍ້າຍກັບໄປຄ້າງສະຕັອກ">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                </button>
+                                <button onclick="deleteItemPrompt('${item.id}')" class="px-2 py-1 rounded-lg bg-navy-900 text-slate-400 hover:text-rose-400 text-[11px]" title="ລຶບ">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // WEEKLY PROFIT ALLOCATION (35% SHOP + PARTNERS)
+        // ==========================================
+        function applyPreset(mode) {
+            config.mode = mode;
+            if (mode === '2p') {
+                config.pctShop = 35;
+                config.pctMe = 40;
+                config.pctF1 = 25;
+                config.pctF2 = 0;
+            } else if (mode === '3p') {
+                config.pctShop = 35;
+                config.pctMe = 35;
+                config.pctF1 = 15;
+                config.pctF2 = 15;
+            }
+            syncAllocationInputs();
+            saveData();
+            renderAll();
+        }
+
+        function syncAllocationInputs() {
+            document.getElementById('pct-shop').value = config.pctShop;
+            document.getElementById('pct-me').value = config.pctMe;
+            document.getElementById('pct-f1').value = config.pctF1;
+            document.getElementById('pct-f2').value = config.pctF2;
+
+            const btn2 = document.getElementById('preset-btn-2');
+            const btn3 = document.getElementById('preset-btn-3');
+            const rowF2 = document.getElementById('row-f2');
+
+            if (config.mode === '3p' || Number(config.pctF2) > 0) {
+                rowF2.classList.remove('hidden');
+            } else {
+                rowF2.classList.add('hidden');
+            }
+
+            if (config.mode === '2p') {
+                btn2.className = 'p-3 rounded-xl border border-gold-500 bg-gold-500/15 text-gold-400 text-left transition';
+                btn3.className = 'p-3 rounded-xl border border-navy-700 bg-navy-900/70 text-slate-400 text-left transition hover:border-navy-600';
+            } else {
+                btn3.className = 'p-3 rounded-xl border border-gold-500 bg-gold-500/15 text-gold-400 text-left transition';
+                btn2.className = 'p-3 rounded-xl border border-navy-700 bg-navy-900/70 text-slate-400 text-left transition hover:border-navy-600';
+            }
+        }
+
+        function onCustomPctChange() {
+            config.pctShop = Number(document.getElementById('pct-shop').value) || 0;
+            config.pctMe = Number(document.getElementById('pct-me').value) || 0;
+            config.pctF1 = Number(document.getElementById('pct-f1').value) || 0;
+            config.pctF2 = Number(document.getElementById('pct-f2').value) || 0;
+            saveData();
+            renderAll();
+        }
+
+        function renderAllocation(netProfit, recoveredCapital) {
+            const pShop = Number(config.pctShop) || 0;
+            const pMe = Number(config.pctMe) || 0;
+            const pF1 = Number(config.pctF1) || 0;
+            const pF2 = Number(config.pctF2) || 0;
+            const sum = pShop + pMe + pF1 + pF2;
+
+            const warningEl = document.getElementById('pct-warning');
+            if (sum !== 100) {
+                warningEl.classList.remove('hidden');
+                document.getElementById('pct-sum').textContent = sum;
+            } else {
+                warningEl.classList.add('hidden');
+            }
+
+            const safeProfit = Math.max(0, netProfit);
+            const amtShop = Math.round(safeProfit * (pShop / 100));
+            const amtMe = Math.round(safeProfit * (pMe / 100));
+            const amtF1 = Math.round(safeProfit * (pF1 / 100));
+            const amtF2 = (config.mode === '3p' || pF2 > 0)
+                ? Math.max(0, safeProfit - amtShop - amtMe - amtF1)
+                : 0;
+
+            document.getElementById('alloc-recovered-cap').textContent = formatKip(recoveredCapital);
+            document.getElementById('alloc-total-profit').textContent = formatKip(safeProfit);
+
+            document.getElementById('amt-shop').textContent = formatKip(amtShop);
+            document.getElementById('amt-me').textContent = formatKip(amtMe);
+            document.getElementById('amt-f1').textContent = formatKip(amtF1);
+            document.getElementById('amt-f2').textContent = formatKip(amtF2);
+
+            const nextWeekCapital = recoveredCapital + amtShop;
+            document.getElementById('next-week-capital').textContent = formatKip(nextWeekCapital);
+            document.getElementById('formula-recovered').textContent = formatKip(recoveredCapital);
+            document.getElementById('formula-shop').textContent = formatKip(amtShop);
+        }
+
+        // ==========================================
+        // NAVIGATION & MODALS
+        // ==========================================
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabs = ['pending', 'sold', 'allocate', 'saveweb'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const view = document.getElementById(`view-${t}`);
+                if (t === tab) {
+                    btn.className = 'py-2 px-1 rounded-xl text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 bg-navy-700 text-gold-400 shadow-sm transition';
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = 'py-2 px-1 rounded-xl text-[11px] font-medium flex flex-col sm:flex-row items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition';
+                    view.classList.add('hidden');
+                }
+            });
+        }
+
+        function openItemModal(editId = null) {
+            const modal = document.getElementById('item-modal');
+            const title = document.getElementById('modal-title');
+            document.getElementById('item-form').reset();
+
+            if (editId) {
+                const item = items.find(i => i.id === editId);
+                if (!item) return;
+                title.textContent = 'ແກ້ໄຂລາຍການໄອດີ';
+                document.getElementById('edit-id').value = item.id;
+                document.getElementById('input-name').value = item.name;
+                document.getElementById('input-qty').value = item.qty || 1;
+                document.getElementById('input-status').value = item.status;
+                document.getElementById('input-cost').value = item.cost;
+                document.getElementById('input-sell').value = item.sell || '';
+            } else {
+                title.textContent = 'ເພີ່ມລາຍການໄອດີໃໝ່';
+                document.getElementById('edit-id').value = '';
+                document.getElementById('input-status').value = currentTab === 'sold' ? 'sold' : 'pending';
+            }
+
+            toggleSellFieldVisibility();
+            updateFormPreview();
+            modal.classList.remove('hidden');
+        }
+
+        function closeItemModal() {
+            document.getElementById('item-modal').classList.add('hidden');
+        }
+
+        function toggleSellFieldVisibility() {
+            const status = document.getElementById('input-status').value;
+            const sellInput = document.getElementById('input-sell');
+            const labelSell = document.getElementById('label-sell');
+            if (status === 'sold') {
+                sellInput.required = true;
+                labelSell.innerHTML = 'ລາຄາຂາຍລວມ (₭) <span class="text-rose-400">*</span>';
+            } else {
+                sellInput.required = false;
+                labelSell.innerHTML = 'ລາຄາຂາຍລວມ (₭) <span class="text-slate-500">(ໃສ່ຕອນຂາຍອອກກໍໄດ້)</span>';
+            }
+            updateFormPreview();
+        }
+
+        function applyMarkup(pct) {
+            const cost = Number(document.getElementById('input-cost').value) || 0;
+            if (cost <= 0) {
+                showToast('ກະລຸນາໃສ່ຕົ້ນທຶນລວມກ່ອນ', 'error');
+                return;
+            }
+            document.getElementById('input-sell').value = Math.round(cost * (1 + pct / 100));
+            updateFormPreview();
+        }
+
+        function updateFormPreview() {
+            const qty = Math.max(1, Number(document.getElementById('input-qty').value) || 1);
+            const cost = Number(document.getElementById('input-cost').value) || 0;
+            const sell = Number(document.getElementById('input-sell').value) || 0;
+
+            const unitCost = Math.round(cost / qty);
+            document.getElementById('preview-unit-cost').textContent = `${formatKip(unitCost)} / ໄອດີ`;
+
+            const profit = sell > 0 ? (sell - cost) : 0;
+            const unitProfit = sell > 0 ? Math.round(profit / qty) : 0;
+
+            const profitEl = document.getElementById('preview-profit');
+            profitEl.textContent = (profit >= 0 ? '+' : '') + formatKip(profit);
+            profitEl.className = `text-sm font-bold tabular-nums ${profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('preview-unit-profit').textContent = (unitProfit >= 0 ? '+' : '') + formatKip(unitProfit);
+        }
+
+        function saveItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const name = document.getElementById('input-name').value.trim();
+            const qty = Math.max(1, Number(document.getElementById('input-qty').value) || 1);
+            const status = document.getElementById('input-status').value;
+            const cost = Math.max(0, Number(document.getElementById('input-cost').value) || 0);
+            const sell = Math.max(0, Number(document.getElementById('input-sell').value) || 0);
+
+            if (!name) return;
+
+            const todayStr = new Date().toLocaleDateString('lo-LA', { day: 'numeric', month: 'short' });
+
+            if (editId) {
+                const idx = items.findIndex(i => i.id === editId);
+                if (idx !== -1) {
+                    items[idx] = { ...items[idx], name, qty, status, cost, sell };
+                    showToast('ອັບເດດລາຍການສຳເລັດ');
+                }
+            } else {
+                items.unshift({
+                    id: 'id-' + Date.now(),
+                    name,
+                    qty,
+                    status,
+                    cost,
+                    sell,
+                    date: todayStr
+                });
+                showToast('ບັນທຶກລາຍການສຳເລັດ');
+            }
+
+            config.isSampleData = false;
+            saveData();
+            closeItemModal();
+            switchTab(status);
+            renderAll();
+        }
+
+        // ==========================================
+        // MARK SOLD MODAL LOGIC
+        // ==========================================
+        function openSellModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            activeSellItemId = id;
+            const qty = Math.max(1, Number(item.qty) || 1);
+            const unitCost = Math.round(item.cost / qty);
+
+            document.getElementById('sell-item-name').textContent = `${item.name} (${qty} ໄອດີ)`;
+            document.getElementById('sell-item-cost').textContent = formatKip(item.cost);
+            document.getElementById('sell-item-unit-cost').textContent = `ທຶນ ${formatKip(unitCost)} / ໄອດີ`;
+            document.getElementById('sell-final-price').value = item.sell > 0 ? item.sell : '';
+            document.getElementById('unit-sell-box').classList.add('hidden');
+            document.getElementById('sell-unit-input').value = '';
+
+            updateSellModalPreview();
+            document.getElementById('sell-modal').classList.remove('hidden');
+        }
+
+        function closeSellModal() {
+            document.getElementById('sell-modal').classList.add('hidden');
+            activeSellItemId = null;
+        }
+
+        function fillUnitSellHelper() {
+            const box = document.getElementById('unit-sell-box');
+            box.classList.toggle('hidden');
+        }
+
+        function calcTotalFromUnitSell() {
+            const item = items.find(i => i.id === activeSellItemId);
+            if (!item) return;
+            const qty = Math.max(1, Number(item.qty) || 1);
+            const unitPrice = Number(document.getElementById('sell-unit-input').value) || 0;
+            document.getElementById('sell-final-price').value = unitPrice * qty;
+            updateSellModalPreview();
+        }
+
+        function updateSellModalPreview() {
+            const item = items.find(i => i.id === activeSellItemId);
+            if (!item) return;
+            const finalSell = Number(document.getElementById('sell-final-price').value) || 0;
+            const profit = finalSell - item.cost;
+            const markup = calcMarkup(item.cost, finalSell);
+
+            const el = document.getElementById('sell-modal-profit');
+            el.textContent = `${profit >= 0 ? '+' : ''}${formatKip(profit)} (${markup}%)`;
+            el.className = `text-sm font-bold tabular-nums ${profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        }
+
+        function confirmMarkSold() {
+            if (!activeSellItemId) return;
+            const idx = items.findIndex(i => i.id === activeSellItemId);
+            if (idx === -1) return;
+
+            const finalSell = Math.max(0, Number(document.getElementById('sell-final-price').value) || 0);
+            if (finalSell <= 0) {
+                showToast('ກະລຸນາໃສ່ລາຄາທີ່ຂາຍໄດ້', 'error');
+                return;
+            }
+            const todayStr = new Date().toLocaleDateString('lo-LA', { day: 'numeric', month: 'short' });
+
+            items[idx].status = 'sold';
+            items[idx].sell = finalSell;
+            items[idx].date = `ຂາຍ ${todayStr}`;
+            config.isSampleData = false;
+
+            saveData();
+            closeSellModal();
+            renderAll();
+            showToast('ປິດຍອດຂາຍແລ້ວ! ບວກກຳໄລເຂົ້າລະບົບແລ້ວ');
+        }
+
+        function moveBackToPending(id) {
+            const idx = items.findIndex(i => i.id === id);
+            if (idx === -1) return;
+            items[idx].status = 'pending';
+            items[idx].date = 'ຍ້າຍກັບຄືນ';
+            saveData();
+            renderAll();
+            showToast('ຍ້າຍກັບໄປຄ້າງສະຕັອກແລ້ວ');
+        }
+
+        // ==========================================
+        // CONFIRMATION DIALOGS & ACTIONS
+        // ==========================================
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-action-btn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirmModal();
+        });
+
+        function deleteItemPrompt(id) {
+            openConfirmModal(
+                'ລຶບລາຍການນີ້?',
+                'ຂໍ້ມູນລາຍການນີ້ຈະຖືກລຶບອອກຖາວອນ',
+                () => {
+                    items = items.filter(i => i.id !== id);
+                    saveData();
+                    renderAll();
+                    showToast('ລຶບລາຍການແລ້ວ');
+                }
+            );
+        }
+
+        function clearSampleData() {
+            items = [];
+            config.isSampleData = false;
+            saveData();
+            renderAll();
+            showToast('ລ້າງຕົວຢ່າງແລ້ວ ເລີ່ມບັນທຶກຂອງເຈົ້າໄດ້ເລີຍ!');
+        }
+
+        function confirmClearSold() {
+            const soldCount = items.filter(i => i.status === 'sold').length;
+            if (soldCount === 0) {
+                showToast('ບໍ່ມີລາຍການຂາຍໃຫ້ລ້າງ', 'error');
+                return;
+            }
+            openConfirmModal(
+                'ເລີ່ມອາທິດໃໝ່?',
+                'ລາຍການທີ່ "ຂາຍອອກແລ້ວ" ຈະຖືກລ້າງເພື່ອເລີ່ມຮອບໃໝ່ (ລາຍການຄ້າງສະຕັອກຈະຍັງຢູ່ຄືເກົ່າ)',
+                () => {
+                    items = items.filter(i => i.status !== 'sold');
+                    saveData();
+                    renderAll();
+                    showToast('ເລີ່ມອາທິດໃໝ່ສຳເລັດ!');
+                }
+            );
+        }
+
+        function resetAllDataPrompt() {
+            openConfirmModal(
+                'ລ້າງຂໍ້ມູນທັງໝົດ?',
+                'ທັງລາຍການຂາຍແລ້ວ ແລະ ຄ້າງສະຕັອກຈະຖືກລຶບທັງໝົດ',
+                () => {
+                    items = [];
+                    config.isSampleData = false;
+                    saveData();
+                    renderAll();
+                    showToast('ລ້າງຂໍ້ມູນທັງໝົດແລ້ວ');
+                }
+            );
+        }
+
+        // ==========================================
+        // COPY SUMMARY & SAVE WEB APP (.HTML / SOURCE)
+        // ==========================================
+        function copyToClipboardSafe(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('ບໍ່ສາມາດກ໋ອບປີ້ໄດ້', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyWeeklySummary() {
+            const pendingItems = items.filter(i => i.status === 'pending');
+            const soldItems = items.filter(i => i.status === 'sold');
+
+            const totalRevenue = soldItems.reduce((sum, i) => sum + (Number(i.sell) || 0), 0);
+            const recoveredCapital = soldItems.reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
+            const netProfit = Math.max(0, totalRevenue - recoveredCapital);
+            const pendingCapital = pendingItems.reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
+
+            const amtShop = Math.round(netProfit * (config.pctShop / 100));
+            const amtMe = Math.round(netProfit * (config.pctMe / 100));
+            const amtF1 = Math.round(netProfit * (config.pctF1 / 100));
+            const amtF2 = (config.mode === '3p' || config.pctF2 > 0)
+                ? Math.max(0, netProfit - amtShop - amtMe - amtF1)
+                : 0;
+
+            let text = `📊 ສະຫຼຸບຍອດປະຈຳອາທິດ (ຮ້ານຂາຍໄອດີ)\n`;
+            text += `━━━━━━━━━━━━━━\n`;
+            text += `✅ ຂາຍອອກແລ້ວ (${soldItems.length} ລາຍການ):\n`;
+            soldItems.forEach(i => {
+                const p = (i.sell || 0) - i.cost;
+                text += `• ${i.name} (${i.qty} ໄອດີ): ຂາຍ ${formatKip(i.sell)} (ກຳໄລ +${formatKip(p)})\n`;
+            });
+            text += `\n📦 ຄ້າງສະຕັອກ (${pendingItems.length} ລາຍການ):\n`;
+            pendingItems.forEach(i => {
+                text += `• ${i.name} (${i.qty} ໄອດີ): ທຶນ ${formatKip(i.cost)}\n`;
+            });
+            text += `━━━━━━━━━━━━━━\n`;
+            text += `💰 ຍອດຂາຍລວມ: ${formatKip(totalRevenue)}\n`;
+            text += `🔒 ທຶນທີ່ໄດ້ຄືນ (ຫ້າມແຕະ): ${formatKip(recoveredCapital)}\n`;
+            text += `📈 ກຳໄລລວມທີ່ນຳມາແບ່ງ: ${formatKip(netProfit)}\n`;
+            text += `⏳ ທຶນຄ້າງສະຕັອກ: ${formatKip(pendingCapital)}\n`;
+            text += `━━━━━━━━━━━━━━\n`;
+            text += `🤝 ແບ່ງກຳໄລ (${config.mode === '3p' ? 'ແບບ 3 ຄົນ' : 'ແບບ 2 ຄົນ'}):\n`;
+            text += `• ກອງກາງຮ້ານ (${config.pctShop}%): ${formatKip(amtShop)}\n`;
+            text += `• ຂ້ອຍ (${config.pctMe}%): ${formatKip(amtMe)}\n`;
+            text += `• ໝູ່ 1 (${config.pctF1}%): ${formatKip(amtF1)}\n`;
+            if (config.mode === '3p' || config.pctF2 > 0) {
+                text += `• ໝູ່ 2 (${config.pctF2}%): ${formatKip(amtF2)}\n`;
+            }
+            text += `👉 ທຶນພ້ອມຊື້ຮອບຕໍ່ໄປ: ${formatKip(recoveredCapital + amtShop)}`;
+
+            copyToClipboardSafe(text, 'ກ໋ອບປີ້ບົດສະຫຼຸບແລ້ວ! ວາງສົ່ງໃນແຊັດໃຫ້ໝູ່ໄດ້ເລີຍ');
+        }
+
+        function getCleanHTMLSource() {
+            return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        }
+
+        function downloadFullHTML() {
+            const htmlContent = getCleanHTMLSource();
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'id-shop-tracker.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('ດາວໂຫຼດໄຟລ໌ id-shop-tracker.html ສຳເລັດ!');
+        }
+
+        function copyFullHTMLCode() {
+            const htmlContent = getCleanHTMLSource();
+            copyToClipboardSafe(htmlContent, 'ກ໋ອບປີ້ໂຄ້ດ HTML ທັງໝົດແລ້ວ! ເອົາໄປວາງໃນ Acode ຫຼື GitHub Pages ໄດ້ເລີຍ');
+        }
+
+        function exportJSON() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                config,
+                items
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `id-shop-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('ດາວໂຫຼດໄຟລ໌ສຳຮອງຂໍ້ມູນສຳເລັດ');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.items)) {
+                        items = parsed.items;
+                        if (parsed.config) config = { ...config, ...parsed.config };
+                        config.isSampleData = false;
+                        syncAllocationInputs();
+                        saveData();
+                        renderAll();
+                        showToast('ນຳເຂົ້າຂໍ້ມູນສຳເລັດ');
+                    } else {
+                        showToast('ຮູບແບບໄຟລ໌ບໍ່ຖືກຕ້ອງ', 'error');
+                    }
+                } catch (err) {
+                    showToast('ອ່ານໄຟລ໌ບໍ່ສຳເລັດ', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
+```
