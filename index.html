@@ -2,1285 +2,767 @@
 <html lang="lo">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ບັນທຶກຂາຍໄອດີ & ແບ່ງກຳໄລຮ້ານ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #0C1124;
-      --bg-deep: #070B17;
-      --bg-card: #131B36;
-      --bg-card-elevated: #1A2447;
-      --bg-input: #0F162D;
-      --gold: #E8B64C;
-      --gold-bright: #F7CD6B;
-      --gold-soft: rgba(232, 182, 76, 0.14);
-      --gold-border: rgba(232, 182, 76, 0.28);
-      --text-primary: #F8FAFC;
-      --text-secondary: #B8C4E0;
-      --text-muted: #7F8EAD;
-      --green: #22C55E;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --blue: #38BDF8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
-      --red: #F87171;
-      --red-soft: rgba(248, 113, 113, 0.14);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --radius-lg: 20px;
-      --radius-md: 15px;
-      --radius-sm: 12px;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #0b1020;
+      --card: #121a33;
+      --card-2: #192447;
+      --gold: #f0be4d;
+      --gold-soft: rgba(240, 190, 77, 0.14);
+      --text: #f5f7ff;
+      --muted: #a4b0d3;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --border: rgba(240, 190, 77, 0.24);
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; font-family: "Noto Sans Lao", system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: "Noto Sans Lao", "Inter", system-ui, -apple-system, sans-serif;
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--text-primary);
-      background:
-        radial-gradient(circle at top center, rgba(232, 182, 76, 0.08), transparent 46%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-main) 28%, var(--bg-main) 100%);
-      padding-bottom: 72px;
-      overflow-x: hidden;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-      font-family: "Inter", "Noto Sans Lao", sans-serif;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 660px;
-      margin: 0 auto;
-      padding: 20px 16px 32px;
-    }
-
-    /* Header */
-    .app-header {
-      margin-bottom: 20px;
-      padding: 4px 2px;
-    }
-
-    .app-title {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--gold);
-      letter-spacing: -0.01em;
-    }
-
-    .app-subtitle {
-      margin: 6px 0 0;
-      font-size: 0.96rem;
-      color: var(--text-secondary);
+      background: linear-gradient(180deg, #080c18 0%, var(--bg) 100%);
+      color: var(--text);
+      font-size: 16px;
       line-height: 1.5;
+      padding-bottom: 56px;
     }
+    .wrap { max-width: 700px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.45rem; margin: 0 0 6px; color: var(--gold); }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
 
-    /* KPI Summary Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .kpi-card {
-      background: linear-gradient(160deg, var(--bg-card-elevated), var(--bg-card));
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-md);
-      padding: 15px 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
-      transition: transform 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth);
-    }
-
-    .kpi-card:hover {
-      border-color: rgba(232, 182, 76, 0.45);
-    }
-
-    .kpi-label {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    .kpi-value {
-      margin-top: 6px;
-      font-size: 1.24rem;
-      font-weight: 800;
-      line-height: 1.25;
-      word-break: break-word;
-    }
-
-    .c-gold { color: var(--gold); }
-    .c-blue { color: var(--blue); }
-    .c-green { color: var(--green); }
-    .c-white { color: var(--text-primary); }
-
-    /* Smooth Navigation Tabs */
-    .nav-tabs {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      padding: 6px;
-      margin-bottom: 22px;
-      background: rgba(12, 17, 36, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-md);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .nav-btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px 6px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.3;
-      cursor: pointer;
-      transition:
-        background-color 0.25s var(--ease-smooth),
-        color 0.25s var(--ease-smooth),
-        transform 0.14s var(--ease-smooth),
-        box-shadow 0.25s var(--ease-smooth);
-    }
-
-    .nav-btn:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .nav-btn:active {
-      transform: scale(0.95);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: var(--bg-deep);
-      box-shadow: 0 6px 16px rgba(232, 182, 76, 0.28);
-    }
-
-    /* Smooth Tab Panels */
-    .tab-panel {
-      display: none;
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    .tab-panel.active {
-      display: block;
-      animation: panelEnter 0.32s var(--ease-smooth) forwards;
-    }
-
-    @keyframes panelEnter {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Cards & Spacing */
-    .surface-card {
-      background: linear-gradient(165deg, var(--bg-card), #10172E);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-lg);
-      padding: 20px 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-    }
-
-    .section-heading {
-      margin: 0 0 14px;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--gold);
-      line-height: 1.35;
-    }
-
-    .section-desc {
-      margin: -6px 0 16px;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* Form Controls */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .field-full {
-      grid-column: 1 / -1;
-    }
-
-    .field-label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .input-control,
-    .textarea-control {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 1rem;
-      line-height: 1.45;
-      transition: border-color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
-    }
-
-    .input-control:focus,
-    .textarea-control:focus {
-      outline: none;
-      border-color: var(--gold);
-      background: #121B36;
-      box-shadow: 0 0 0 3px rgba(232, 182, 76, 0.16);
-    }
-
-    .textarea-control {
-      min-height: 140px;
-      resize: vertical;
-      font-family: "Inter", "Noto Sans Lao", monospace;
-      font-size: 0.9rem;
-    }
-
-    .preview-strip {
-      margin-top: 14px;
-      padding: 13px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--gold-soft);
-      border: 1px dashed rgba(232, 182, 76, 0.5);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.95rem;
-    }
-
-    /* Tactile Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 13px 16px;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.3;
-      cursor: pointer;
-      user-select: none;
-      transition:
-        transform 0.14s var(--ease-smooth),
-        box-shadow 0.22s var(--ease-smooth),
-        background-color 0.22s var(--ease-smooth),
-        filter 0.22s var(--ease-smooth);
-    }
-
-    .btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn:active {
-      transform: scale(0.95);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: var(--bg-deep);
-      box-shadow: 0 6px 18px rgba(232, 182, 76, 0.24);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #05200E;
-      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.22);
-    }
-
-    .btn-surface {
-      background: var(--bg-card-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .btn-danger {
-      background: var(--red-soft);
-      color: #FCA5A5;
-      border: 1px solid rgba(248, 113, 113, 0.34);
-    }
-
-    .btn-compact {
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      border-radius: 11px;
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    /* Multiplier Bar */
-    .stock-header-bar {
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 16px;
     }
-
-    @media (min-width: 520px) {
-      .stock-header-bar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
+    .kpi:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .kpi .label { font-size: 0.88rem; color: var(--muted); }
+    .kpi .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .gold { color: var(--gold); }
+    .green { color: var(--green); }
+    .blue { color: var(--blue); }
+    .red { color: #fca5a5; }
 
-    .mult-group {
+    .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 5px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-    }
-
-    .mult-btn {
-      padding: 8px 12px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: "Inter", sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s var(--ease-smooth);
-    }
-
-    .mult-btn:active {
-      transform: scale(0.93);
-    }
-
-    .mult-btn.active {
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-      box-shadow: inset 0 0 0 1px rgba(232, 182, 76, 0.45);
-    }
-
-    /* Item Cards */
-    .item-card {
-      background: var(--bg-card-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 12px;
-      transition: transform 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
-    }
-
-    .item-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .item-title {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .qty-pill {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    .qty-pill.sold-pill {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .item-details {
-      margin-top: 8px;
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .item-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 34px 18px;
-      border-radius: var(--radius-md);
-      background: rgba(15, 22, 45, 0.55);
-      border: 1px dashed rgba(232, 182, 76, 0.24);
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.6;
-    }
-
-    /* Profit Split Controls */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 16px;
     }
-
-    .mode-card-btn {
-      padding: 13px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.94rem;
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 0.92rem;
       font-weight: 700;
-      line-height: 1.35;
       cursor: pointer;
-      transition: all 0.2s var(--ease-smooth);
+      transition: all 0.2s ease;
     }
-
-    .mode-card-btn:active {
-      transform: scale(0.96);
-    }
-
-    .mode-card-btn.active {
-      background: var(--gold-soft);
+    .tab-btn:active { transform: scale(0.97); }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0b1020;
       border-color: var(--gold);
-      color: var(--gold-bright);
+      box-shadow: 0 6px 18px rgba(240, 190, 77, 0.24);
     }
 
-    .split-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .panel { display: none; animation: fadeSlide 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 1.08rem; font-weight: 700; margin: 0 0 12px; color: var(--gold); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
-      padding: 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card-elevated);
-      border: 1px solid var(--border-subtle);
+    }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 1rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(240, 190, 77, 0.16);
+    }
+    .preview-box {
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.18s ease, background 0.18s ease;
+    }
+    button:hover { filter: brightness(1.06); }
+    button:active { transform: scale(0.96); }
+    .btn-gold { background: var(--gold); color: #0b1020; }
+    .btn-green { background: var(--green); color: #05200e; }
+    .btn-red { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.38); }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
+    .btn-sm { padding: 8px 12px; font-size: 0.88rem; }
+
+    .item {
+      background: var(--card-2);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .item:hover { border-color: rgba(240, 190, 77, 0.35); }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .item-name { font-weight: 700; font-size: 1.05rem; }
+    .item-meta { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .mult-group { display: inline-flex; gap: 5px; }
+    .mult-btn {
+      padding: 7px 11px;
+      font-size: 0.86rem;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .mult-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      padding: 12px 14px;
+      border-radius: 12px;
       margin-bottom: 10px;
     }
-
-    .split-role {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.35;
-    }
-
-    .split-amount {
-      margin-top: 4px;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .pct-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .pct-input {
-      width: 74px;
-      padding: 10px 8px;
-      text-align: center;
-      border-radius: 10px;
-      border: 1px solid var(--gold-border);
-      background: var(--bg-input);
-      color: var(--text-primary);
-      font-family: "Inter", sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .pct-input:focus {
-      outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(232, 182, 76, 0.16);
-    }
-
-    .split-status {
-      margin-top: 8px;
+    .split-row input { width: 115px; text-align: right; padding: 8px 10px; font-size: 0.98rem; }
+    .warn-box {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+      border-radius: 11px;
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      background: var(--bg-input);
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      transform: translate(-50%, 16px);
-      z-index: 100;
-      max-width: 90vw;
-      padding: 12px 20px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: var(--bg-deep);
-      font-size: 0.95rem;
-      font-weight: 800;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.24s var(--ease-smooth), transform 0.24s var(--ease-smooth);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* Inline Confirm Bar */
-    .confirm-box {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: var(--radius-sm);
-      background: var(--red-soft);
-      border: 1px solid rgba(248, 113, 113, 0.4);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
       display: none;
     }
-
-    .confirm-box.show {
-      display: block;
-      animation: panelEnter 0.22s var(--ease-smooth) forwards;
+    .warn-box.show { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--gold);
+      color: #0b1020;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <main class="app-shell">
-    <!-- Top Header -->
-    <header class="app-header">
-      <h1 class="app-title">ບັນທຶກຂາຍໄອດີ & ແບ່ງກຳໄລຮ້ານ</h1>
-      <p class="app-subtitle">ເລີ່ມຕົ້ນໃໝ່ສະອາດ • ກົດ +/- ຈັດການສະຕັອກໄວ • ແຍກທຶນກັບກຳໄລຊັດເຈນ</p>
-    </header>
+  <div class="wrap">
+    <h1>ບັນທຶກຂາຍໄອດີ &amp; ແບ່ງກຳໄລຮ້ານ</h1>
+    <div class="sub">ຫັກກອງກາງຮ້ານຄົງທີ່ 35,000₭ ກ່ອນ • ແບ່ງຍອດທີ່ເຫຼືອໃຫ້ທີມຊັດເຈນ • ບັນທຶກໃນເຄື່ອງອັດຕະໂນມັດ</div>
 
-    <!-- Live Summary Cards -->
-    <section class="kpi-grid" aria-label="ສະຫຼຸບຍອດ">
-      <div class="kpi-card">
-        <div class="kpi-label">ທຶນຄ້າງສະຕັອກ</div>
-        <div class="kpi-value c-gold tabular" id="kpiStockCost">0₭</div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">ທຶນຄ້າງສະຕັອກ (ຍັງບໍ່ອອກ)</div>
+        <div class="val gold" id="kpiStockCost">0₭</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">ທຶນທີ່ໄດ້ຄືນແລ້ວ</div>
-        <div class="kpi-value c-blue tabular" id="kpiReturnedCost">0₭</div>
+      <div class="kpi">
+        <div class="label">ທຶນທີ່ໄດ້ຄືນແລ້ວ (ພ້ອມໝຸນ)</div>
+        <div class="val blue" id="kpiReturnedCost">0₭</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">ຍອດຂາຍລວມ</div>
-        <div class="kpi-value c-white tabular" id="kpiSales">0₭</div>
+      <div class="kpi">
+        <div class="label">ຍອດຂາຍລວມ (ຂາຍແລ້ວ)</div>
+        <div class="val" id="kpiSales">0₭</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">ກຳໄລລວມ</div>
-        <div class="kpi-value c-green tabular" id="kpiProfit">0₭</div>
+      <div class="kpi">
+        <div class="label">ກຳໄລລວມທີ່ເກີດຂຶ້ນ</div>
+        <div class="val green" id="kpiProfit">0₭</div>
       </div>
-    </section>
+    </div>
 
-    <!-- Main Navigation Tabs -->
-    <nav class="nav-tabs" aria-label="ເມນູຫຼັກ">
-      <button type="button" class="nav-btn active" data-tab="stock" onclick="switchTab('stock', this)">ຄ້າງສະຕັອກ</button>
-      <button type="button" class="nav-btn" data-tab="sold" onclick="switchTab('sold', this)">ຂາຍແລ້ວ</button>
-      <button type="button" class="nav-btn" data-tab="split" onclick="switchTab('split', this)">ແບ່ງກຳໄລ</button>
-      <button type="button" class="nav-btn" data-tab="save" onclick="switchTab('save', this)">ບັນທຶກ/ສຳຮອງ</button>
-    </nav>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('stock', this)">ຄ້າງສະຕັອກ</button>
+      <button class="tab-btn" onclick="switchTab('sold', this)">ຂາຍແລ້ວ</button>
+      <button class="tab-btn" onclick="switchTab('split', this)">ແບ່ງກຳໄລ</button>
+      <button class="tab-btn" onclick="switchTab('save', this)">ບັນທຶກເວັບ</button>
+    </div>
 
-    <!-- TAB 1: STOCK & QUICK ADD -->
-    <section id="panel-stock" class="tab-panel active">
-      <div class="surface-card">
-        <h2 class="section-heading">ເພີ່ມສິນຄ້າເຂົ້າສະຕັອກຄ້າງ</h2>
+    <!-- TAB 1: STOCK -->
+    <div id="panel-stock" class="panel active">
+      <div class="card">
+        <div class="card-title">ເພີ່ມສິນຄ້າເຂົ້າສະຕັອກຄ້າງ</div>
         <div class="form-grid">
-          <div class="field-full">
-            <label class="field-label" for="inpName">ຊື່ໄອດີ / ປະເພດສິນຄ້າ</label>
-            <input id="inpName" class="input-control" type="text" placeholder="ພິມຊື່ໄອດີ ຫຼື ຊຸດສິນຄ້າ..." />
+          <div class="full">
+            <label>ຊື່ໄອດີ / ປະເພດສິນຄ້າ</label>
+            <input id="inpName" placeholder="ເຊັ່ນ: ໄອດີ2ຜົນແດງ, ໄອດີຟຣີ" />
           </div>
           <div>
-            <label class="field-label" for="inpQty">ຈຳນວນ (ໜ່ວຍ)</label>
-            <input id="inpQty" class="input-control tabular" type="number" min="1" value="1" oninput="updateFormPreview()" />
+            <label>ຈຳນວນ (ໜ່ວຍ)</label>
+            <input id="inpQty" type="number" min="1" value="1" oninput="updateFormPreview()" />
           </div>
           <div>
-            <label class="field-label" for="inpCost">ທຶນລວມທັງໝົດ (₭)</label>
-            <input id="inpCost" class="input-control tabular" type="number" min="0" placeholder="0" oninput="updateFormPreview()" />
+            <label>ທຶນລວມທັງໝົດ (₭)</label>
+            <input id="inpCost" type="number" min="0" placeholder="0" oninput="updateFormPreview()" />
           </div>
-          <div class="field-full">
-            <label class="field-label" for="inpPrice">ລາຄາຂາຍຕໍ່ໜ່ວຍ (₭) — ບໍ່ບັງຄັບ, ຕັ້ງທີຫຼັງໄດ້</label>
-            <input id="inpPrice" class="input-control tabular" type="number" min="0" placeholder="0" oninput="updateFormPreview()" />
+          <div class="full">
+            <label>ລາຄາຂາຍຕໍ່ໜ່ວຍ (₭) — ຖ້າຍັງບໍ່ກຳນົດໃຫ້ໃສ່ 0 ໄວ້ກ່ອນ</label>
+            <input id="inpPrice" type="number" min="0" placeholder="0" oninput="updateFormPreview()" />
           </div>
         </div>
-
-        <div class="preview-strip tabular" id="formPreview">
-          <span>ທຶນ/ໜ່ວຍ: <strong class="c-gold">0₭</strong></span>
-          <span>ກຳໄລ/ໜ່ວຍ: <strong class="c-green">0₭</strong></span>
+        <div class="preview-box" id="formPreview">
+          <span>ທຶນ/ໜ່ວຍ: <b>0₭</b></span>
+          <span>ກຳໄລ/ໜ່ວຍ: <b>0₭</b></span>
         </div>
-
-        <div class="action-row">
-          <button type="button" class="btn btn-gold btn-block" onclick="addStockItem()">+ ເພີ່ມເຂົ້າສະຕັອກ</button>
+        <div style="margin-top:12px; display:flex; gap:10px;">
+          <button class="btn-gold" style="flex:1" onclick="addStockItem()">+ ເພີ່ມເຂົ້າສະຕັອກ</button>
         </div>
       </div>
 
-      <div class="surface-card">
-        <div class="stock-header-bar">
-          <h2 class="section-heading" style="margin:0;">ລາຍການຄ້າງສະຕັອກ</h2>
-          <div class="mult-group" role="group" aria-label="ຕົວຄູນຈຳນວນ">
-            <button type="button" class="mult-btn active" onclick="setMultiplier(1, this)">x1</button>
-            <button type="button" class="mult-btn" onclick="setMultiplier(2, this)">x2</button>
-            <button type="button" class="mult-btn" onclick="setMultiplier(3, this)">x3</button>
-            <button type="button" class="mult-btn" onclick="setMultiplier(5, this)">x5</button>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <div class="card-title" style="margin:0">ລາຍການຄ້າງສະຕັອກ (ກົດ +/- ໄວ)</div>
+          <div class="mult-group" id="multBar">
+            <button class="mult-btn active" onclick="setMult(1, this)">x1</button>
+            <button class="mult-btn" onclick="setMult(2, this)">x2</button>
+            <button class="mult-btn" onclick="setMult(3, this)">x3</button>
+            <button class="mult-btn" onclick="setMult(5, this)">x5</button>
           </div>
         </div>
         <div id="stockList"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- TAB 2: SOLD ITEMS -->
-    <section id="panel-sold" class="tab-panel">
-      <div class="surface-card">
-        <h2 class="section-heading">ລາຍການທີ່ຂາຍອອກແລ້ວ</h2>
-        <p class="section-desc">ເມື່ອກົດຫັກສະຕັອກໃນໜ້າຄ້າງສະຕັອກ ຍອດຂາຍ, ທຶນຄືນ ແລະ ກຳໄລຈະມາລວມຢູ່ບ່ອນນີ້ອັດຕະໂນມັດ</p>
+    <!-- TAB 2: SOLD -->
+    <div id="panel-sold" class="panel">
+      <div class="card">
+        <div class="card-title">ລາຍການທີ່ຂາຍອອກແລ້ວ</div>
         <div id="soldList"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- TAB 3: WEEKLY PROFIT SHARING -->
-    <section id="panel-split" class="tab-panel">
-      <div class="surface-card">
-        <h2 class="section-heading">ແບ່ງກຳໄລປະຈຳອາທິດ</h2>
-        <p class="section-desc">ຄິດໄລ່ສະເພາະສ່ວນ "ກຳໄລ" ເທົ່ານັ້ນ — ຫັກກອງກາງຮ້ານ 35% ກ່ອນ ແລ້ວແບ່ງຕາມສັດສ່ວນທີ່ເລືອກ</p>
-
-        <div class="mode-grid">
-          <button type="button" class="mode-card-btn active" id="mode2Btn" onclick="setSplitMode(2)">
-            ແບບ 2 ຄົນ<br /><span class="tabular" style="font-size:0.84rem; opacity:0.85;">ຮ້ານ 35% • 40% • 25%</span>
-          </button>
-          <button type="button" class="mode-card-btn" id="mode3Btn" onclick="setSplitMode(3)">
-            ແບບ 3 ຄົນ<br /><span class="tabular" style="font-size:0.84rem; opacity:0.85;">ຮ້ານ 35% • 35% • 15% • 15%</span>
-          </button>
+    <!-- TAB 3: PROFIT SPLIT -->
+    <div id="panel-split" class="panel">
+      <div class="card">
+        <div class="card-title">ແບ່ງກຳໄລປະຈຳອາທິດ (ຫັກຮ້ານ 35,000₭ ກ່ອນ)</div>
+        <div class="mode-switch">
+          <button class="tab-btn active" id="mode2Btn" onclick="setSplitMode(2)">ແບບ 2 ຄົນ (65% / 35%)</button>
+          <button class="tab-btn" id="mode3Btn" onclick="setSplitMode(3)">ແບບ 3 ຄົນ (60% / 20% / 20%)</button>
         </div>
 
-        <label class="field-label" for="splitBaseInput">ຍອດກຳໄລທີ່ນຳມາແບ່ງ (₭)</label>
-        <input id="splitBaseInput" class="input-control tabular" type="number" min="0" oninput="renderSplit()" style="margin-bottom:16px;" />
+        <label>ຍອດກຳໄລທີ່ຈະແບ່ງ (₭) — ຄ່າເລີ່ມຕົ້ນດຶງຈາກກຳໄລທີ່ຂາຍໄດ້ແລ້ວ</label>
+        <input id="splitBaseInput" type="number" oninput="renderSplit()" style="margin-bottom:12px;" />
+
+        <div class="warn-box" id="lowProfitWarn">
+          ຍອດກຳໄລໜ້ອຍກວ່າ ຫຼື ບໍ່ພໍຫັກກອງກາງຮ້ານຄົງທີ່ — ຍອດແບ່ງໃຫ້ທີມຈຶ່ງເປັນ 0₭
+        </div>
 
         <div id="splitRows"></div>
-        <div id="splitStatus" class="split-status tabular"></div>
+        <div id="splitSummaryBar" class="preview-box" style="margin-top:10px;"></div>
 
-        <div class="action-row">
-          <button type="button" class="btn btn-gold" style="flex:1; min-width:190px;" onclick="copySummary()">Copy ສະຫຼຸບຍອດ</button>
-          <button type="button" class="btn btn-surface" onclick="resetSplitPercentages()">ຣີເຊັດ %</button>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-gold" style="flex:1" onclick="copySummary()">Copy ສະຫຼຸບຍອດແບບໃໝ່</button>
+          <button class="btn-ghost" onclick="resetSplitDefault()">ຣີເຊັດຄ່າເລີ່ມຕົ້ນ</button>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- TAB 4: SAVE / LOCALSTORAGE BACKUP -->
-    <section id="panel-save" class="tab-panel">
-      <div class="surface-card">
-        <h2 class="section-heading">ບັນທຶກ & ສຳຮອງຂໍ້ມູນ (localStorage)</h2>
-        <p class="section-desc">ຂໍ້ມູນທັງໝົດຖືກບັນທຶກໄວ້ໃນ Browser ຂອງເຄື່ອງນີ້ອັດຕະໂນມັດ. ສາມາດ Export ເກັບໄວ້ ຫຼື Import ກັບຄືນໄດ້ທຸກເວລາ.</p>
-
-        <div class="action-row" style="margin-top:0; margin-bottom:14px;">
-          <button type="button" class="btn btn-gold btn-compact" onclick="exportBackup()">Export ຂໍ້ມູນ</button>
-          <button type="button" class="btn btn-green btn-compact" onclick="importBackup()">Import ຂໍ້ມູນ</button>
-          <button type="button" class="btn btn-danger btn-compact" onclick="toggleResetConfirm(true)">ລ້າງຂໍ້ມູນທັງໝົດ</button>
+    <!-- TAB 4: SAVE / EXPORT -->
+    <div id="panel-save" class="panel">
+      <div class="card">
+        <div class="card-title">ສຳຮອງຂໍ້ມູນ (ກັນຫາຍເວລາປ່ຽນເຄື່ອງ/ລ້າງ Browser)</div>
+        <p style="font-size:0.92rem; color:var(--muted); margin-top:0;">
+          ຂໍ້ມູນຖືກເກັບໄວ້ໃນ Browser ຂອງເຄື່ອງນີ້ໂດຍອັດຕະໂນມັດ. ກົດ Export ເພື່ອກ໋ອບປີ້ຂໍ້ມູນໄວ້ວາງໃນ Note ກ່ອນແກ້ໄຂໂຄ້ດທຸກຄັ້ງ.
+        </p>
+        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <button class="btn-gold" onclick="exportData()">Export ຂໍ້ມູນ</button>
+          <button class="btn-green" onclick="importData()">Import ຂໍ້ມູນ</button>
+          <button class="btn-red" onclick="clearAllData()">ລຶບທັງໝົດ</button>
         </div>
-
-        <div id="resetConfirmBox" class="confirm-box">
-          <div style="font-weight:700; color:#FCA5A5; margin-bottom:10px;">ຢືນຢັນລຶບຂໍ້ມູນສະຕັອກ ແລະ ຍອດຂາຍທັງໝົດເປັນ 0₭ ບໍ່?</div>
-          <div style="display:flex; gap:10px;">
-            <button type="button" class="btn btn-danger btn-compact" onclick="clearAllData()">ຢືນຢັນລຶບ</button>
-            <button type="button" class="btn btn-surface btn-compact" onclick="toggleResetConfirm(false)">ຍົກເລີກ</button>
-          </div>
-        </div>
-
-        <label class="field-label" for="backupTextarea" style="margin-top:8px;">ຂໍ້ມູນສຳຮອງ (JSON)</label>
-        <textarea id="backupTextarea" class="textarea-control" placeholder="ກົດ Export ເພື່ອສ້າງຂໍ້ມູນສຳຮອງ ຫຼື ວາງຂໍ້ມູນເກົ່າແລ້ວກົດ Import..."></textarea>
+        <textarea id="backupBox" rows="6" placeholder="ກົດ Export ເພື່ອສ້າງຂໍ້ຄວາມສຳຮອງ ຫຼື ວາງຂໍ້ຄວາມເກົ່າແລ້ວກົດ Import..."></textarea>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'lao_game_id_shop_clean_v1';
-    let multiplier = 1;
-    let editingPriceId = null;
-    let state = loadInitialState();
+    const STORAGE_KEY = 'id_shop_tracker_clean_v1';
+    let mult = 1;
+    let state = loadState();
 
-    // Always starts completely blank with 0₭ and empty lists when no saved data exists
-    function createBlankState() {
+    function defaultState() {
       return {
         stock: [],
         sold: [],
         splitMode: 2,
-        percentages: {
-          2: { shop: 35, me: 40, partner1: 25, partner2: 0 },
-          3: { shop: 35, me: 35, partner1: 15, partner2: 15 }
+        shopFixed: 35000,
+        shares: {
+          2: { me: 65, f1: 35, f2: 0 },
+          3: { me: 60, f1: 20, f2: 20 }
         }
       };
     }
 
-    function loadInitialState() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createBlankState();
+        if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        const blank = createBlankState();
         return {
           stock: Array.isArray(parsed.stock) ? parsed.stock : [],
           sold: Array.isArray(parsed.sold) ? parsed.sold : [],
           splitMode: parsed.splitMode === 3 ? 3 : 2,
-          percentages: {
-            2: { ...blank.percentages[2], ...(parsed.percentages && parsed.percentages[2]) },
-            3: { ...blank.percentages[3], ...(parsed.percentages && parsed.percentages[3]) }
-          }
+          shopFixed: typeof parsed.shopFixed === 'number' ? parsed.shopFixed : 35000,
+          shares: parsed.shares || defaultState().shares
         };
-      } catch (err) {
-        return createBlankState();
+      } catch (e) {
+        return defaultState();
       }
     }
 
-    function persistState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        showToast('ບໍ່ສາມາດບັນທຶກລົງ localStorage ໄດ້');
-      }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
     }
 
-    function formatKip(amount) {
-      const numeric = Math.round(Number(amount) || 0);
-      return numeric.toLocaleString('en-US') + '₭';
+    function fmt(n) {
+      return Math.round(Number(n) || 0).toLocaleString('en-US') + '₭';
     }
 
-    function escapeHtml(value) {
-      return String(value)
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.parentElement && b.parentElement.classList.contains('tabs')) b.classList.remove('active');
+      });
+      document.getElementById('panel-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'split') {
+        const totalProfit = getSoldSummary().profit;
+        document.getElementById('splitBaseInput').value = totalProfit;
+        renderSplit();
+      }
+    }
+
+    function setMult(n, btn) {
+      mult = n;
+      document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showToast('ຕັ້ງຕົວຄູນ x' + n);
+    }
+
+    function updateFormPreview() {
+      const qty = Math.max(1, Number(document.getElementById('inpQty').value) || 1);
+      const totalCost = Number(document.getElementById('inpCost').value) || 0;
+      const sellPrice = Number(document.getElementById('inpPrice').value) || 0;
+      const unitCost = totalCost / qty;
+      const unitProfit = sellPrice > 0 ? sellPrice - unitCost : 0;
+      document.getElementById('formPreview').innerHTML =
+        `<span>ທຶນ/ໜ່ວຍ: <b>${fmt(unitCost)}</b></span>` +
+        `<span>ກຳໄລ/ໜ່ວຍ: <b class="${unitProfit >= 0 ? 'green' : ''}">${fmt(unitProfit)}</b></span>`;
+    }
+
+    function addStockItem() {
+      const name = document.getElementById('inpName').value.trim();
+      const qty = Math.max(1, Number(document.getElementById('inpQty').value) || 1);
+      const totalCost = Number(document.getElementById('inpCost').value) || 0;
+      const sellPrice = Number(document.getElementById('inpPrice').value) || 0;
+      if (!name) return showToast('ກະລຸນາໃສ່ຊື່ສິນຄ້າກ່ອນ');
+
+      state.stock.unshift({
+        id: Date.now(),
+        name,
+        qty,
+        unitCost: totalCost / qty,
+        sellPrice
+      });
+      document.getElementById('inpName').value = '';
+      document.getElementById('inpCost').value = '';
+      document.getElementById('inpPrice').value = '';
+      document.getElementById('inpQty').value = '1';
+      updateFormPreview();
+      saveState();
+      showToast('ເພີ່ມເຂົ້າສະຕັອກແລ້ວ');
+    }
+
+    function adjustStock(id, delta) {
+      const idx = state.stock.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = state.stock[idx];
+      const step = delta * mult;
+      const newQty = item.qty + step;
+
+      if (newQty < 0) {
+        return showToast('ສະຕັອກຄ້າງບໍ່ພໍສຳລັບຫັກ x' + Math.abs(step));
+      }
+
+      if (step < 0) {
+        const soldCount = Math.abs(step);
+        const unitSell = item.sellPrice > 0 ? item.sellPrice : item.unitCost;
+        state.sold.unshift({
+          id: Date.now() + Math.random(),
+          name: item.name,
+          qty: soldCount,
+          unitCost: item.unitCost,
+          sellPrice: unitSell
+        });
+        showToast(`ຂາຍອອກ ${soldCount} ໜ່ວຍແລ້ວ`);
+      } else if (step > 0) {
+        showToast(`ເພີ່ມສະຕັອກ +${step} ໜ່ວຍ`);
+      }
+
+      if (newQty === 0) {
+        state.stock.splice(idx, 1);
+      } else {
+        item.qty = newQty;
+      }
+      saveState();
+    }
+
+    function editPrice(id) {
+      const item = state.stock.find(x => x.id === id);
+      if (!item) return;
+      const val = prompt(`ໃສ່ລາຄາຂາຍຕໍ່ໜ່ວຍສຳລັບ "${item.name}" (₭):`, item.sellPrice || '');
+      if (val === null) return;
+      const num = Number(val);
+      if (isNaN(num) || num < 0) return showToast('ຕົວເລກບໍ່ຖືກຕ້ອງ');
+      item.sellPrice = num;
+      saveState();
+      showToast('ອັບເດດລາຄາຂາຍແລ້ວ');
+    }
+
+    function deleteStock(id) {
+      state.stock = state.stock.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function deleteSold(id) {
+      state.sold = state.sold.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function getSoldSummary() {
+      let sales = 0, cost = 0, profit = 0;
+      for (const s of state.sold) {
+        const lineSales = s.sellPrice * s.qty;
+        const lineCost = s.unitCost * s.qty;
+        sales += lineSales;
+        cost += lineCost;
+        profit += (lineSales - lineCost);
+      }
+      return { sales, cost, profit };
+    }
+
+    function renderAll() {
+      const stockCost = state.stock.reduce((sum, x) => sum + x.unitCost * x.qty, 0);
+      const soldSum = getSoldSummary();
+
+      document.getElementById('kpiStockCost').textContent = fmt(stockCost);
+      document.getElementById('kpiReturnedCost').textContent = fmt(soldSum.cost);
+      document.getElementById('kpiSales').textContent = fmt(soldSum.sales);
+      document.getElementById('kpiProfit').textContent = fmt(soldSum.profit);
+
+      const stockEl = document.getElementById('stockList');
+      if (!state.stock.length) {
+        stockEl.innerHTML = '<div style="color:var(--muted); font-size:0.94rem;">ຍັງບໍ່ມີສິນຄ້າຄ້າງສະຕັອກ</div>';
+      } else {
+        stockEl.innerHTML = state.stock.map(x => {
+          const lineCost = x.unitCost * x.qty;
+          const unitProfit = x.sellPrice > 0 ? x.sellPrice - x.unitCost : 0;
+          return `
+            <div class="item">
+              <div class="item-top">
+                <div>
+                  <div class="item-name">${escapeHtml(x.name)} <span class="gold">×${x.qty}</span></div>
+                  <div class="item-meta">
+                    ທຶນ/ໜ່ວຍ: ${fmt(x.unitCost)} • ທຶນຄ້າງລວມ: <b>${fmt(lineCost)}</b><br/>
+                    ລາຄາຂາຍ: ${x.sellPrice > 0 ? fmt(x.sellPrice) + ` (ກຳໄລ ${fmt(unitProfit)}/ໜ່ວຍ)` : '<span style="color:var(--muted)">ຍັງບໍ່ໄດ້ຕັ້ງລາຄາຂາຍ</span>'}
+                  </div>
+                </div>
+                <button class="btn-red btn-sm" onclick="deleteStock(${x.id})">ລຶບ</button>
+              </div>
+              <div class="quick-bar">
+                <button class="btn-ghost btn-sm" onclick="adjustStock(${x.id}, 1)">+ ຄ້າງ</button>
+                <button class="btn-green btn-sm" onclick="adjustStock(${x.id}, -1)">- ຂາຍອອກ</button>
+                <button class="btn-ghost btn-sm" onclick="editPrice(${x.id})">ຕັ້ງລາຄາຂາຍ</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const soldEl = document.getElementById('soldList');
+      if (!state.sold.length) {
+        soldEl.innerHTML = '<div style="color:var(--muted); font-size:0.94rem;">ຍັງບໍ່ມີລາຍການຂາຍອອກ</div>';
+      } else {
+        soldEl.innerHTML = state.sold.map(s => {
+          const lineSales = s.sellPrice * s.qty;
+          const lineCost = s.unitCost * s.qty;
+          const lineProfit = lineSales - lineCost;
+          return `
+            <div class="item">
+              <div class="item-top">
+                <div>
+                  <div class="item-name">${escapeHtml(s.name)} <span class="green">×${s.qty}</span></div>
+                  <div class="item-meta">
+                    ຂາຍໄດ້: <b>${fmt(lineSales)}</b> • ທຶນຄືນ: ${fmt(lineCost)} • ກຳໄລ: <b class="green">${fmt(lineProfit)}</b>
+                  </div>
+                </div>
+                <button class="btn-red btn-sm" onclick="deleteSold(${s.id})">ລຶບ</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function setSplitMode(mode) {
+      state.splitMode = mode;
+      document.getElementById('mode2Btn').classList.toggle('active', mode === 2);
+      document.getElementById('mode3Btn').classList.toggle('active', mode === 3);
+      saveState();
+      renderSplit();
+    }
+
+    function resetSplitDefault() {
+      state.shopFixed = 35000;
+      state.shares = {
+        2: { me: 65, f1: 35, f2: 0 },
+        3: { me: 60, f1: 20, f2: 20 }
+      };
+      saveState();
+      renderSplit();
+      showToast('ຣີເຊັດຄ່າເລີ່ມຕົ້ນແລ້ວ');
+    }
+
+    function getSplitCalculation() {
+      const mode = state.splitMode === 3 ? 3 : 2;
+      const sh = state.shares[mode] || (mode === 2 ? { me: 65, f1: 35, f2: 0 } : { me: 60, f1: 20, f2: 20 });
+      const profitBase = Math.max(0, Number(document.getElementById('splitBaseInput').value) || 0);
+      const shopCut = Math.min(profitBase, Math.max(0, Number(state.shopFixed) || 0));
+      const distributable = Math.max(0, profitBase - shopCut);
+
+      const partners = mode === 2
+        ? [
+            { key: 'me', label: 'ໂຕເອງ', pct: Number(sh.me) || 0 },
+            { key: 'f1', label: 'ໝູ່', pct: Number(sh.f1) || 0 }
+          ]
+        : [
+            { key: 'me', label: 'ໂຕເອງ', pct: Number(sh.me) || 0 },
+            { key: 'f1', label: 'ໝູ່ 1', pct: Number(sh.f1) || 0 },
+            { key: 'f2', label: 'ໝູ່ 2', pct: Number(sh.f2) || 0 }
+          ];
+
+      const rows = partners.map(p => ({
+        ...p,
+        amount: (distributable * p.pct) / 100
+      }));
+
+      const totalPct = rows.reduce((s, r) => s + r.pct, 0);
+      const isShort = profitBase < (Number(state.shopFixed) || 0);
+
+      return { mode, profitBase, shopCut, distributable, rows, totalPct, isShort };
+    }
+
+    function renderSplit() {
+      const calc = getSplitCalculation();
+      document.getElementById('mode2Btn').classList.toggle('active', calc.mode === 2);
+      document.getElementById('mode3Btn').classList.toggle('active', calc.mode === 3);
+      document.getElementById('lowProfitWarn').classList.toggle('show', calc.isShort && calc.profitBase > 0);
+
+      let html = `
+        <div class="split-row">
+          <div>
+            <div style="font-weight:700; font-size:0.98rem;">ກອງກາງຮ້ານ (ຫັກຄົງທີ່)</div>
+            <div class="gold" style="font-weight:700; font-size:1.05rem;">${fmt(calc.shopCut)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" min="0" value="${state.shopFixed}" onchange="updateShopFixed(this.value)" />
+            <span>₭</span>
+          </div>
+        </div>
+      `;
+
+      html += calc.rows.map(r => `
+        <div class="split-row">
+          <div>
+            <div style="font-weight:700; font-size:0.98rem;">${r.label}</div>
+            <div class="green" style="font-weight:700; font-size:1.05rem;">${fmt(r.amount)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" min="0" max="100" value="${r.pct}" onchange="updateSharePct('${r.key}', this.value)" />
+            <span>%</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('splitRows').innerHTML = html;
+
+      const pctStatus = calc.totalPct === 100
+        ? `<span class="green">ສ່ວນແບ່ງລວມ: 100%</span>`
+        : `<span class="red">ສ່ວນແບ່ງລວມ: ${calc.totalPct}% (ຄວນລວມ 100%)</span>`;
+
+      document.getElementById('splitSummaryBar').innerHTML =
+        `<span>ຍອດແບ່ງຫຼັງຫັກຮ້ານ: <b>${fmt(calc.distributable)}</b></span>` +
+        `<span>${pctStatus}</span>`;
+    }
+
+    function updateShopFixed(val) {
+      state.shopFixed = Math.max(0, Number(val) || 0);
+      saveState();
+      renderSplit();
+    }
+
+    function updateSharePct(key, val) {
+      const mode = state.splitMode === 3 ? 3 : 2;
+      state.shares[mode][key] = Math.max(0, Number(val) || 0);
+      saveState();
+      renderSplit();
+    }
+
+    function copySummary() {
+      const soldSum = getSoldSummary();
+      const stockCost = state.stock.reduce((sum, x) => sum + x.unitCost * x.qty, 0);
+      const calc = getSplitCalculation();
+
+      const lines = [
+        `📊 ສະຫຼຸບຍອດຮ້ານໄອດີ (${calc.mode} ຄົນ)`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `• ທຶນຄ້າງສະຕັອກ: ${fmt(stockCost)}`,
+        `• ທຶນຄືນພ້ອມໝຸນ: ${fmt(soldSum.cost)}`,
+        `• ຍອດຂາຍລວມ: ${fmt(soldSum.sales)}`,
+        `• ກຳໄລລວມ: ${fmt(calc.profitBase)}`,
+        `• ຫັກກອງກາງຮ້ານ: ${fmt(calc.shopCut)}`,
+        `• ຍອດແບ່ງທີມ: ${fmt(calc.distributable)}`,
+        `━━━━━━━━━━━━━━━━━━`
+      ];
+
+      for (const r of calc.rows) {
+        lines.push(`- ${r.label} (${r.pct}%): ${fmt(r.amount)}`);
+      }
+
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('ກ໋ອບປີ້ສະຫຼຸບຍອດແບບໃໝ່ແລ້ວ');
+      }).catch(() => {
+        showToast('ບໍ່ສາມາດກ໋ອບປີ້ອັດຕະໂນມັດໄດ້');
+      });
+    }
+
+    function exportData() {
+      document.getElementById('backupBox').value = JSON.stringify(state, null, 2);
+      showToast('ສ້າງຂໍ້ມູນສຳຮອງແລ້ວ');
+    }
+
+    function importData() {
+      try {
+        const raw = document.getElementById('backupBox').value.trim();
+        if (!raw) return showToast('ວາງຂໍ້ມູນກ່ອນ');
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.stock) || !Array.isArray(parsed.sold)) {
+          return showToast('ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ');
+        }
+        state = {
+          stock: parsed.stock,
+          sold: parsed.sold,
+          splitMode: parsed.splitMode === 3 ? 3 : 2,
+          shopFixed: typeof parsed.shopFixed === 'number' ? parsed.shopFixed : 35000,
+          shares: parsed.shares || defaultState().shares
+        };
+        saveState();
+        showToast('ນຳເຂົ້າຂໍ້ມູນສຳເລັດ');
+      } catch (e) {
+        showToast('JSON ບໍ່ຖືກຕ້ອງ');
+      }
+    }
+
+    function clearAllData() {
+      if (!confirm('ຕ້ອງການລຶບຂໍ້ມູນທັງໝົດແທ້ບໍ່?')) return;
+      state = defaultState();
+      saveState();
+      showToast('ລຶບຂໍ້ມູນທັງໝົດແລ້ວ');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 1900);
-    }
-
-    function switchTab(tabName, buttonEl) {
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.remove('active');
-      });
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-
-      const targetPanel = document.getElementById('panel-' + tabName);
-      if (targetPanel) {
-        void targetPanel.offsetWidth;
-        targetPanel.classList.add('active');
-      }
-
-      const activeBtn = buttonEl || document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
-      if (activeBtn) {
-        activeBtn.classList.add('active');
-      }
-
-      if (tabName === 'split') {
-        const currentProfit = calculateSoldTotals().profit;
-        document.getElementById('splitBaseInput').value = currentProfit;
-        renderSplit();
-      }
-    }
-
-    function setMultiplier(value, buttonEl) {
-      multiplier = value;
-      document.querySelectorAll('.mult-btn').forEach(btn => btn.classList.remove('active'));
-      if (buttonEl) buttonEl.classList.add('active');
-      showToast('ຕັ້ງຕົວຄູນ x' + value);
-    }
-
-    function updateFormPreview() {
-      const qty = Math.max(1, Number(document.getElementById('inpQty').value) || 1);
-      const totalCost = Math.max(0, Number(document.getElementById('inpCost').value) || 0);
-      const sellPrice = Math.max(0, Number(document.getElementById('inpPrice').value) || 0);
-
-      const unitCost = totalCost / qty;
-      const unitProfit = sellPrice > 0 ? sellPrice - unitCost : 0;
-
-      document.getElementById('formPreview').innerHTML =
-        `<span>ທຶນ/ໜ່ວຍ: <strong class="c-gold">${formatKip(unitCost)}</strong></span>` +
-        `<span>ກຳໄລ/ໜ່ວຍ: <strong class="${unitProfit >= 0 ? 'c-green' : 'c-white'}">${formatKip(unitProfit)}</strong></span>`;
-    }
-
-    function addStockItem() {
-      const nameInput = document.getElementById('inpName');
-      const qtyInput = document.getElementById('inpQty');
-      const costInput = document.getElementById('inpCost');
-      const priceInput = document.getElementById('inpPrice');
-
-      const name = nameInput.value.trim();
-      const qty = Math.max(1, Math.floor(Number(qtyInput.value) || 1));
-      const totalCost = Math.max(0, Number(costInput.value) || 0);
-      const sellPrice = Math.max(0, Number(priceInput.value) || 0);
-
-      if (!name) {
-        showToast('ກະລຸນາໃສ່ຊື່ໄອດີກ່ອນ');
-        nameInput.focus();
-        return;
-      }
-
-      state.stock.unshift({
-        id: Date.now() + Math.random(),
-        name,
-        qty,
-        unitCost: totalCost / qty,
-        sellPrice
-      });
-
-      nameInput.value = '';
-      qtyInput.value = '1';
-      costInput.value = '';
-      priceInput.value = '';
-      updateFormPreview();
-      persistState();
-      showToast('ເພີ່ມເຂົ້າສະຕັອກແລ້ວ');
-    }
-
-    function changeStockQty(id, direction) {
-      const idx = state.stock.findIndex(item => item.id === id);
-      if (idx === -1) return;
-
-      const item = state.stock[idx];
-      const delta = direction * multiplier;
-      const nextQty = item.qty + delta;
-
-      if (nextQty < 0) {
-        showToast('ສະຕັອກຄ້າງບໍ່ພໍສຳລັບຫັກ ' + Math.abs(delta));
-        return;
-      }
-
-      if (delta < 0) {
-        const soldQty = Math.abs(delta);
-        const unitSell = item.sellPrice > 0 ? item.sellPrice : item.unitCost;
-        state.sold.unshift({
-          id: Date.now() + Math.random(),
-          name: item.name,
-          qty: soldQty,
-          unitCost: item.unitCost,
-          sellPrice: unitSell
-        });
-        showToast(`ຂາຍອອກ ${soldQty} ໜ່ວຍ ບັນທຶກຍອດແລ້ວ`);
-      } else if (delta > 0) {
-        showToast(`ເພີ່ມສະຕັອກ +${delta} ໜ່ວຍ`);
-      }
-
-      if (nextQty === 0) {
-        state.stock.splice(idx, 1);
-      } else {
-        item.qty = nextQty;
-      }
-
-      persistState();
-    }
-
-    function openPriceEditor(id) {
-      editingPriceId = editingPriceId === id ? null : id;
-      renderAll();
-      if (editingPriceId !== null) {
-        const input = document.getElementById('priceEditInput-' + id);
-        if (input) input.focus();
-      }
-    }
-
-    function saveItemPrice(id) {
-      const item = state.stock.find(x => x.id === id);
-      const input = document.getElementById('priceEditInput-' + id);
-      if (!item || !input) return;
-
-      const nextPrice = Math.max(0, Number(input.value) || 0);
-      item.sellPrice = nextPrice;
-      editingPriceId = null;
-      persistState();
-      showToast('ບັນທຶກລາຄາຂາຍແລ້ວ');
-    }
-
-    function removeStockItem(id) {
-      state.stock = state.stock.filter(item => item.id !== id);
-      if (editingPriceId === id) editingPriceId = null;
-      persistState();
-      showToast('ລຶບລາຍການອອກແລ້ວ');
-    }
-
-    function removeSoldItem(id) {
-      state.sold = state.sold.filter(item => item.id !== id);
-      persistState();
-      showToast('ລຶບລາຍການຂາຍອອກແລ້ວ');
-    }
-
-    function calculateSoldTotals() {
-      let sales = 0;
-      let returnedCost = 0;
-      let profit = 0;
-
-      for (const entry of state.sold) {
-        const lineSales = (Number(entry.sellPrice) || 0) * (Number(entry.qty) || 0);
-        const lineCost = (Number(entry.unitCost) || 0) * (Number(entry.qty) || 0);
-        sales += lineSales;
-        returnedCost += lineCost;
-        profit += (lineSales - lineCost);
-      }
-
-      return { sales, returnedCost, profit };
-    }
-
-    function renderAll() {
-      const stockCost = state.stock.reduce((sum, item) => sum + (Number(item.unitCost) || 0) * (Number(item.qty) || 0), 0);
-      const soldTotals = calculateSoldTotals();
-
-      document.getElementById('kpiStockCost').textContent = formatKip(stockCost);
-      document.getElementById('kpiReturnedCost').textContent = formatKip(soldTotals.returnedCost);
-      document.getElementById('kpiSales').textContent = formatKip(soldTotals.sales);
-      document.getElementById('kpiProfit').textContent = formatKip(soldTotals.profit);
-
-      const stockContainer = document.getElementById('stockList');
-      if (state.stock.length === 0) {
-        stockContainer.innerHTML = '<div class="empty-state">ຍັງບໍ່ມີສິນຄ້າຄ້າງສະຕັອກ • ໃສ່ຂໍ້ມູນດ້ານເທິງເພື່ອເລີ່ມຈົດໄດ້ເລີຍ</div>';
-      } else {
-        stockContainer.innerHTML = state.stock.map(item => {
-          const lineCost = item.unitCost * item.qty;
-          const unitProfit = item.sellPrice > 0 ? item.sellPrice - item.unitCost : 0;
-          const isEditing = editingPriceId === item.id;
-          const priceLabel = item.sellPrice > 0
-            ? `${formatKip(item.sellPrice)}/ໜ່ວຍ (ກຳໄລ ${formatKip(unitProfit)}/ໜ່ວຍ)`
-            : 'ຍັງບໍ່ໄດ້ຕັ້ງລາຄາຂາຍ';
-
-          return `
-            <article class="item-card">
-              <div class="item-top">
-                <div>
-                  <div class="item-title">${escapeHtml(item.name)}<span class="qty-pill tabular">×${item.qty}</span></div>
-                  <div class="item-details tabular">
-                    ທຶນ/ໜ່ວຍ: ${formatKip(item.unitCost)} • ທຶນຄ້າງລວມ: <strong class="c-gold">${formatKip(lineCost)}</strong><br />
-                    ລາຄາຂາຍ: ${priceLabel}
-                  </div>
-                </div>
-                <button type="button" class="btn btn-danger btn-compact" onclick="removeStockItem(${item.id})">ລຶບ</button>
-              </div>
-
-              ${isEditing ? `
-                <div style="display:flex; gap:8px; margin-top:12px;">
-                  <input id="priceEditInput-${item.id}" class="input-control tabular" type="number" min="0" value="${item.sellPrice || ''}" placeholder="ລາຄາຂາຍຕໍ່ໜ່ວຍ (₭)" />
-                  <button type="button" class="btn btn-gold btn-compact" onclick="saveItemPrice(${item.id})">ເຊບ</button>
-                </div>
-              ` : ''}
-
-              <div class="item-controls">
-                <button type="button" class="btn btn-surface btn-compact" onclick="changeStockQty(${item.id}, 1)">+ ເພີ່ມ</button>
-                <button type="button" class="btn btn-green btn-compact" onclick="changeStockQty(${item.id}, -1)">- ຂາຍອອກ</button>
-                <button type="button" class="btn btn-surface btn-compact" onclick="openPriceEditor(${item.id})">ຕັ້ງລາຄາຂາຍ</button>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      const soldContainer = document.getElementById('soldList');
-      if (state.sold.length === 0) {
-        soldContainer.innerHTML = '<div class="empty-state">ຍັງບໍ່ມີລາຍການທີ່ຂາຍອອກ</div>';
-      } else {
-        soldContainer.innerHTML = state.sold.map(entry => {
-          const lineSales = entry.sellPrice * entry.qty;
-          const lineCost = entry.unitCost * entry.qty;
-          const lineProfit = lineSales - lineCost;
-
-          return `
-            <article class="item-card">
-              <div class="item-top">
-                <div>
-                  <div class="item-title">${escapeHtml(entry.name)}<span class="qty-pill sold-pill tabular">×${entry.qty}</span></div>
-                  <div class="item-details tabular">
-                    ຍອດຂາຍ: <strong>${formatKip(lineSales)}</strong> • ທຶນຄືນ: <span class="c-blue">${formatKip(lineCost)}</span><br />
-                    ກຳໄລ: <strong class="c-green">${formatKip(lineProfit)}</strong>
-                  </div>
-                </div>
-                <button type="button" class="btn btn-danger btn-compact" onclick="removeSoldItem(${entry.id})">ລຶບ</button>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      if (document.getElementById('panel-split').classList.contains('active')) {
-        renderSplit();
-      }
-    }
-
-    function setSplitMode(mode) {
-      state.splitMode = mode === 3 ? 3 : 2;
-      document.getElementById('mode2Btn').classList.toggle('active', state.splitMode === 2);
-      document.getElementById('mode3Btn').classList.toggle('active', state.splitMode === 3);
-      persistState();
-      renderSplit();
-    }
-
-    function resetSplitPercentages() {
-      const defaults = createBlankState().percentages;
-      state.percentages = {
-        2: { ...defaults[2] },
-        3: { ...defaults[3] }
-      };
-      persistState();
-      renderSplit();
-      showToast('ຣີເຊັດ % ກັບຄ່າເລີ່ມຕົ້ນແລ້ວ');
-    }
-
-    function updateSplitPct(roleKey, rawValue) {
-      const pct = Math.max(0, Number(rawValue) || 0);
-      state.percentages[state.splitMode][roleKey] = pct;
-      persistState();
-      renderSplit();
-    }
-
-    function renderSplit() {
-      const mode = state.splitMode === 3 ? 3 : 2;
-      const pctMap = state.percentages[mode];
-      const baseProfit = Math.max(0, Number(document.getElementById('splitBaseInput').value) || 0);
-
-      document.getElementById('mode2Btn').classList.toggle('active', mode === 2);
-      document.getElementById('mode3Btn').classList.toggle('active', mode === 3);
-
-      const roles = mode === 2
-        ? [
-            { key: 'shop', label: 'ກອງກາງຮ້ານ (ປິດຍອດອາທິດ)' },
-            { key: 'me', label: 'ຂ້ອຍ' },
-            { key: 'partner1', label: 'ໝູ່' }
-          ]
-        : [
-            { key: 'shop', label: 'ກອງກາງຮ້ານ (ປິດຍອດອາທິດ)' },
-            { key: 'me', label: 'ຂ້ອຍ' },
-            { key: 'partner1', label: 'ໝູ່ 1' },
-            { key: 'partner2', label: 'ໝູ່ 2' }
-          ];
-
-      let totalPct = 0;
-      document.getElementById('splitRows').innerHTML = roles.map(role => {
-        const pct = Number(pctMap[role.key]) || 0;
-        totalPct += pct;
-        const shareAmount = (baseProfit * pct) / 100;
-
-        return `
-          <div class="split-item">
-            <div>
-              <div class="split-role">${role.label}</div>
-              <div class="split-amount tabular">${formatKip(shareAmount)}</div>
-            </div>
-            <div class="pct-input-wrap">
-              <input
-                type="number"
-                class="pct-input"
-                min="0"
-                max="100"
-                value="${pct}"
-                aria-label="${role.label} ເປີເຊັນ"
-                onchange="updateSplitPct('${role.key}', this.value)"
-              />
-              <span class="tabular" style="font-weight:700; color:var(--text-secondary);">%</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const statusEl = document.getElementById('splitStatus');
-      if (totalPct === 100) {
-        statusEl.innerHTML = `<span class="c-green">ສັດສ່ວນລວມພໍດີ 100%</span>`;
-      } else {
-        statusEl.innerHTML = `<span style="color:#FCA5A5;">ສັດສ່ວນລວມຕອນນີ້ແມ່ນ ${totalPct}% (ຄວນລວມກັນໃຫ້ໄດ້ 100%)</span>`;
-      }
-    }
-
-    function copySummary() {
-      const stockCost = state.stock.reduce((sum, item) => sum + item.unitCost * item.qty, 0);
-      const soldTotals = calculateSoldTotals();
-      const baseProfit = Math.max(0, Number(document.getElementById('splitBaseInput').value) || soldTotals.profit);
-      const mode = state.splitMode === 3 ? 3 : 2;
-      const pctMap = state.percentages[mode];
-
-      const lines = [
-        '📊 ສະຫຼຸບຍອດຮ້ານຂາຍໄອດີ',
-        `• ທຶນຄ້າງສະຕັອກ: ${formatKip(stockCost)}`,
-        `• ທຶນທີ່ໄດ້ຄືນແລ້ວ: ${formatKip(soldTotals.returnedCost)}`,
-        `• ຍອດຂາຍລວມ: ${formatKip(soldTotals.sales)}`,
-        `• ກຳໄລທີ່ນຳມາແບ່ງ: ${formatKip(baseProfit)}`,
-        `  - ຮ້ານ (${pctMap.shop}%): ${formatKip((baseProfit * pctMap.shop) / 100)}`,
-        `  - ຂ້ອຍ (${pctMap.me}%): ${formatKip((baseProfit * pctMap.me) / 100)}`,
-        `  - ໝູ່ (${pctMap.partner1}%): ${formatKip((baseProfit * pctMap.partner1) / 100)}`
-      ];
-
-      if (mode === 3) {
-        lines.push(`  - ໝູ່ 2 (${pctMap.partner2}%): ${formatKip((baseProfit * pctMap.partner2) / 100)}`);
-      }
-
-      const summaryText = lines.join('\n');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summaryText)
-          .then(() => showToast('ກ໋ອບປີ້ສະຫຼຸບຍອດແລ້ວ'))
-          .catch(() => fallbackCopy(summaryText));
-      } else {
-        fallbackCopy(summaryText);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const helper = document.createElement('textarea');
-      helper.value = text;
-      helper.style.position = 'fixed';
-      helper.style.opacity = '0';
-      document.body.appendChild(helper);
-      helper.select();
-      try {
-        document.execCommand('copy');
-        showToast('ກ໋ອບປີ້ສະຫຼຸບຍອດແລ້ວ');
-      } catch (e) {
-        showToast('ບໍ່ສາມາດກ໋ອບປີ້ໄດ້');
-      }
-      document.body.removeChild(helper);
-    }
-
-    function exportBackup() {
-      const payload = JSON.stringify(state, null, 2);
-      document.getElementById('backupTextarea').value = payload;
-      showToast('ສ້າງຂໍ້ມູນສຳຮອງແລ້ວ');
-    }
-
-    function importBackup() {
-      const rawText = document.getElementById('backupTextarea').value.trim();
-      if (!rawText) {
-        showToast('ກະລຸນາວາງຂໍ້ມູນ JSON ກ່ອນ');
-        return;
-      }
-
-      try {
-        const parsed = JSON.parse(rawText);
-        if (!Array.isArray(parsed.stock) || !Array.isArray(parsed.sold)) {
-          showToast('ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ');
-          return;
-        }
-        const blank = createBlankState();
-        state = {
-          stock: parsed.stock,
-          sold: parsed.sold,
-          splitMode: parsed.splitMode === 3 ? 3 : 2,
-          percentages: {
-            2: { ...blank.percentages[2], ...(parsed.percentages && parsed.percentages[2]) },
-            3: { ...blank.percentages[3], ...(parsed.percentages && parsed.percentages[3]) }
-          }
-        };
-        persistState();
-        showToast('ນຳເຂົ້າຂໍ້ມູນສຳເລັດ');
-      } catch (err) {
-        showToast('ຂໍ້ມູນ JSON ບໍ່ຖືກຕ້ອງ');
-      }
-    }
-
-    function toggleResetConfirm(show) {
-      document.getElementById('resetConfirmBox').classList.toggle('show', Boolean(show));
-    }
-
-    function clearAllData() {
-      state = createBlankState();
-      editingPriceId = null;
-      document.getElementById('splitBaseInput').value = 0;
-      document.getElementById('backupTextarea').value = '';
-      toggleResetConfirm(false);
-      persistState();
-      showToast('ລ້າງຂໍ້ມູນທັງໝົດເປັນ 0₭ ແລ້ວ');
-    }
-
-    // Initialize blank UI
     updateFormPreview();
     renderAll();
   </script>
 </body>
 </html>
-```
