@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ-ໂຕເອງ-ໂສ້ຍ-ຈິດສຸດາ</title>
+  <title>ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ - ໂຕເອງ • ໂສ້ຍ • ຈິດສຸດາ</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -14,7 +14,6 @@
       --text: #f5f7ff;
       --muted: #a4b0d3;
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
       --red: #ef4444;
       --blue: #38bdf8;
       --purple: #c084fc;
@@ -27,12 +26,13 @@
       color: var(--text);
       font-size: 16px;
       line-height: 1.5;
-      padding-bottom: 64px;
+      padding-bottom: 68px;
     }
     .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
     header { margin-bottom: 14px; }
-    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    h1 { font-size: 1.28rem; margin: 0 0 4px; color: var(--gold); user-select: none; cursor: pointer; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; color: var(--gold); user-select: none; cursor: pointer; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .secret-dot {
       background: var(--card);
       border: 1px solid rgba(255,255,255,0.16);
@@ -41,6 +41,7 @@
       border-radius: 999px;
       font-size: 0.78rem;
       white-space: nowrap;
+      cursor: pointer;
     }
     .sub { color: var(--muted); font-size: 0.84rem; }
 
@@ -88,8 +89,8 @@
       gap: 6px;
       margin-bottom: 16px;
     }
-    @media (min-width: 600px) {
-      .tabs { grid-template-columns: repeat(8, 1fr); }
+    @media (min-width: 640px) {
+      .tabs { grid-template-columns: repeat(9, 1fr); }
     }
     .tab-btn {
       background: var(--card);
@@ -151,6 +152,7 @@
       font-size: 0.94rem;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--gold);
@@ -352,9 +354,12 @@
     <header>
       <div class="title-row">
         <h1 onclick="handleSecretTitleTap()">ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ</h1>
-        <button class="secret-dot" id="privacyBtn" onclick="togglePrivacyMode()">👁 ສະແດງ</button>
+        <div class="header-actions">
+          <button class="secret-dot" onclick="openBackupTab()">💾 ສຳຮອງ</button>
+          <button class="secret-dot" id="privacyBtn" onclick="togglePrivacyMode()">👁 ສະແດງ</button>
+        </div>
       </div>
-      <div class="sub">ແຍກບັນຊີ ໂຕເອງ • ໂສ້ຍ • ຈິດສຸດາ • ສະຫຼຸບ ອາທິດ/ເດືອນ ອໍໂຕ້ • ແຍກເງິນເກັບ, ຮ້ານໄອດີ &amp; ຄ່າເວັບ</div>
+      <div class="sub">ໂຕເອງ • ໂສ້ຍ • ຈິດສຸດາ • ສະຫຼຸບ ອາທິດ/ເດືອນ ອໍໂຕ້ • ຮອງຮັບ JSON ເກົ່າ</div>
     </header>
 
     <!-- 6-CARD KPI OVERVIEW -->
@@ -402,7 +407,7 @@
       </div>
     </div>
 
-    <!-- 8 NAVIGATION TABS (SEPARATE SOY & CHITSUDA) -->
+    <!-- 9 NAVIGATION TABS -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('stock', this)">ສະຕັອກ</button>
       <button class="tab-btn" onclick="switchTab('sold', this)">ຂາຍແລ້ວ</button>
@@ -412,6 +417,7 @@
       <button class="tab-btn" onclick="switchTab('soy', this)">ໂສ້ຍ</button>
       <button class="tab-btn" onclick="switchTab('chitsuda', this)">ຈິດສຸດາ</button>
       <button class="tab-btn" onclick="switchTab('vault', this)">ເງິນເກັບ</button>
+      <button class="tab-btn" onclick="switchTab('backup', this)">ສຳຮອງ</button>
     </div>
 
     <!-- TAB 1: STOCK -->
@@ -421,7 +427,7 @@
         <div class="form-grid">
           <div class="full">
             <label for="inpName">ຊື່ໄອດີ / ປະເພດສິນຄ້າ</label>
-            <input id="inpName" placeholder="ເຊັ່ນ: ໄອດີ2ຜົນແດງ, ໄອດີຟຣີ" />
+            <input id="inpName" placeholder="ເຊັ່ນ: ໄກ່ຕັນ2ຜົນແດງ, GVIP-1DAY" />
           </div>
           <div>
             <label for="inpQty">ຈຳນວນ (ໜ່ວຍ)</label>
@@ -456,16 +462,6 @@
           </div>
         </div>
         <div id="stockList"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">ສຳຮອງຂໍ້ມູນ (Export / Import)</div>
-        <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap">
-          <button class="btn-gold btn-sm" onclick="exportData()">Export ຂໍ້ມູນ</button>
-          <button class="btn-green btn-sm" onclick="importData()">Import ຂໍ້ມູນ</button>
-          <button class="btn-red btn-sm" onclick="openConfirmClear()">ລຶບທັງໝົດ</button>
-        </div>
-        <textarea id="backupBox" rows="4" placeholder="ກົດ Export ເພື່ອສ້າງຂໍ້ຄວາມສຳຮອງ ຫຼື ວາງຂໍ້ຄວາມເກົ່າແລ້ວກົດ Import..."></textarea>
       </div>
     </div>
 
@@ -749,6 +745,27 @@
         <div id="vaultList"></div>
       </div>
     </div>
+
+    <!-- TAB 9: BACKUP & RESTORE ("ສຳຮອງ") -->
+    <div id="panel-backup" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>ສຳຮອງ &amp; ກູ້ຄືນຂໍ້ມູນ (Export / Import)</span>
+          <span class="green">ຮອງຮັບ JSON ເກົ່າ</span>
+        </div>
+        <div class="mini-note" style="margin-bottom: 10px;">
+          ກົດ <b>Export</b> ເພື່ອສ້າງ JSON ປັດຈຸບັນ, ກົດ <b>Copy JSON</b> ຫຼື <b>ໂຫຼດໄຟລ໌ .json</b> ເກັບໄວ້. ຖ້າຈະກູ້ຄືນ ໃຫ້ວາງ JSON ລົງໃນກ່ອງແລ້ວກົດ <b>Import</b>.
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap">
+          <button class="btn-gold btn-sm" onclick="exportData()">Export ຂໍ້ມູນ</button>
+          <button class="btn-blue btn-sm" onclick="copyBackupJson()">Copy JSON</button>
+          <button class="btn-purple btn-sm" onclick="downloadBackupFile()">ໂຫຼດໄຟລ໌ .json</button>
+          <button class="btn-green btn-sm" onclick="importData()">Import ຂໍ້ມູນ</button>
+          <button class="btn-red btn-sm" onclick="openConfirmClear()">ລຶບທັງໝົດ</button>
+        </div>
+        <textarea id="backupBox" rows="8" placeholder="ກົດ Export ເພື່ອສ້າງ JSON ຫຼື ວາງ JSON ທີ່ສຳຮອງໄວ້ແລ້ວກົດ Import..."></textarea>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL DIALOG -->
@@ -788,7 +805,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'id_shop_tracker_soy_chitsuda_v5';
+    const STORAGE_KEY = 'id_shop_tracker_soy_chitsuda_v6';
     const MONTHLY_RENT = 110000;
     let mult = 1;
     let periodMode = 'open';
@@ -813,7 +830,7 @@
       return {
         stock: [],
         sold: [],
-        shopFixed: 35000,
+        shopFixed: 50000,
         shares: { me: 60, soy: 20, chitsuda: 20 },
         personalCapitalTotal: 0,
         personalCapitalRecovered: 0,
@@ -838,37 +855,60 @@
       };
     }
 
+    function normalizeImportedState(parsed) {
+      const def = defaultState();
+      const mRaw = parsed.members || {};
+
+      // Support legacy shares format: { "2": { me, f1, f2 }, "3": { me, f1, f2 } } or { me, soy, chitsuda }
+      let shares = { ...def.shares };
+      if (parsed.shares && typeof parsed.shares === 'object') {
+        if (parsed.shares['3']) {
+          shares = {
+            me: Number(parsed.shares['3'].me ?? 60),
+            soy: Number(parsed.shares['3'].f1 ?? 20),
+            chitsuda: Number(parsed.shares['3'].f2 ?? 20)
+          };
+        } else {
+          shares = {
+            me: Number(parsed.shares.me ?? def.shares.me),
+            soy: Number(parsed.shares.soy ?? parsed.shares.f1 ?? def.shares.soy),
+            chitsuda: Number(parsed.shares.chitsuda ?? parsed.shares.f2 ?? def.shares.chitsuda)
+          };
+        }
+      }
+
+      // Support legacy "personal" key -> "me"
+      const meSource = mRaw.me || parsed.personal || {};
+      const soySource = mRaw.soy || mRaw.f1 || {};
+      const chitsudaSource = mRaw.chitsuda || mRaw.f2 || {};
+
+      return {
+        stock: Array.isArray(parsed.stock) ? parsed.stock : [],
+        sold: Array.isArray(parsed.sold) ? parsed.sold.map(s => ({
+          ...s,
+          soldAt: s.soldAt || todayISO(),
+          settled: Boolean(s.settled)
+        })) : [],
+        shopFixed: typeof parsed.shopFixed === 'number' ? parsed.shopFixed : def.shopFixed,
+        shares,
+        personalCapitalTotal: typeof parsed.personalCapitalTotal === 'number' ? parsed.personalCapitalTotal : 0,
+        personalCapitalRecovered: typeof parsed.personalCapitalRecovered === 'number' ? parsed.personalCapitalRecovered : 0,
+        shopReserveTotal: typeof parsed.shopReserveTotal === 'number' ? parsed.shopReserveTotal : 0,
+        ledgerLogs: Array.isArray(parsed.ledgerLogs) ? parsed.ledgerLogs : [],
+        members: {
+          me: sanitizeMember(meSource),
+          soy: sanitizeMember(soySource),
+          chitsuda: sanitizeMember(chitsudaSource)
+        },
+        vaultLogs: Array.isArray(parsed.vaultLogs) ? parsed.vaultLogs : []
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        const def = defaultState();
-        const mRaw = parsed.members || {};
-        return {
-          stock: Array.isArray(parsed.stock) ? parsed.stock : [],
-          sold: Array.isArray(parsed.sold) ? parsed.sold.map(s => ({
-            ...s,
-            soldAt: s.soldAt || todayISO(),
-            settled: Boolean(s.settled)
-          })) : [],
-          shopFixed: typeof parsed.shopFixed === 'number' ? parsed.shopFixed : def.shopFixed,
-          shares: {
-            me: Number(parsed.shares?.me ?? def.shares.me),
-            soy: Number(parsed.shares?.soy ?? def.shares.soy),
-            chitsuda: Number(parsed.shares?.chitsuda ?? def.shares.chitsuda)
-          },
-          personalCapitalTotal: typeof parsed.personalCapitalTotal === 'number' ? parsed.personalCapitalTotal : 0,
-          personalCapitalRecovered: typeof parsed.personalCapitalRecovered === 'number' ? parsed.personalCapitalRecovered : 0,
-          shopReserveTotal: typeof parsed.shopReserveTotal === 'number' ? parsed.shopReserveTotal : 0,
-          ledgerLogs: Array.isArray(parsed.ledgerLogs) ? parsed.ledgerLogs : [],
-          members: {
-            me: sanitizeMember(mRaw.me),
-            soy: sanitizeMember(mRaw.soy),
-            chitsuda: sanitizeMember(mRaw.chitsuda)
-          },
-          vaultLogs: Array.isArray(parsed.vaultLogs) ? parsed.vaultLogs : []
-        };
+        return normalizeImportedState(JSON.parse(raw));
       } catch (e) {
         return defaultState();
       }
@@ -899,6 +939,12 @@
         switchTab('vault', document.querySelectorAll('.tabs .tab-btn')[7]);
         showToast('ເປີດເມນູເງິນເກັບ & ລາຍຈ່າຍແລ້ວ');
       }
+    }
+
+    function openBackupTab() {
+      const btns = document.querySelectorAll('.tabs .tab-btn');
+      switchTab('backup', btns[8]);
+      exportData();
     }
 
     function showToast(msg) {
@@ -1151,9 +1197,9 @@
 
       renderSplit();
       renderFundTab();
-      renderMemberTab('me', 'personal', 'p');
-      renderMemberTab('soy', 'soy', 'soy');
-      renderMemberTab('chitsuda', 'chitsuda', 'chitsuda');
+      renderMemberTab('me', 'p');
+      renderMemberTab('soy', 'soy');
+      renderMemberTab('chitsuda', 'chitsuda');
       renderVaultTab();
 
       document.querySelectorAll('.money-val').forEach(el => {
@@ -1162,7 +1208,7 @@
     }
 
     function resetSplitDefault() {
-      state.shopFixed = 35000;
+      state.shopFixed = 50000;
       state.shares = { me: 60, soy: 20, chitsuda: 20 };
       saveState();
       showToast('ຣີເຊັດຄ່າແບ່ງເລີ່ມຕົ້ນແລ້ວ');
@@ -1418,7 +1464,7 @@
       return 'ໂຕເອງ';
     }
 
-    function renderMemberTab(key, panelPrefix, idPrefix) {
+    function renderMemberTab(key, idPrefix) {
       const m = state.members[key];
       const rem = Math.max(0, m.capital - m.recovered);
       const pct = m.capital > 0 ? Math.min(100, Math.round((m.recovered / m.capital) * 100)) : 0;
@@ -1441,6 +1487,7 @@
           if (log.type === 'cap_add') { label = 'ລົງທຶນເພີ່ມ'; valText = `+${fmt(log.amount)}`; colorClass = 'gold'; canUndo = true; }
           else if (log.type === 'rec_add') { label = 'ຄືນທຶນແລ້ວ'; valText = `+${fmt(log.amount)}`; colorClass = 'blue'; canUndo = true; }
           else if (log.type === 'profit_add') { label = 'ກຳໄລເຂົ້າ'; valText = `+${fmt(log.amount)}`; colorClass = 'green'; canUndo = true; }
+          else if (log.type === 'sale_profit') { label = 'ບັນທຶກຂາຍ & ກຳໄລ'; valText = `+${fmt(log.profit)}`; colorClass = 'green'; canUndo = false; }
           return `
             <div class="log-item">
               <div>
@@ -1542,7 +1589,7 @@
       const rem = Math.max(0, m.capital - m.recovered);
       const text = [
         `📌 ສະຫຼຸບບັນຊີ: ${getMemberTitle(key)}`,
-        `• ທຶນที่ລົງ: ${fmt(m.capital)}`,
+        `• ທຶນທີ່ລົງ: ${fmt(m.capital)}`,
         `• ຄືນທຶນແລ້ວ: ${fmt(m.recovered)}`,
         `• ຍັງຄ້າງຄືນທຶນ: ${fmt(rem)}`,
         `• ກຳໄລສະສົມ: ${fmt(m.profit)}`
@@ -1664,9 +1711,7 @@
           m.recovered = Math.max(0, Number(document.getElementById('editRec').value) || 0);
           m.profit = Math.max(0, Number(document.getElementById('editProfit').value) || 0);
           addMemberLog(key, { type: 'edit_direct', note: 'ແກ້ຕົວເລກໂດຍກົງ' });
-          saveState();
-          hideModal();
-          return showToast(`ອັບເດດຕົວເລກຂອງ ${title} ແລ້ວ`);
+          saveState(); hideModal(); return showToast(`ອັບເດດຕົວເລກຂອງ ${title} ແລ້ວ`);
         }
         if (amt <= 0) return showToast('ກະລຸນາໃສ່ຈຳນວນເງິນ');
         if (type === 'member_addCap') {
@@ -1770,36 +1815,35 @@
       showToast('ສ້າງຂໍ້ມູນສຳຮອງແລ້ວ');
     }
 
+    function copyBackupJson() {
+      const box = document.getElementById('backupBox');
+      if (!box.value.trim()) box.value = JSON.stringify(state, null, 2);
+      copyText(box.value, 'ກ໋ອບປີ້ JSON ສຳຮອງແລ້ວ');
+    }
+
+    function downloadBackupFile() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `id-shop-backup-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ໂຫຼດໄຟລ໌ .json ສຳຮອງແລ້ວ');
+    }
+
     function importData() {
       try {
         const raw = document.getElementById('backupBox').value.trim();
-        if (!raw) return showToast('ວາງຂໍ້ມູນກ່ອນ');
+        if (!raw) return showToast('ວາງຂໍ້ມູນ JSON ກ່ອນ');
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.stock) || !Array.isArray(parsed.sold)) {
           return showToast('ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ');
         }
-        const def = defaultState();
-        const mRaw = parsed.members || {};
-        state = {
-          stock: parsed.stock,
-          sold: parsed.sold.map(s => ({ ...s, soldAt: s.soldAt || todayISO(), settled: Boolean(s.settled) })),
-          shopFixed: typeof parsed.shopFixed === 'number' ? parsed.shopFixed : def.shopFixed,
-          shares: {
-            me: Number(parsed.shares?.me ?? def.shares.me),
-            soy: Number(parsed.shares?.soy ?? def.shares.soy),
-            chitsuda: Number(parsed.shares?.chitsuda ?? def.shares.chitsuda)
-          },
-          personalCapitalTotal: typeof parsed.personalCapitalTotal === 'number' ? parsed.personalCapitalTotal : 0,
-          personalCapitalRecovered: typeof parsed.personalCapitalRecovered === 'number' ? parsed.personalCapitalRecovered : 0,
-          shopReserveTotal: typeof parsed.shopReserveTotal === 'number' ? parsed.shopReserveTotal : 0,
-          ledgerLogs: Array.isArray(parsed.ledgerLogs) ? parsed.ledgerLogs : [],
-          members: {
-            me: sanitizeMember(mRaw.me),
-            soy: sanitizeMember(mRaw.soy),
-            chitsuda: sanitizeMember(mRaw.chitsuda)
-          },
-          vaultLogs: Array.isArray(parsed.vaultLogs) ? parsed.vaultLogs : []
-        };
+        state = normalizeImportedState(parsed);
         saveState();
         showToast('ນຳເຂົ້າຂໍ້ມູນສຳເລັດ');
       } catch (e) {
