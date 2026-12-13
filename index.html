@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ-ໂຕເອງ (Complete Auto)</title>
+  <title>ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ-ໂຕເອງ-ໂສ້ຍ-ຈິດສຸດາ</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -29,10 +29,10 @@
       line-height: 1.5;
       padding-bottom: 64px;
     }
-    .wrap { max-width: 740px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
     header { margin-bottom: 14px; }
     .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    h1 { font-size: 1.32rem; margin: 0 0 4px; color: var(--gold); user-select: none; cursor: pointer; }
+    h1 { font-size: 1.28rem; margin: 0 0 4px; color: var(--gold); user-select: none; cursor: pointer; }
     .secret-dot {
       background: var(--card);
       border: 1px solid rgba(255,255,255,0.16);
@@ -42,7 +42,7 @@
       font-size: 0.78rem;
       white-space: nowrap;
     }
-    .sub { color: var(--muted); font-size: 0.85rem; }
+    .sub { color: var(--muted); font-size: 0.84rem; }
 
     /* 6-Card KPI Grid */
     .kpi-grid {
@@ -84,20 +84,20 @@
     /* Navigation Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 16px;
     }
-    @media (min-width: 560px) {
-      .tabs { grid-template-columns: repeat(7, 1fr); }
+    @media (min-width: 600px) {
+      .tabs { grid-template-columns: repeat(8, 1fr); }
     }
     .tab-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 9px 6px;
-      font-size: 0.8rem;
+      padding: 9px 5px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -248,36 +248,17 @@
       border-radius: 999px;
     }
 
-    .partner-card {
-      background: var(--card-2);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 13px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .partner-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 0.75fr auto;
-      gap: 7px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    @media (max-width: 520px) {
-      .partner-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .partner-grid input { padding: 7px 9px; font-size: 0.88rem; }
-    .partner-stats {
+    .split-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(255,255,255,0.1);
-      font-size: 0.8rem;
-      color: var(--muted);
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-bottom: 9px;
     }
+    .split-row input { width: 105px; text-align: right; padding: 7px 9px; font-size: 0.92rem; }
 
     .stat-banner {
       background: var(--card-2);
@@ -370,10 +351,10 @@
   <div class="wrap">
     <header>
       <div class="title-row">
-        <h1 onclick="handleSecretTitleTap()">ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ-ໂຕເອງ</h1>
+        <h1 onclick="handleSecretTitleTap()">ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ</h1>
         <button class="secret-dot" id="privacyBtn" onclick="togglePrivacyMode()">👁 ສະແດງ</button>
       </div>
-      <div class="sub">ສະຫຼຸບ ອາທິດ/ເດືອນ ອໍໂຕ້ • ແຍກທຶນ/ຄືນທຶນ/ກຳໄລໝູ່ແຕ່ລະຄົນ • ແຍກເງິນເກັບ, ຮ້ານໄອດີ &amp; ຄ່າເວັບ</div>
+      <div class="sub">ແຍກບັນຊີ ໂຕເອງ • ໂສ້ຍ • ຈິດສຸດາ • ສະຫຼຸບ ອາທິດ/ເດືອນ ອໍໂຕ້ • ແຍກເງິນເກັບ, ຮ້ານໄອດີ &amp; ຄ່າເວັບ</div>
     </header>
 
     <!-- 6-CARD KPI OVERVIEW -->
@@ -421,15 +402,16 @@
       </div>
     </div>
 
-    <!-- 7 NAVIGATION TABS -->
+    <!-- 8 NAVIGATION TABS (SEPARATE SOY & CHITSUDA) -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('stock', this)">ສະຕັອກ</button>
       <button class="tab-btn" onclick="switchTab('sold', this)">ຂາຍແລ້ວ</button>
       <button class="tab-btn" onclick="switchTab('split', this)">ແບ່ງກຳໄລ</button>
       <button class="tab-btn" onclick="switchTab('fund', this)">ກອງກາງ</button>
       <button class="tab-btn" onclick="switchTab('personal', this)">ໂຕເອງ</button>
+      <button class="tab-btn" onclick="switchTab('soy', this)">ໂສ້ຍ</button>
+      <button class="tab-btn" onclick="switchTab('chitsuda', this)">ຈິດສຸດາ</button>
       <button class="tab-btn" onclick="switchTab('vault', this)">ເງິນເກັບ</button>
-      <button class="tab-btn" onclick="switchTab('save', this)">ສຳຮອງ</button>
     </div>
 
     <!-- TAB 1: STOCK -->
@@ -475,6 +457,16 @@
         </div>
         <div id="stockList"></div>
       </div>
+
+      <div class="card">
+        <div class="card-title">ສຳຮອງຂໍ້ມູນ (Export / Import)</div>
+        <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap">
+          <button class="btn-gold btn-sm" onclick="exportData()">Export ຂໍ້ມູນ</button>
+          <button class="btn-green btn-sm" onclick="importData()">Import ຂໍ້ມູນ</button>
+          <button class="btn-red btn-sm" onclick="openConfirmClear()">ລຶບທັງໝົດ</button>
+        </div>
+        <textarea id="backupBox" rows="4" placeholder="ກົດ Export ເພື່ອສ້າງຂໍ້ຄວາມສຳຮອງ ຫຼື ວາງຂໍ້ຄວາມເກົ່າແລ້ວກົດ Import..."></textarea>
+      </div>
     </div>
 
     <!-- TAB 2: SOLD -->
@@ -488,13 +480,10 @@
       </div>
     </div>
 
-    <!-- TAB 3: PROFIT SPLIT (AUTO WEEKLY/MONTHLY + INDIVIDUAL PARTNER LEDGER) -->
+    <!-- TAB 3: PROFIT SPLIT -->
     <div id="panel-split" class="panel">
       <div class="card">
-        <div class="card-title">
-          <span>ສະຫຼຸບ &amp; ແບ່ງກຳໄລອໍໂຕ້ (ອາທິດ / ເດືອນ)</span>
-          <button class="btn-blue btn-sm" onclick="addPartnerRow()">+ ເພີ່ມໝູ່</button>
-        </div>
+        <div class="card-title">ສະຫຼຸບ &amp; ແບ່ງກຳໄລອໍໂຕ້ (ອາທິດ / ເດືອນ)</div>
 
         <div class="period-bar">
           <button class="period-btn active" id="pBtnOpen" onclick="setPeriodMode('open')">ຍັງບໍ່ປິດຍອດ</button>
@@ -510,34 +499,22 @@
           <button class="preset-chip" onclick="updateShopFixed(28000)">28,000₭</button>
           <button class="preset-chip" onclick="updateShopFixed(35000)">35,000₭</button>
           <button class="preset-chip" onclick="updateShopFixed(50000)">50,000₭</button>
-          <button class="preset-chip" onclick="autoCalcShareByCapital()">⚡ ຄິດ % ຕາມທຶນອໍໂຕ້</button>
         </div>
 
         <div class="warn-box" id="lowProfitWarn">
           ຍອດກຳໄລໜ້ອຍກວ່າຍອດຫັກກອງກາງຮ້ານ — ຍອດແບ່ງໃຫ້ທີມຈຶ່ງເປັນ 0₭
         </div>
 
-        <div class="split-row" style="margin-bottom: 10px;">
-          <div>
-            <div style="font-weight:700; font-size:0.92rem;">ກອງກາງຮ້ານ (ຫັກຄົງທີ່)</div>
-            <div class="gold money-val" style="font-weight:700; font-size:1.02rem;" id="splitShopCutVal">0₭</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <input type="number" min="0" id="splitShopFixedInp" onchange="updateShopFixed(this.value)" style="width: 115px; text-align: right;" />
-            <span>₭</span>
-          </div>
-        </div>
-
-        <div id="partnerRows"></div>
+        <div id="splitRows"></div>
         <div id="splitSummaryBar" class="preview-box" style="margin-top: 10px"></div>
 
         <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
           <button class="btn-green" onclick="commitAutoClose()">
-            ⚡ ປິດຍອດອໍໂຕ້ (ໂອນກອງກາງ + ໂຕເອງ + ໝູ່ແຕ່ລະຄົນ)
+            ⚡ ປິດຍອດອໍໂຕ້ (ໂອນກອງກາງ + ໂຕເອງ + ໂສ້ຍ + ຈິດສຸດາ)
           </button>
           <div style="display: flex; gap: 8px; flex-wrap: wrap">
             <button class="btn-gold" style="flex: 1" onclick="copySummary()">Copy ສະຫຼຸບຍອດ</button>
-            <button class="btn-ghost" onclick="resetSplitDefault()">ຣີເຊັດທີມເລີ່ມຕົ້ນ</button>
+            <button class="btn-ghost" onclick="resetSplitDefault()">ຣີເຊັດ % ເລີ່ມຕົ້ນ</button>
           </div>
         </div>
       </div>
@@ -552,18 +529,9 @@
         </div>
 
         <div class="stat-banner">
-          <div class="stat-row">
-            <span style="color: var(--muted)">ຄ່າເຊົ່າຮ້ານລາຍເດືອນ:</span>
-            <b>110,000₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">ສະຖານະຄ່າເຊົ່າເດືອນນີ້:</span>
-            <b id="fundRentStatus" class="gold">ຍັງຂາດ 110,000₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">ສ່ວນເກີນຈາກຄ່າເຊົ່າ (ທຶນຂະຫຍາຍຮ້ານ):</span>
-            <b id="fundSurplusStatus" class="green money-val">0₭</b>
-          </div>
+          <div class="stat-row"><span style="color: var(--muted)">ຄ່າເຊົ່າຮ້ານລາຍເດືອນ:</span><b>110,000₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">ສະຖານະຄ່າເຊົ່າເດືອນນີ້:</span><b id="fundRentStatus" class="gold">ຍັງຂາດ 110,000₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">ສ່ວນເກີນຈາກຄ່າເຊົ່າ (ທຶນຂະຫຍາຍຮ້ານ):</span><b id="fundSurplusStatus" class="green money-val">0₭</b></div>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px">
@@ -583,18 +551,9 @@
         </div>
 
         <div class="stat-banner">
-          <div class="stat-row">
-            <span style="color: var(--muted)">ທຶນຕັ້ງຕົ້ນທັງໝົດ:</span>
-            <b class="money-val" id="roiTotalDisplay">0₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">ຖອນຄືນແລ້ວ:</span>
-            <b class="green money-val" id="roiRecoveredDisplay">0₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">ຍັງຄ້າງຄືນທຶນອີກ:</span>
-            <b class="gold money-val" id="roiRemainingDisplay">0₭</b>
-          </div>
+          <div class="stat-row"><span style="color: var(--muted)">ທຶນຕັ້ງຕົ້ນທັງໝົດ:</span><b class="money-val" id="roiTotalDisplay">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">ຖອນຄືນແລ້ວ:</span><b class="green money-val" id="roiRecoveredDisplay">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="gold money-val" id="roiRemainingDisplay">0₭</b></div>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px">
@@ -602,9 +561,7 @@
           <button class="btn-blue btn-sm" onclick="openFundModal('editInitialCap')">ແກ້ທຶນຕັ້ງຕົ້ນ</button>
           <button class="btn-ghost btn-sm" onclick="openFundModal('editRecoveredExact')">ແກ້ຍອດຖອນຄືນແລ້ວ</button>
         </div>
-        <button class="btn-red btn-sm" style="width: 100%" onclick="openConfirmResetFund()">
-          ຣີເຊັດສ່ວນກອງກາງ &amp; ຄືນທຶນເປັນ 0₭
-        </button>
+        <button class="btn-red btn-sm" style="width: 100%" onclick="openConfirmResetFund()">ຣີເຊັດສ່ວນກອງກາງ &amp; ຄືນທຶນເປັນ 0₭</button>
       </div>
 
       <div class="card">
@@ -625,49 +582,110 @@
         </div>
 
         <div class="stat-banner">
-          <div class="stat-row">
-            <span style="color: var(--muted)">1. ທຶນ:</span>
-            <b class="gold money-val" id="pCapVal">0₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">2. ຄືນທຶນແລ້ວ:</span>
-            <b class="blue money-val" id="pRecVal">0₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span>
-            <b class="money-val" id="pRemVal">0₭</b>
-          </div>
+          <div class="stat-row"><span style="color: var(--muted)">1. ທຶນ:</span><b class="gold money-val" id="pCapVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນແລ້ວ:</span><b class="blue money-val" id="pRecVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="money-val" id="pRemVal">0₭</b></div>
           <div class="stat-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; margin-top: 6px;">
-            <span style="color: var(--muted)">3. ກຳໄລສະສົມ:</span>
-            <b class="green money-val" id="pProfitVal">0₭</b>
+            <span style="color: var(--muted)">3. ກຳໄລສະສົມ:</span><b class="green money-val" id="pProfitVal">0₭</b>
           </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">4. ຍອດຂາຍລວມ:</span>
-            <b class="money-val" id="pSalesVal">0₭</b>
-          </div>
+          <div class="stat-row"><span style="color: var(--muted)">4. ຍອດຂາຍລວມ:</span><b class="money-val" id="pSalesVal">0₭</b></div>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
-          <button class="btn-gold btn-sm" onclick="openPersonalModal('addCap')">+ ເພີ່ມທຶນ</button>
-          <button class="btn-blue btn-sm" onclick="openPersonalModal('addRec')">+ ບັນທຶກຄືນທຶນ</button>
-          <button class="btn-green btn-sm" onclick="openPersonalModal('addSaleProfit')">+ ບັນທຶກຂາຍ &amp; ກຳໄລ</button>
-          <button class="btn-ghost btn-sm" onclick="openPersonalEditAllModal()">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
+          <button class="btn-gold btn-sm" onclick="openMemberModal('me', 'addCap')">+ ເພີ່ມທຶນ</button>
+          <button class="btn-blue btn-sm" onclick="openMemberModal('me', 'addRec')">+ ບັນທຶກຄືນທຶນ</button>
+          <button class="btn-green btn-sm" onclick="openMemberModal('me', 'addProfit')">+ ບັນທຶກກຳໄລ</button>
+          <button class="btn-ghost btn-sm" onclick="openMemberEditModal('me')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <button class="btn-gold btn-sm" style="flex: 1" onclick="copyPersonalSummary()">Copy ສະຫຼຸບໂຕເອງ</button>
-          <button class="btn-ghost btn-sm" onclick="undoLastPersonalLog()">↩ ຍ້ອນຄືນ</button>
-          <button class="btn-red btn-sm" onclick="openConfirmResetPersonal()">ລ້າງເປັນ 0</button>
+          <button class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('me')">Copy ສະຫຼຸບໂຕເອງ</button>
+          <button class="btn-ghost btn-sm" onclick="undoMemberLog('me')">↩ ຍ້ອນຄືນ</button>
+          <button class="btn-red btn-sm" onclick="resetMember('me')">ລ້າງເປັນ 0</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">ປະຫວັດບັນຊີໂຕເອງ</div>
-        <div id="personalLogList"></div>
+        <div id="meLogList"></div>
       </div>
     </div>
 
-    <!-- TAB 6: SAVINGS & EXPENSES VAULT ("ເງິນເກັບ") -->
+    <!-- TAB 6: SOY ACCOUNT ("ໂສ້ຍ") -->
+    <div id="panel-soy" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>ບັນຊີຂອງ ໂສ້ຍ</span>
+          <span class="blue" id="soyRoiBadge">ຄືນທຶນ 0%</span>
+        </div>
+
+        <div class="stat-banner">
+          <div class="stat-row"><span style="color: var(--muted)">1. ທຶນທີ່ ໂສ້ຍ ລົງ:</span><b class="gold money-val" id="soyCapVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນໃຫ້ ໂສ້ຍ ແລ້ວ:</span><b class="blue money-val" id="soyRecVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="money-val" id="soyRemVal">0₭</b></div>
+          <div class="stat-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; margin-top: 6px;">
+            <span style="color: var(--muted)">3. ກຳໄລສະສົມຂອງ ໂສ້ຍ:</span><b class="green money-val" id="soyProfitVal">0₭</b>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
+          <button class="btn-gold btn-sm" onclick="openMemberModal('soy', 'addCap')">+ ໂສ້ຍ ລົງທຶນເພີ່ມ</button>
+          <button class="btn-blue btn-sm" onclick="openMemberModal('soy', 'addRec')">+ ຄືນທຶນໃຫ້ ໂສ້ຍ</button>
+          <button class="btn-green btn-sm" onclick="openMemberModal('soy', 'addProfit')">+ ບັນທຶກກຳໄລ ໂສ້ຍ</button>
+          <button class="btn-ghost btn-sm" onclick="openMemberEditModal('soy')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('soy')">Copy ສະຫຼຸບ ໂສ້ຍ</button>
+          <button class="btn-ghost btn-sm" onclick="undoMemberLog('soy')">↩ ຍ້ອນຄືນ</button>
+          <button class="btn-red btn-sm" onclick="resetMember('soy')">ລ້າງເປັນ 0</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ປະຫວັດລາຍການຂອງ ໂສ້ຍ</div>
+        <div id="soyLogList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 7: CHITSUDA ACCOUNT ("ຈິດສຸດາ") -->
+    <div id="panel-chitsuda" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>ບັນຊີຂອງ ຈິດສຸດາ</span>
+          <span class="purple" id="chitsudaRoiBadge">ຄືນທຶນ 0%</span>
+        </div>
+
+        <div class="stat-banner">
+          <div class="stat-row"><span style="color: var(--muted)">1. ທຶນທີ່ ຈິດສຸດາ ລົງ:</span><b class="gold money-val" id="chitsudaCapVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນໃຫ້ ຈິດສຸດາ ແລ້ວ:</span><b class="blue money-val" id="chitsudaRecVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="money-val" id="chitsudaRemVal">0₭</b></div>
+          <div class="stat-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; margin-top: 6px;">
+            <span style="color: var(--muted)">3. ກຳໄລສະສົມຂອງ ຈິດສຸດາ:</span><b class="green money-val" id="chitsudaProfitVal">0₭</b>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
+          <button class="btn-gold btn-sm" onclick="openMemberModal('chitsuda', 'addCap')">+ ຈິດສຸດາ ລົງທຶນເພີ່ມ</button>
+          <button class="btn-blue btn-sm" onclick="openMemberModal('chitsuda', 'addRec')">+ ຄືນທຶນໃຫ້ ຈິດສຸດາ</button>
+          <button class="btn-green btn-sm" onclick="openMemberModal('chitsuda', 'addProfit')">+ ບັນທຶກກຳໄລ ຈິດສຸດາ</button>
+          <button class="btn-ghost btn-sm" onclick="openMemberEditModal('chitsuda')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('chitsuda')">Copy ສະຫຼຸບ ຈິດສຸດາ</button>
+          <button class="btn-ghost btn-sm" onclick="undoMemberLog('chitsuda')">↩ ຍ້ອນຄືນ</button>
+          <button class="btn-red btn-sm" onclick="resetMember('chitsuda')">ລ້າງເປັນ 0</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ປະຫວັດລາຍການຂອງ ຈິດສຸດາ</div>
+        <div id="chitsudaLogList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 8: SAVINGS & EXPENSES VAULT ("ເງິນເກັບ") -->
     <div id="panel-vault" class="panel">
       <div class="card">
         <div class="card-title">
@@ -676,17 +694,10 @@
         </div>
 
         <div class="stat-banner">
-          <div class="stat-row">
-            <span style="color: var(--muted)">• ເງິນເກັບ/ລາຍຮັບເຂົ້າທັງໝົດ:</span>
-            <b class="green money-val" id="vTotalIn">0₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">• ລາຍຈ່າຍອອກທັງໝົດ:</span>
-            <b class="red money-val" id="vTotalOut">0₭</b>
-          </div>
+          <div class="stat-row"><span style="color: var(--muted)">• ເງິນເກັບ/ລາຍຮັບເຂົ້າທັງໝົດ:</span><b class="green money-val" id="vTotalIn">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">• ລາຍຈ່າຍອອກທັງໝົດ:</span><b class="red money-val" id="vTotalOut">0₭</b></div>
           <div class="stat-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 7px; margin-top: 7px;">
-            <span style="font-weight: 700;">= ເງິນເກັບຄົງເຫຼືອທັງໝົດ:</span>
-            <b class="gold money-val" style="font-size: 1.08rem;" id="vNetBalance">0₭</b>
+            <span style="font-weight: 700;">= ເງິນເກັບຄົງເຫຼືອທັງໝົດ:</span><b class="gold money-val" style="font-size: 1.08rem;" id="vNetBalance">0₭</b>
           </div>
         </div>
 
@@ -694,18 +705,9 @@
           <div style="font-size: 0.84rem; color: var(--gold); font-weight: 700; margin-bottom: 6px;">
             ແຍກລາຍຈ່າຍຕາມໝວດ (ເພື່ອໃຫ້ຮູ້ວ່າຈ່າຍຫຍັງແດ່):
           </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">- ຈ່າຍສ່ວນຕົວ / ທົ່ວໄປ:</span>
-            <b class="money-val" id="vCatPersonal">0₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">- ຈ່າຍກ່ຽວກັບຮ້ານໄອດີ:</span>
-            <b class="blue money-val" id="vCatIdShop">0₭</b>
-          </div>
-          <div class="stat-row">
-            <span style="color: var(--muted)">- ຈ່າຍຄ່າເວັບ / ລະບົບ:</span>
-            <b class="purple money-val" id="vCatWeb">0₭</b>
-          </div>
+          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍສ່ວນຕົວ / ທົ່ວໄປ:</span><b class="money-val" id="vCatPersonal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍກ່ຽວກັບຮ້ານໄອດີ:</span><b class="blue money-val" id="vCatIdShop">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍຄ່າເວັບ / ລະບົບ:</span><b class="purple money-val" id="vCatWeb">0₭</b></div>
         </div>
 
         <div class="form-grid">
@@ -747,26 +749,6 @@
         <div id="vaultList"></div>
       </div>
     </div>
-
-    <!-- TAB 7: BACKUP -->
-    <div id="panel-save" class="panel">
-      <div class="card">
-        <div class="card-title">ສຳຮອງຂໍ້ມູນ (Export / Import)</div>
-        <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0">
-          ຂໍ້ມູນທັງໝົດຖືກບັນທຶກໃນ Browser ຂອງເຄື່ອງນີ້ອັດຕະໂນມັດ. ກົດ Export ເພື່ອກ໋ອບປີ້ຂໍ້ມູນເກັບໄວ້ໃນ Note ກັນຫາຍ.
-        </p>
-        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
-          <button class="btn-gold" onclick="exportData()">Export ຂໍ້ມູນ</button>
-          <button class="btn-green" onclick="importData()">Import ຂໍ້ມູນ</button>
-          <button class="btn-red" onclick="openConfirmClear()">ລຶບທັງໝົດ</button>
-        </div>
-        <textarea
-          id="backupBox"
-          rows="6"
-          placeholder="ກົດ Export ເພື່ອສ້າງຂໍ້ຄວາມສຳຮອງ ຫຼື ວາງຂໍ້ຄວາມເກົ່າແລ້ວກົດ Import..."
-        ></textarea>
-      </div>
-    </div>
   </div>
 
   <!-- MODAL DIALOG -->
@@ -777,31 +759,23 @@
       <div id="modalInputArea">
         <label for="modalAmountInput" id="modalAmountLabel">ຈຳນວນເງິນ (₭)</label>
         <input id="modalAmountInput" type="number" min="0" placeholder="0" />
-        <div id="modalSecondWrap" style="margin-top: 10px; display: none">
-          <label for="modalSecondInput" id="modalSecondLabel">ກຳໄລທີ່ໄດ້ (₭)</label>
-          <input id="modalSecondInput" type="number" min="0" placeholder="0" />
-        </div>
         <div id="modalNoteWrap" style="margin-top: 10px">
-          <label for="modalNoteInput">ໝາຍເຫດ (ທາງເລືອກ)</label>
-          <input id="modalNoteInput" placeholder="ເຊັ່ນ: ຮອບທີ 1, ຂາຍໄອດີ..." />
+          <label for="modalNoteInput">ໝາຍເຫດ (ເຊັ່ນ: ໄອດີໃດ, ລົງທຶນຊຸດໃດ)</label>
+          <input id="modalNoteInput" placeholder="ເຊັ່ນ: ໄອດີ 2 ຜົນແດງ..." />
         </div>
       </div>
       <div id="modalEditAllArea" style="display: none">
         <div style="margin-bottom: 8px">
-          <label for="editAllCap">1. ທຶນ (₭)</label>
-          <input id="editAllCap" type="number" min="0" placeholder="0" />
+          <label for="editCap">1. ທຶນ (₭)</label>
+          <input id="editCap" type="number" min="0" placeholder="0" />
         </div>
         <div style="margin-bottom: 8px">
-          <label for="editAllRec">2. ຄືນທຶນແລ້ວ (₭)</label>
-          <input id="editAllRec" type="number" min="0" placeholder="0" />
-        </div>
-        <div style="margin-bottom: 8px">
-          <label for="editAllProfit">3. ກຳໄລສະສົມ (₭)</label>
-          <input id="editAllProfit" type="number" min="0" placeholder="0" />
+          <label for="editRec">2. ຄືນທຶນແລ້ວ (₭)</label>
+          <input id="editRec" type="number" min="0" placeholder="0" />
         </div>
         <div>
-          <label for="editAllSales">4. ຍອດຂາຍລວມ (₭)</label>
-          <input id="editAllSales" type="number" min="0" placeholder="0" />
+          <label for="editProfit">3. ກຳໄລສະສົມ (₭)</label>
+          <input id="editProfit" type="number" min="0" placeholder="0" />
         </div>
       </div>
       <div class="modal-actions">
@@ -814,7 +788,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'id_shop_tracker_complete_v4';
+    const STORAGE_KEY = 'id_shop_tracker_soy_chitsuda_v5';
     const MONTHLY_RENT = 110000;
     let mult = 1;
     let periodMode = 'open';
@@ -831,39 +805,36 @@
       return `${y}-${m}-${day}`;
     }
 
+    function emptyMember() {
+      return { capital: 0, recovered: 0, profit: 0, logs: [] };
+    }
+
     function defaultState() {
       return {
         stock: [],
         sold: [],
         shopFixed: 35000,
-        partners: [
-          { id: 1, name: 'ໂຕເອງ', capital: 0, recovered: 0, profit: 0, pct: 65, isMe: true },
-          { id: 2, name: 'ໝູ່ 1', capital: 0, recovered: 0, profit: 0, pct: 35, isMe: false }
-        ],
+        shares: { me: 60, soy: 20, chitsuda: 20 },
         personalCapitalTotal: 0,
         personalCapitalRecovered: 0,
         shopReserveTotal: 0,
         ledgerLogs: [],
-        personal: {
-          capital: 0,
-          recovered: 0,
-          profit: 0,
-          sales: 0,
-          logs: []
+        members: {
+          me: emptyMember(),
+          soy: emptyMember(),
+          chitsuda: emptyMember()
         },
         vaultLogs: []
       };
     }
 
-    function normalizePartner(p, idx, isMe = false) {
+    function sanitizeMember(m) {
+      const raw = m || {};
       return {
-        id: p.id || Date.now() + idx,
-        name: isMe ? 'ໂຕເອງ' : (p.name || `ໝູ່ ${idx}`),
-        capital: Math.max(0, Number(p.capital) || 0),
-        recovered: Math.max(0, Number(p.recovered) || 0),
-        profit: Math.max(0, Number(p.profit) || 0),
-        pct: Math.max(0, Number(p.pct) || 0),
-        isMe
+        capital: Math.max(0, Number(raw.capital) || 0),
+        recovered: Math.max(0, Number(raw.recovered) || 0),
+        profit: Math.max(0, Number(raw.profit) || 0),
+        logs: Array.isArray(raw.logs) ? raw.logs : []
       };
     }
 
@@ -873,12 +844,7 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         const def = defaultState();
-        const pRaw = parsed.personal || {};
-        const rawPartners = Array.isArray(parsed.partners) && parsed.partners.length
-          ? parsed.partners
-          : def.partners;
-        const partners = rawPartners.map((p, i) => normalizePartner(p, i + 1, Boolean(p.isMe || i === 0)));
-
+        const mRaw = parsed.members || {};
         return {
           stock: Array.isArray(parsed.stock) ? parsed.stock : [],
           sold: Array.isArray(parsed.sold) ? parsed.sold.map(s => ({
@@ -887,17 +853,19 @@
             settled: Boolean(s.settled)
           })) : [],
           shopFixed: typeof parsed.shopFixed === 'number' ? parsed.shopFixed : def.shopFixed,
-          partners,
+          shares: {
+            me: Number(parsed.shares?.me ?? def.shares.me),
+            soy: Number(parsed.shares?.soy ?? def.shares.soy),
+            chitsuda: Number(parsed.shares?.chitsuda ?? def.shares.chitsuda)
+          },
           personalCapitalTotal: typeof parsed.personalCapitalTotal === 'number' ? parsed.personalCapitalTotal : 0,
           personalCapitalRecovered: typeof parsed.personalCapitalRecovered === 'number' ? parsed.personalCapitalRecovered : 0,
           shopReserveTotal: typeof parsed.shopReserveTotal === 'number' ? parsed.shopReserveTotal : 0,
           ledgerLogs: Array.isArray(parsed.ledgerLogs) ? parsed.ledgerLogs : [],
-          personal: {
-            capital: typeof pRaw.capital === 'number' ? pRaw.capital : 0,
-            recovered: typeof pRaw.recovered === 'number' ? pRaw.recovered : 0,
-            profit: typeof pRaw.profit === 'number' ? pRaw.profit : 0,
-            sales: typeof pRaw.sales === 'number' ? pRaw.sales : 0,
-            logs: Array.isArray(pRaw.logs) ? pRaw.logs : []
+          members: {
+            me: sanitizeMember(mRaw.me),
+            soy: sanitizeMember(mRaw.soy),
+            chitsuda: sanitizeMember(mRaw.chitsuda)
           },
           vaultLogs: Array.isArray(parsed.vaultLogs) ? parsed.vaultLogs : []
         };
@@ -928,7 +896,7 @@
       setTimeout(() => { secretTapCount = 0; }, 1200);
       if (secretTapCount >= 3) {
         secretTapCount = 0;
-        switchTab('vault', document.querySelectorAll('.tabs .tab-btn')[5]);
+        switchTab('vault', document.querySelectorAll('.tabs .tab-btn')[7]);
         showToast('ເປີດເມນູເງິນເກັບ & ລາຍຈ່າຍແລ້ວ');
       }
     }
@@ -946,9 +914,7 @@
       document.getElementById('panel-' + name).classList.add('active');
       if (btn) btn.classList.add('active');
       if (name === 'split') syncSplitBaseByPeriod();
-      if (name === 'fund') renderFundTab();
-      if (name === 'personal') renderPersonalTab();
-      if (name === 'vault') renderVaultTab();
+      else renderAll();
     }
 
     function setMult(n, btn) {
@@ -976,13 +942,7 @@
       const sellPrice = Number(document.getElementById('inpPrice').value) || 0;
       if (!name) return showToast('ກະລຸນາໃສ່ຊື່ສິນຄ້າກ່ອນ');
 
-      state.stock.unshift({
-        id: Date.now(),
-        name,
-        qty,
-        unitCost: totalCost / qty,
-        sellPrice
-      });
+      state.stock.unshift({ id: Date.now(), name, qty, unitCost: totalCost / qty, sellPrice });
       document.getElementById('inpName').value = '';
       document.getElementById('inpCost').value = '';
       document.getElementById('inpPrice').value = '';
@@ -998,7 +958,6 @@
       const item = state.stock[idx];
       const step = delta * mult;
       const newQty = item.qty + step;
-
       if (newQty < 0) return showToast('ສະຕັອກຄ້າງບໍ່ພໍສຳລັບຫັກ x' + Math.abs(step));
 
       if (step < 0) {
@@ -1029,15 +988,7 @@
       const s = state.sold[idx];
       const existing = state.stock.find(x => x.name === s.name && Math.abs(x.unitCost - s.unitCost) < 0.01);
       if (existing) existing.qty += s.qty;
-      else {
-        state.stock.unshift({
-          id: Date.now() + Math.random(),
-          name: s.name,
-          qty: s.qty,
-          unitCost: s.unitCost,
-          sellPrice: s.sellPrice
-        });
-      }
+      else state.stock.unshift({ id: Date.now() + Math.random(), name: s.name, qty: s.qty, unitCost: s.unitCost, sellPrice: s.sellPrice });
       state.sold.splice(idx, 1);
       saveState();
       showToast(`ຍ້ອນຄືນ "${s.name}" ×${s.qty} ກັບສະຕັອກແລ້ວ`);
@@ -1050,7 +1001,6 @@
       document.getElementById('modalTitle').textContent = 'ຕັ້ງລາຄາຂາຍຕໍ່ໜ່ວຍ';
       document.getElementById('modalDesc').textContent = `ສິນຄ້າ: ${item.name}`;
       document.getElementById('modalInputArea').style.display = 'block';
-      document.getElementById('modalSecondWrap').style.display = 'none';
       document.getElementById('modalEditAllArea').style.display = 'none';
       document.getElementById('modalAmountLabel').textContent = 'ລາຄາຂາຍຕໍ່ໜ່ວຍ (₭)';
       document.getElementById('modalAmountInput').value = item.sellPrice || '';
@@ -1090,14 +1040,9 @@
       const now = new Date();
       const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
       const curYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-
       if (mode === 'open') return getSoldSummary(s => !s.settled).profit;
-      if (mode === 'week') {
-        return getSoldSummary(s => new Date((s.soldAt || todayISO()) + 'T00:00:00') >= weekAgo).profit;
-      }
-      if (mode === 'month') {
-        return getSoldSummary(s => (s.soldAt || todayISO()).startsWith(curYM)).profit;
-      }
+      if (mode === 'week') return getSoldSummary(s => new Date((s.soldAt || todayISO()) + 'T00:00:00') >= weekAgo).profit;
+      if (mode === 'month') return getSoldSummary(s => (s.soldAt || todayISO()).startsWith(curYM)).profit;
       return getSoldSummary().profit;
     }
 
@@ -1133,8 +1078,7 @@
       document.getElementById('kpiShopReserve').textContent = fmt(shopRes);
       document.getElementById('rentProgressBar').style.width = rentPct + '%';
       if (shopRes >= MONTHLY_RENT) {
-        document.getElementById('kpiRentNote').innerHTML =
-          `<span class="green">ຄົບຄ່າເຊົ່າ 110,000₭ ແລ້ວ</span> (ເຫຼືອທຶນຮ້ານ ${fmt(shopRes - MONTHLY_RENT)})`;
+        document.getElementById('kpiRentNote').innerHTML = `<span class="green">ຄົບຄ່າເຊົ່າ 110,000₭ ແລ້ວ</span> (ເຫຼືອທຶນຮ້ານ ${fmt(shopRes - MONTHLY_RENT)})`;
       } else {
         document.getElementById('kpiRentNote').textContent = `ຍັງຂາດຄ່າເຊົ່າອີກ ${fmt(MONTHLY_RENT - shopRes)}`;
       }
@@ -1184,11 +1128,8 @@
       } else {
         soldEl.innerHTML = state.sold.map(s => {
           const lineSales = s.sellPrice * s.qty;
-          const lineCost = s.unitCost * s.qty;
-          const lineProfit = lineSales - lineCost;
-          const stBadge = s.settled
-            ? '<span class="badge-settled">ປິດຍອດແລ້ວ</span>'
-            : '<span class="badge-open">ລໍຖ້າປິດຍອດ</span>';
+          const lineProfit = lineSales - (s.unitCost * s.qty);
+          const stBadge = s.settled ? '<span class="badge-settled">ປິດຍອດແລ້ວ</span>' : '<span class="badge-open">ລໍຖ້າປິດຍອດ</span>';
           return `
             <div class="item">
               <div class="item-top">
@@ -1210,7 +1151,9 @@
 
       renderSplit();
       renderFundTab();
-      renderPersonalTab();
+      renderMemberTab('me', 'personal', 'p');
+      renderMemberTab('soy', 'soy', 'soy');
+      renderMemberTab('chitsuda', 'chitsuda', 'chitsuda');
       renderVaultTab();
 
       document.querySelectorAll('.money-val').forEach(el => {
@@ -1218,73 +1161,9 @@
       });
     }
 
-    function addPartnerRow() {
-      const idx = state.partners.length + 1;
-      state.partners.push({
-        id: Date.now() + Math.random(),
-        name: `ໝູ່ ${idx}`,
-        capital: 0,
-        recovered: 0,
-        profit: 0,
-        pct: 0,
-        isMe: false
-      });
-      saveState();
-      showToast('ເພີ່ມໝູ່ເຂົ້າລະບົບແບ່ງກຳໄລແລ້ວ');
-    }
-
-    function removePartnerRow(id) {
-      const target = state.partners.find(p => p.id === id);
-      if (!target || target.isMe) return showToast('ບໍ່ສາມາດລຶບຊ່ອງ "ໂຕເອງ" ໄດ້');
-      if (state.partners.length <= 2) return showToast('ຄວນມີຢ່າງໜ້ອຍ 2 ຄົນ');
-      state.partners = state.partners.filter(p => p.id !== id);
-      saveState();
-    }
-
-    function updatePartnerField(id, field, val) {
-      const p = state.partners.find(x => x.id === id);
-      if (!p) return;
-      if (field === 'name') p.name = val;
-      else p[field] = Math.max(0, Number(val) || 0);
-      saveState();
-    }
-
-    function openPartnerRecoverModal(id) {
-      const p = state.partners.find(x => x.id === id);
-      if (!p) return;
-      activeModalContext = { type: 'partner_recover', id };
-      document.getElementById('modalTitle').textContent = `ບັນທຶກຄືນທຶນໃຫ້ ${p.name}`;
-      document.getElementById('modalDesc').textContent = `ທຶນ: ${fmt(p.capital)} • ຄືນແລ້ວ: ${fmt(p.recovered)}`;
-      document.getElementById('modalInputArea').style.display = 'block';
-      document.getElementById('modalSecondWrap').style.display = 'none';
-      document.getElementById('modalEditAllArea').style.display = 'none';
-      document.getElementById('modalAmountLabel').textContent = 'ຈຳນວນທີ່ຄືນທຶນໃຫ້ (₭)';
-      document.getElementById('modalAmountInput').value = '';
-      document.getElementById('modalNoteWrap').style.display = 'none';
-      document.getElementById('modalConfirmBtn').className = 'btn-blue';
-      document.getElementById('modalConfirmBtn').textContent = 'ບັນທຶກຄືນທຶນ';
-      document.getElementById('modalBackdrop').classList.add('open');
-    }
-
-    function autoCalcShareByCapital() {
-      const totalCap = state.partners.reduce((s, p) => s + (Number(p.capital) || 0), 0);
-      if (totalCap <= 0) return showToast('ໃສ່ທຶນຂອງແຕ່ລະຄົນກ່ອນຈຶ່ງຄິດ % ອໍໂຕ້ໄດ້');
-      let allocated = 0;
-      state.partners.forEach((p, i) => {
-        if (i === state.partners.length - 1) p.pct = Math.max(0, 100 - allocated);
-        else {
-          const share = Math.round(((Number(p.capital) || 0) / totalCap) * 100);
-          p.pct = share;
-          allocated += share;
-        }
-      });
-      saveState();
-      showToast('ຄິດ % ຕາມສັດສ່ວນທຶນອໍໂຕ້ແລ້ວ');
-    }
-
     function resetSplitDefault() {
       state.shopFixed = 35000;
-      state.partners = defaultState().partners;
+      state.shares = { me: 60, soy: 20, chitsuda: 20 };
       saveState();
       showToast('ຣີເຊັດຄ່າແບ່ງເລີ່ມຕົ້ນແລ້ວ');
     }
@@ -1295,14 +1174,11 @@
       const shopCut = Math.min(profitBase, fixedInp);
       const distributable = Math.max(0, profitBase - shopCut);
 
-      const rows = state.partners.map(p => ({
-        ...p,
-        pct: Number(p.pct) || 0,
-        capital: Number(p.capital) || 0,
-        recovered: Number(p.recovered) || 0,
-        profit: Number(p.profit) || 0,
-        roundShare: (distributable * (Number(p.pct) || 0)) / 100
-      }));
+      const rows = [
+        { key: 'me', label: 'ໂຕເອງ', pct: Number(state.shares.me) || 0 },
+        { key: 'soy', label: 'ໂສ້ຍ', pct: Number(state.shares.soy) || 0 },
+        { key: 'chitsuda', label: 'ຈິດສຸດາ', pct: Number(state.shares.chitsuda) || 0 }
+      ].map(r => ({ ...r, amount: (distributable * r.pct) / 100 }));
 
       const totalPct = rows.reduce((s, r) => s + r.pct, 0);
       const isShort = profitBase < fixedInp;
@@ -1314,46 +1190,35 @@
       if (baseEl && baseEl.value === '') baseEl.value = Math.round(getPeriodProfit(periodMode));
 
       const calc = getSplitCalculation();
-      document.getElementById('splitShopFixedInp').value = state.shopFixed;
-      document.getElementById('splitShopCutVal').textContent = fmt(calc.shopCut);
       document.getElementById('lowProfitWarn').classList.toggle('show', calc.isShort && calc.profitBase > 0);
 
-      document.getElementById('partnerRows').innerHTML = calc.rows.map(r => {
-        const remCap = Math.max(0, r.capital - r.recovered);
-        return `
-          <div class="partner-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-weight:700;">${escapeHtml(r.name)} ${r.isMe ? '<span class="gold">(ຫຼັກ)</span>' : ''}</span>
-              <b class="green money-val" style="font-size:1.02rem;">ຮອບນີ້: +${fmt(r.roundShare)}</b>
-            </div>
-            <div class="partner-grid">
-              <div>
-                <label>ຊື່</label>
-                <input value="${escapeHtml(r.name)}" ${r.isMe ? 'readonly' : ''} onchange="updatePartnerField(${r.id}, 'name', this.value)" />
-              </div>
-              <div>
-                <label>ທຶນທີ່ລົງ (₭)</label>
-                <input type="number" min="0" value="${r.capital}" onchange="updatePartnerField(${r.id}, 'capital', this.value)" />
-              </div>
-              <div>
-                <label>ສ່ວນແບ່ງ (%)</label>
-                <input type="number" min="0" max="100" value="${r.pct}" onchange="updatePartnerField(${r.id}, 'pct', this.value)" />
-              </div>
-              <div style="align-self:end;">
-                ${r.isMe ? '' : `<button class="btn-red btn-sm" onclick="removePartnerRow(${r.id})">ລຶບ</button>`}
-              </div>
-            </div>
-            <div class="partner-stats">
-              <div>
-                ຄືນແລ້ວ: <b class="blue money-val">${fmt(r.recovered)}</b>
-                • ຄ້າງຄືນ: <b class="gold money-val">${fmt(remCap)}</b>
-                • ກຳໄລສະສົມ: <b class="green money-val">${fmt(r.profit)}</b>
-              </div>
-              ${r.isMe ? '' : `<button class="btn-blue btn-sm" style="padding:4px 9px; font-size:0.76rem;" onclick="openPartnerRecoverModal(${r.id})">+ ຄືນທຶນ</button>`}
-            </div>
+      let html = `
+        <div class="split-row">
+          <div>
+            <div style="font-weight:700; font-size:0.94rem;">ກອງກາງຮ້ານ (ຫັກຄົງທີ່)</div>
+            <div class="gold money-val" style="font-weight:700; font-size:1.03rem;">${fmt(calc.shopCut)}</div>
           </div>
-        `;
-      }).join('');
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" min="0" value="${state.shopFixed}" onchange="updateShopFixed(this.value)" />
+            <span>₭</span>
+          </div>
+        </div>
+      `;
+
+      html += calc.rows.map(r => `
+        <div class="split-row">
+          <div>
+            <div style="font-weight:700; font-size:0.94rem;">${r.label}</div>
+            <div class="green money-val" style="font-weight:700; font-size:1.03rem;">${fmt(r.amount)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" min="0" max="100" value="${r.pct}" onchange="updateSharePct('${r.key}', this.value)" />
+            <span>%</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('splitRows').innerHTML = html;
 
       const pctStatus = calc.totalPct === 100
         ? `<span class="green">ສ່ວນແບ່ງລວມ: 100%</span>`
@@ -1369,11 +1234,13 @@
       saveState();
     }
 
+    function updateSharePct(key, val) {
+      state.shares[key] = Math.max(0, Number(val) || 0);
+      saveState();
+    }
+
     function commitAutoClose() {
       const calc = getSplitCalculation();
-      const meRow = calc.rows.find(r => r.isMe);
-      const myShare = meRow ? meRow.roundShare : 0;
-
       if (calc.shopCut <= 0 && calc.distributable <= 0) {
         return showToast('ບໍ່ມີຍອດກຳໄລໃຫ້ປິດຍອດອໍໂຕ້');
       }
@@ -1383,29 +1250,19 @@
         addLedgerLog('shop_in', calc.shopCut, `ປິດຍອດອໍໂຕ້ (${periodMode})`);
       }
 
-      state.partners.forEach(p => {
-        const share = (calc.distributable * (Number(p.pct) || 0)) / 100;
-        if (share > 0) {
-          p.profit = (Number(p.profit) || 0) + share;
+      calc.rows.forEach(r => {
+        if (r.amount > 0) {
+          state.members[r.key].profit += r.amount;
+          addMemberLog(r.key, { type: 'profit_add', amount: r.amount, note: `ປິດຍອດອໍໂຕ້ (${periodMode})` });
         }
       });
-
-      if (myShare > 0) {
-        state.personal.profit = (Number(state.personal.profit) || 0) + myShare;
-        addPersonalLog({
-          type: 'sale_profit',
-          sales: 0,
-          profit: myShare,
-          note: `ຮັບກຳໄລຈາກປິດຍອດອໍໂຕ້ (${periodMode})`
-        });
-      }
 
       if (periodMode === 'open') {
         state.sold.forEach(s => { s.settled = true; });
       }
 
       saveState();
-      showToast(`ປິດຍອດອໍໂຕ້ສຳເລັດ! ກອງກາງ +${fmt(calc.shopCut)} | ໂຕເອງ +${fmt(myShare)}`);
+      showToast(`ປິດຍອດອໍໂຕ້ສຳເລັດ! ກອງກາງ +${fmt(calc.shopCut)}`);
     }
 
     function addLedgerLog(type, amount, note) {
@@ -1499,7 +1356,6 @@
       const confirmBtn = document.getElementById('modalConfirmBtn');
 
       document.getElementById('modalInputArea').style.display = 'block';
-      document.getElementById('modalSecondWrap').style.display = 'none';
       document.getElementById('modalEditAllArea').style.display = 'none';
       noteWrap.style.display = 'block';
       amtInput.value = '';
@@ -1556,27 +1412,35 @@
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
-    function renderPersonalTab() {
-      const p = state.personal;
-      const rem = Math.max(0, p.capital - p.recovered);
-      const pct = p.capital > 0 ? Math.min(100, Math.round((p.recovered / p.capital) * 100)) : 0;
+    function getMemberTitle(key) {
+      if (key === 'soy') return 'ໂສ້ຍ';
+      if (key === 'chitsuda') return 'ຈິດສຸດາ';
+      return 'ໂຕເອງ';
+    }
 
-      document.getElementById('personalRoiBadge').textContent = `ຄືນທຶນ ${pct}%`;
-      document.getElementById('pCapVal').textContent = fmt(p.capital);
-      document.getElementById('pRecVal').textContent = fmt(p.recovered);
-      document.getElementById('pRemVal').textContent = fmt(rem);
-      document.getElementById('pProfitVal').textContent = fmt(p.profit);
-      document.getElementById('pSalesVal').textContent = fmt(p.sales);
+    function renderMemberTab(key, panelPrefix, idPrefix) {
+      const m = state.members[key];
+      const rem = Math.max(0, m.capital - m.recovered);
+      const pct = m.capital > 0 ? Math.min(100, Math.round((m.recovered / m.capital) * 100)) : 0;
 
-      const listEl = document.getElementById('personalLogList');
-      if (!p.logs.length) {
-        listEl.innerHTML = '<div style="color:var(--muted); font-size:0.9rem;">ຍັງບໍ່ມີປະຫວັດລາຍການໃນບັນຊີໂຕເອງ</div>';
+      document.getElementById(idPrefix === 'p' ? 'personalRoiBadge' : idPrefix + 'RoiBadge').textContent = `ຄືນທຶນ ${pct}%`;
+      document.getElementById(idPrefix + 'CapVal').textContent = fmt(m.capital);
+      document.getElementById(idPrefix + 'RecVal').textContent = fmt(m.recovered);
+      document.getElementById(idPrefix + 'RemVal').textContent = fmt(rem);
+      document.getElementById(idPrefix + 'ProfitVal').textContent = fmt(m.profit);
+      if (key === 'me') {
+        document.getElementById('pSalesVal').textContent = fmt(getSoldSummary().sales);
+      }
+
+      const listEl = document.getElementById(idPrefix + 'LogList');
+      if (!m.logs.length) {
+        listEl.innerHTML = `<div style="color:var(--muted); font-size:0.9rem;">ຍັງບໍ່ມີປະຫວັດລາຍການຂອງ ${getMemberTitle(key)}</div>`;
       } else {
-        listEl.innerHTML = p.logs.map(log => {
-          let label = 'ແກ້ໄຂຍອດໂດຍກົງ', valText = 'ປັບຕົວເລກ', colorClass = 'purple', canUndo = false;
-          if (log.type === 'cap_add') { label = 'ເພີ່ມທຶນ'; valText = `+${fmt(log.amount)}`; colorClass = 'gold'; canUndo = true; }
+        listEl.innerHTML = m.logs.map(log => {
+          let label = 'ແກ້ໄຂໂດຍກົງ', valText = 'ປັບຕົວເລກ', colorClass = 'purple', canUndo = false;
+          if (log.type === 'cap_add') { label = 'ລົງທຶນເພີ່ມ'; valText = `+${fmt(log.amount)}`; colorClass = 'gold'; canUndo = true; }
           else if (log.type === 'rec_add') { label = 'ຄືນທຶນແລ້ວ'; valText = `+${fmt(log.amount)}`; colorClass = 'blue'; canUndo = true; }
-          else if (log.type === 'sale_profit') { label = 'ຂາຍ & ກຳໄລ'; valText = `ຂາຍ +${fmt(log.sales)} | ກຳໄລ +${fmt(log.profit)}`; colorClass = 'green'; canUndo = true; }
+          else if (log.type === 'profit_add') { label = 'ກຳໄລເຂົ້າ'; valText = `+${fmt(log.amount)}`; colorClass = 'green'; canUndo = true; }
           return `
             <div class="log-item">
               <div>
@@ -1584,8 +1448,8 @@
                 ${log.note ? `<div style="color:var(--muted); font-size:0.82rem;">${escapeHtml(log.note)}</div>` : ''}
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
-                <b class="${colorClass} money-val" style="font-size:0.84rem;">${valText}</b>
-                <button class="btn-red btn-sm" style="padding:5px 9px;" onclick="undoPersonalLog(${log.id})">${canUndo ? 'ຍ້ອນຄືນ' : 'ລຶບ'}</button>
+                <b class="${colorClass} money-val">${valText}</b>
+                <button class="btn-red btn-sm" style="padding:5px 9px;" onclick="undoMemberLogItem('${key}', ${log.id})">${canUndo ? 'ຍ້ອນຄືນ' : 'ລຶບ'}</button>
               </div>
             </div>
           `;
@@ -1593,101 +1457,97 @@
       }
     }
 
-    function addPersonalLog(entry) {
+    function addMemberLog(key, entry) {
       const now = new Date();
       const dateStr = now.toLocaleDateString('lo-LA', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      state.personal.logs.unshift({ id: Date.now() + Math.random(), date: dateStr, ...entry });
-      if (state.personal.logs.length > 50) state.personal.logs = state.personal.logs.slice(0, 50);
+      state.members[key].logs.unshift({ id: Date.now() + Math.random(), date: dateStr, ...entry });
+      if (state.members[key].logs.length > 50) state.members[key].logs = state.members[key].logs.slice(0, 50);
     }
 
-    function undoPersonalLog(id) {
-      const idx = state.personal.logs.findIndex(x => x.id === id);
+    function undoMemberLogItem(key, logId) {
+      const m = state.members[key];
+      const idx = m.logs.findIndex(x => x.id === logId);
       if (idx === -1) return;
-      const log = state.personal.logs[idx];
-      const p = state.personal;
-      if (log.type === 'cap_add') p.capital = Math.max(0, p.capital - (Number(log.amount) || 0));
-      else if (log.type === 'rec_add') p.recovered = Math.max(0, p.recovered - (Number(log.amount) || 0));
-      else if (log.type === 'sale_profit') {
-        p.sales = Math.max(0, p.sales - (Number(log.sales) || 0));
-        p.profit = Math.max(0, p.profit - (Number(log.profit) || 0));
-      }
-      state.personal.logs.splice(idx, 1);
+      const log = m.logs[idx];
+      if (log.type === 'cap_add') m.capital = Math.max(0, m.capital - (Number(log.amount) || 0));
+      else if (log.type === 'rec_add') m.recovered = Math.max(0, m.recovered - (Number(log.amount) || 0));
+      else if (log.type === 'profit_add') m.profit = Math.max(0, m.profit - (Number(log.amount) || 0));
+      m.logs.splice(idx, 1);
       saveState();
-      showToast('ຍ້ອນຄືນລາຍການບັນຊີໂຕເອງແລ້ວ');
+      showToast(`ຍ້ອນຄືນລາຍການຂອງ ${getMemberTitle(key)} ແລ້ວ`);
     }
 
-    function undoLastPersonalLog() {
-      if (!state.personal.logs.length) return showToast('ບໍ່ມີລາຍການໃຫ້ຍ້ອນຄືນ');
-      undoPersonalLog(state.personal.logs[0].id);
+    function undoMemberLog(key) {
+      if (!state.members[key].logs.length) return showToast('ບໍ່ມີລາຍການໃຫ້ຍ້ອນຄືນ');
+      undoMemberLogItem(key, state.members[key].logs[0].id);
     }
 
-    function openPersonalModal(type) {
-      activeModalContext = { type: 'personal_' + type };
-      const titleEl = document.getElementById('modalTitle');
-      const descEl = document.getElementById('modalDesc');
-      const amtLabel = document.getElementById('modalAmountLabel');
+    function resetMember(key) {
+      state.members[key] = emptyMember();
+      saveState();
+      showToast(`ລ້າງບັນຊີຂອງ ${getMemberTitle(key)} ເປັນ 0₭ ແລ້ວ`);
+    }
+
+    function openMemberModal(key, action) {
+      activeModalContext = { type: 'member_' + action, key };
+      const title = getMemberTitle(key);
+      const m = state.members[key];
       const amtInput = document.getElementById('modalAmountInput');
-      const secondWrap = document.getElementById('modalSecondWrap');
-      const secondLabel = document.getElementById('modalSecondLabel');
-      const secondInput = document.getElementById('modalSecondInput');
-      const noteWrap = document.getElementById('modalNoteWrap');
       const noteInput = document.getElementById('modalNoteInput');
+      const noteWrap = document.getElementById('modalNoteWrap');
       const confirmBtn = document.getElementById('modalConfirmBtn');
 
       document.getElementById('modalInputArea').style.display = 'block';
       document.getElementById('modalEditAllArea').style.display = 'none';
-      secondWrap.style.display = 'none';
       noteWrap.style.display = 'block';
       amtInput.value = '';
-      secondInput.value = '';
       noteInput.value = '';
 
-      if (type === 'addCap') {
-        titleEl.textContent = '+ ເພີ່ມທຶນ (ບັນຊີໂຕເອງ)';
-        descEl.textContent = `ທຶນປັດຈຸບັນ: ${fmt(state.personal.capital)}`;
-        amtLabel.textContent = 'ຈຳນວນທຶນທີ່ເພີ່ມ (₭)';
+      if (action === 'addCap') {
+        document.getElementById('modalTitle').textContent = `+ ບັນທຶກທຶນຂອງ ${title}`;
+        document.getElementById('modalDesc').textContent = `ທຶນປັດຈຸບັນ: ${fmt(m.capital)}`;
+        document.getElementById('modalAmountLabel').textContent = 'ຈຳນວນທຶນທີ່ລົງເພີ່ມ (₭)';
         confirmBtn.className = 'btn-gold'; confirmBtn.textContent = 'ບັນທຶກທຶນ';
-      } else if (type === 'addRec') {
-        titleEl.textContent = '+ ບັນທຶກຄືນທຶນແລ້ວ';
-        descEl.textContent = `ຄືນທຶນແລ້ວປັດຈຸບັນ: ${fmt(state.personal.recovered)}`;
-        amtLabel.textContent = 'ຈຳນວນທີ່ໄດ້ຄືນທຶນ (₭)';
+      } else if (action === 'addRec') {
+        document.getElementById('modalTitle').textContent = `+ ບັນທຶກຄືນທຶນໃຫ້ ${title}`;
+        document.getElementById('modalDesc').textContent = `ຄືນທຶນແລ້ວປັດຈຸບັນ: ${fmt(m.recovered)}`;
+        document.getElementById('modalAmountLabel').textContent = 'ຈຳນວນທີ່ຄືນທຶນ (₭)';
         confirmBtn.className = 'btn-blue'; confirmBtn.textContent = 'ບັນທຶກຄືນທຶນ';
-      } else if (type === 'addSaleProfit') {
-        titleEl.textContent = '+ ບັນທຶກຍອດຂາຍ & ກຳໄລ';
-        descEl.textContent = 'ບວກເພີ່ມເຂົ້າຍອດຂາຍລວມ ແລະ ກຳໄລຂອງໂຕເອງ';
-        amtLabel.textContent = 'ຍອດຂາຍທີ່ໄດ້ (₭)';
-        secondWrap.style.display = 'block';
-        secondLabel.textContent = 'ກຳໄລທີ່ໄດ້ (₭)';
-        confirmBtn.className = 'btn-green'; confirmBtn.textContent = 'ບັນທຶກຍອດ';
+      } else if (action === 'addProfit') {
+        document.getElementById('modalTitle').textContent = `+ ບັນທຶກກຳໄລໃຫ້ ${title}`;
+        document.getElementById('modalDesc').textContent = `ກຳໄລສະສົມປັດຈຸບັນ: ${fmt(m.profit)}`;
+        document.getElementById('modalAmountLabel').textContent = 'ຈຳນວນກຳໄລ (₭)';
+        confirmBtn.className = 'btn-green'; confirmBtn.textContent = 'ບັນທຶກກຳໄລ';
       }
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
-    function openPersonalEditAllModal() {
-      activeModalContext = { type: 'personal_editAll' };
-      const p = state.personal;
-      document.getElementById('modalTitle').textContent = 'ແກ້ໄຂຕົວເລກບັນຊີໂຕເອງໂດຍກົງ';
+    function openMemberEditModal(key) {
+      activeModalContext = { type: 'member_editAll', key };
+      const m = state.members[key];
+      document.getElementById('modalTitle').textContent = `ແກ້ຕົວເລກຂອງ ${getMemberTitle(key)} ໂດຍກົງ`;
       document.getElementById('modalDesc').textContent = 'ພິມຕົວເລກທີ່ຕ້ອງການໄດ້ທັນທີ (ໃສ່ 0 ໄດ້)';
       document.getElementById('modalInputArea').style.display = 'none';
       document.getElementById('modalEditAllArea').style.display = 'block';
-      document.getElementById('editAllCap').value = p.capital;
-      document.getElementById('editAllRec').value = p.recovered;
-      document.getElementById('editAllProfit').value = p.profit;
-      document.getElementById('editAllSales').value = p.sales;
+      document.getElementById('editCap').value = m.capital;
+      document.getElementById('editRec').value = m.recovered;
+      document.getElementById('editProfit').value = m.profit;
       document.getElementById('modalConfirmBtn').className = 'btn-gold';
       document.getElementById('modalConfirmBtn').textContent = 'ບັນທຶກທັງໝົດ';
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
-    function openConfirmResetPersonal() {
-      activeModalContext = { type: 'personal_reset' };
-      document.getElementById('modalTitle').textContent = 'ລ້າງບັນຊີໂຕເອງເປັນ 0₭?';
-      document.getElementById('modalDesc').textContent = 'ທຶນ, ຄືນທຶນແລ້ວ, ກຳໄລ, ຍອດຂາຍລວມ ແລະ ປະຫວັດໃນໜ້າໂຕເອງຈະຖືກລ້າງເປັນ 0₭.';
-      document.getElementById('modalInputArea').style.display = 'none';
-      document.getElementById('modalEditAllArea').style.display = 'none';
-      document.getElementById('modalConfirmBtn').className = 'btn-red';
-      document.getElementById('modalConfirmBtn').textContent = 'ລ້າງເປັນ 0₭';
-      document.getElementById('modalBackdrop').classList.add('open');
+    function copyMemberSummary(key) {
+      const m = state.members[key];
+      const rem = Math.max(0, m.capital - m.recovered);
+      const text = [
+        `📌 ສະຫຼຸບບັນຊີ: ${getMemberTitle(key)}`,
+        `• ທຶນที่ລົງ: ${fmt(m.capital)}`,
+        `• ຄືນທຶນແລ້ວ: ${fmt(m.recovered)}`,
+        `• ຍັງຄ້າງຄືນທຶນ: ${fmt(rem)}`,
+        `• ກຳໄລສະສົມ: ${fmt(m.profit)}`
+      ].join('\n');
+      copyText(text, `ກ໋ອບປີ້ສະຫຼຸບຂອງ ${getMemberTitle(key)} ແລ້ວ`);
     }
 
     function addVaultEntry() {
@@ -1770,21 +1630,10 @@
       }
     }
 
-    function copyPersonalSummary() {
-      const p = state.personal;
-      const text = [
-        `ທຶນ:${fmt(p.capital)}`,
-        `ຄືນທຶນແລ້ວ:${fmt(p.recovered)}`,
-        `ກຳໄລ:${fmt(p.profit)}`,
-        `ຍອດຂາຍລວມ:${fmt(p.sales)}`
-      ].join('\n');
-      copyText(text, 'ກ໋ອບປີ້ສະຫຼຸບບັນຊີໂຕເອງແລ້ວ');
-    }
-
     function openConfirmClear() {
       activeModalContext = { type: 'clearAll' };
       document.getElementById('modalTitle').textContent = 'ຢືນຢັນລຶບຂໍ້ມູນທັງໝົດ?';
-      document.getElementById('modalDesc').textContent = 'ຂໍ້ມູນທຸກໜ້າຈະຖືກລ້າງເປັນ 0 ທັງໝົດ (ແນະນຳໃຫ້ກົດ Export ເກັບໄວ້ກ່ອນ).';
+      document.getElementById('modalDesc').textContent = 'ຂໍ້ມູນທຸກໜ້າຈະຖືກລ້າງເປັນ 0 ທັງໝົດ.';
       document.getElementById('modalInputArea').style.display = 'none';
       document.getElementById('modalEditAllArea').style.display = 'none';
       document.getElementById('modalConfirmBtn').className = 'btn-red';
@@ -1803,126 +1652,79 @@
 
     function submitModal() {
       if (!activeModalContext) return;
-      const { type, id } = activeModalContext;
+      const { type, id, key } = activeModalContext;
       const amt = Math.max(0, Number(document.getElementById('modalAmountInput').value) || 0);
-      const secondAmt = Math.max(0, Number(document.getElementById('modalSecondInput').value) || 0);
       const note = document.getElementById('modalNoteInput').value.trim();
 
-      if (type === 'partner_recover') {
+      if (type && type.startsWith('member_')) {
+        const m = state.members[key];
+        const title = getMemberTitle(key);
+        if (type === 'member_editAll') {
+          m.capital = Math.max(0, Number(document.getElementById('editCap').value) || 0);
+          m.recovered = Math.max(0, Number(document.getElementById('editRec').value) || 0);
+          m.profit = Math.max(0, Number(document.getElementById('editProfit').value) || 0);
+          addMemberLog(key, { type: 'edit_direct', note: 'ແກ້ຕົວເລກໂດຍກົງ' });
+          saveState();
+          hideModal();
+          return showToast(`ອັບເດດຕົວເລກຂອງ ${title} ແລ້ວ`);
+        }
         if (amt <= 0) return showToast('ກະລຸນາໃສ່ຈຳນວນເງິນ');
-        const p = state.partners.find(x => x.id === id);
-        if (p) p.recovered = (Number(p.recovered) || 0) + amt;
-        saveState();
-        hideModal();
-        return showToast(`ບັນທຶກຄືນທຶນໃຫ້ ${p ? p.name : 'ໝູ່'} +${fmt(amt)} ແລ້ວ`);
+        if (type === 'member_addCap') {
+          m.capital += amt;
+          addMemberLog(key, { type: 'cap_add', amount: amt, note: note || 'ລົງທຶນເພີ່ມ' });
+          saveState(); hideModal(); return showToast(`ບັນທຶກທຶນຂອງ ${title} +${fmt(amt)} ແລ້ວ`);
+        }
+        if (type === 'member_addRec') {
+          m.recovered += amt;
+          addMemberLog(key, { type: 'rec_add', amount: amt, note: note || 'ຄືນທຶນ' });
+          saveState(); hideModal(); return showToast(`ບັນທຶກຄືນທຶນໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
+        }
+        if (type === 'member_addProfit') {
+          m.profit += amt;
+          addMemberLog(key, { type: 'profit_add', amount: amt, note: note || 'ກຳໄລ' });
+          saveState(); hideModal(); return showToast(`ບັນທຶກກຳໄລໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
+        }
       }
 
       if (type === 'clearAll') {
-        state = defaultState();
-        saveState();
-        hideModal();
-        return showToast('ລຶບຂໍ້ມູນທັງໝົດແລ້ວ');
+        state = defaultState(); saveState(); hideModal(); return showToast('ລຶບຂໍ້ມູນທັງໝົດແລ້ວ');
       }
       if (type === 'resetFund') {
-        state.shopReserveTotal = 0;
-        state.personalCapitalTotal = 0;
-        state.personalCapitalRecovered = 0;
-        state.ledgerLogs = [];
-        saveState();
-        hideModal();
-        return showToast('ຣີເຊັດກອງກາງ & ຄືນທຶນເປັນ 0₭ ແລ້ວ');
-      }
-      if (type === 'personal_reset') {
-        state.personal = { capital: 0, recovered: 0, profit: 0, sales: 0, logs: [] };
-        saveState();
-        hideModal();
-        return showToast('ລ້າງບັນຊີໂຕເອງເປັນ 0₭ ແລ້ວ');
-      }
-      if (type === 'personal_editAll') {
-        state.personal.capital = Math.max(0, Number(document.getElementById('editAllCap').value) || 0);
-        state.personal.recovered = Math.max(0, Number(document.getElementById('editAllRec').value) || 0);
-        state.personal.profit = Math.max(0, Number(document.getElementById('editAllProfit').value) || 0);
-        state.personal.sales = Math.max(0, Number(document.getElementById('editAllSales').value) || 0);
-        addPersonalLog({ type: 'edit_direct', note: 'ແກ້ໄຂຕົວເລກໂດຍກົງ' });
-        saveState();
-        hideModal();
-        return showToast('ອັບເດດຕົວເລກບັນຊີໂຕເອງແລ້ວ');
-      }
-      if (type === 'personal_addCap') {
-        if (amt <= 0) return showToast('ກະລຸນາໃສ່ຈຳນວນເງິນ');
-        state.personal.capital += amt;
-        addPersonalLog({ type: 'cap_add', amount: amt, note: note || 'ເພີ່ມທຶນ' });
-        saveState();
-        hideModal();
-        return showToast(`ເພີ່ມທຶນ +${fmt(amt)} ແລ້ວ`);
-      }
-      if (type === 'personal_addRec') {
-        if (amt <= 0) return showToast('ກະລຸນາໃສ່ຈຳນວນເງິນ');
-        state.personal.recovered += amt;
-        addPersonalLog({ type: 'rec_add', amount: amt, note: note || 'ຄືນທຶນ' });
-        saveState();
-        hideModal();
-        return showToast(`ບັນທຶກຄືນທຶນ +${fmt(amt)} ແລ້ວ`);
-      }
-      if (type === 'personal_addSaleProfit') {
-        if (amt <= 0 && secondAmt <= 0) return showToast('ກະລຸນາໃສ່ຍອດຂາຍ ຫຼື ກຳໄລ');
-        state.personal.sales += amt;
-        state.personal.profit += secondAmt;
-        addPersonalLog({ type: 'sale_profit', sales: amt, profit: secondAmt, note: note || 'ບັນທຶກຂາຍ & ກຳໄລ' });
-        saveState();
-        hideModal();
-        return showToast('ບັນທຶກຍອດຂາຍ & ກຳໄລແລ້ວ');
+        state.shopReserveTotal = 0; state.personalCapitalTotal = 0; state.personalCapitalRecovered = 0; state.ledgerLogs = [];
+        saveState(); hideModal(); return showToast('ຣີເຊັດກອງກາງ & ຄືນທຶນເປັນ 0₭ ແລ້ວ');
       }
       if (type === 'editPrice') {
         const item = state.stock.find(x => x.id === id);
         if (item) item.sellPrice = amt;
-        saveState();
-        hideModal();
-        return showToast('ອັບເດດລາຄາຂາຍແລ້ວ');
+        saveState(); hideModal(); return showToast('ອັບເດດລາຄາຂາຍແລ້ວ');
       }
       if (type === 'editShopExact') {
-        state.shopReserveTotal = amt;
-        addLedgerLog('edit_direct', amt, 'ແກ້ຍອດກອງກາງຮ້ານໂດຍກົງ');
-        saveState();
-        hideModal();
-        return showToast(`ຕັ້ງຍອດກອງກາງເປັນ ${fmt(amt)} ແລ້ວ`);
+        state.shopReserveTotal = amt; addLedgerLog('edit_direct', amt, 'ແກ້ຍອດກອງກາງຮ້ານໂດຍກົງ');
+        saveState(); hideModal(); return showToast(`ຕັ້ງຍອດກອງກາງເປັນ ${fmt(amt)} ແລ້ວ`);
       }
       if (type === 'editInitialCap') {
-        state.personalCapitalTotal = amt;
-        addLedgerLog('edit_direct', amt, 'ແກ້ທຶນຕັ້ງຕົ້ນ');
-        saveState();
-        hideModal();
-        return showToast(`ຕັ້ງທຶນຕັ້ງຕົ້ນເປັນ ${fmt(amt)} ແລ້ວ`);
+        state.personalCapitalTotal = amt; addLedgerLog('edit_direct', amt, 'ແກ້ທຶນຕັ້ງຕົ້ນ');
+        saveState(); hideModal(); return showToast(`ຕັ້ງທຶນຕັ້ງຕົ້ນເປັນ ${fmt(amt)} ແລ້ວ`);
       }
       if (type === 'editRecoveredExact') {
-        state.personalCapitalRecovered = amt;
-        addLedgerLog('edit_direct', amt, 'ແກ້ຍອດຖອນຄືນແລ້ວ');
-        saveState();
-        hideModal();
-        return showToast(`ຕັ້ງຍອດຖອນຄືນເປັນ ${fmt(amt)} ແລ້ວ`);
+        state.personalCapitalRecovered = amt; addLedgerLog('edit_direct', amt, 'ແກ້ຍອດຖອນຄືນແລ້ວ');
+        saveState(); hideModal(); return showToast(`ຕັ້ງຍອດຖອນຄືນເປັນ ${fmt(amt)} ແລ້ວ`);
       }
       if (amt <= 0) return showToast('ກະລຸນາໃສ່ຈຳນວນເງິນ');
       if (type === 'addShop') {
         state.shopReserveTotal = (Number(state.shopReserveTotal) || 0) + amt;
         addLedgerLog('shop_in', amt, note || 'ເພີ່ມເຂົ້າກອງກາງຮ້ານ');
-        saveState();
-        hideModal();
-        return showToast(`ເພີ່ມ +${fmt(amt)} ເຂົ້າກອງກາງແລ້ວ`);
+        saveState(); hideModal(); return showToast(`ເພີ່ມ +${fmt(amt)} ເຂົ້າກອງກາງແລ້ວ`);
       }
       if (type === 'spendShop') {
         if (amt > state.shopReserveTotal) return showToast('ຍອດກອງກາງຮ້ານບໍ່ພໍ');
-        state.shopReserveTotal -= amt;
-        addLedgerLog('shop_out', amt, note || 'ໃຊ້ຈ່າຍກອງກາງຮ້ານ');
-        saveState();
-        hideModal();
-        return showToast(`ຫັກ ${fmt(amt)} ຈາກກອງກາງແລ້ວ`);
+        state.shopReserveTotal -= amt; addLedgerLog('shop_out', amt, note || 'ໃຊ້ຈ່າຍກອງກາງຮ້ານ');
+        saveState(); hideModal(); return showToast(`ຫັກ ${fmt(amt)} ຈາກກອງກາງແລ້ວ`);
       }
       if (type === 'recoverRoi') {
         state.personalCapitalRecovered = (Number(state.personalCapitalRecovered) || 0) + amt;
         addLedgerLog('roi_in', amt, note || 'ຖອນທຶນຄືນ');
-        saveState();
-        hideModal();
-        return showToast(`ບັນທຶກຄືນທຶນ +${fmt(amt)} ແລ້ວ`);
+        saveState(); hideModal(); return showToast(`ບັນທຶກຄືນທຶນ +${fmt(amt)} ແລ້ວ`);
       }
     }
 
@@ -1947,7 +1749,7 @@
       const stockCost = state.stock.reduce((sum, x) => sum + x.unitCost * x.qty, 0);
       const calc = getSplitCalculation();
       const lines = [
-        `📊 ສະຫຼຸບຍອດຮ້ານໄອດີ (${calc.rows.length} ຄົນ)`,
+        `📊 ສະຫຼຸບຍອດຮ້ານໄອດີ (ໂຕເອງ • ໂສ້ຍ • ຈິດສຸດາ)`,
         `━━━━━━━━━━━━━━━━━━`,
         `• ທຶນຄ້າງສະຕັອກ: ${fmt(stockCost)}`,
         `• ທຶນໝຸນຊື້ໄອດີ (ໄດ້ຄືນ): ${fmt(soldSum.cost)}`,
@@ -1957,7 +1759,7 @@
         `• ຍອດແບ່ງທີມ: ${fmt(calc.distributable)}`,
         `━━━━━━━━━━━━━━━━━━`
       ];
-      for (const r of calc.rows) lines.push(`- ${r.name} (${r.pct}%): ${fmt(r.roundShare)} | ກຳໄລສະສົມ: ${fmt(r.profit)}`);
+      for (const r of calc.rows) lines.push(`- ${r.label} (${r.pct}%): ${fmt(r.amount)}`);
       lines.push(`━━━━━━━━━━━━━━━━━━`);
       lines.push(`🏦 ກອງກາງຮ້ານສະສົມ: ${fmt(state.shopReserveTotal)} / ${fmt(MONTHLY_RENT)}`);
       copyText(lines.join('\n'), 'ກ໋ອບປີ້ສະຫຼຸບຍອດແລ້ວ');
@@ -1977,23 +1779,24 @@
           return showToast('ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ');
         }
         const def = defaultState();
-        const pRaw = parsed.personal || {};
-        const rawPartners = Array.isArray(parsed.partners) && parsed.partners.length ? parsed.partners : def.partners;
+        const mRaw = parsed.members || {};
         state = {
           stock: parsed.stock,
           sold: parsed.sold.map(s => ({ ...s, soldAt: s.soldAt || todayISO(), settled: Boolean(s.settled) })),
           shopFixed: typeof parsed.shopFixed === 'number' ? parsed.shopFixed : def.shopFixed,
-          partners: rawPartners.map((p, i) => normalizePartner(p, i + 1, Boolean(p.isMe || i === 0))),
+          shares: {
+            me: Number(parsed.shares?.me ?? def.shares.me),
+            soy: Number(parsed.shares?.soy ?? def.shares.soy),
+            chitsuda: Number(parsed.shares?.chitsuda ?? def.shares.chitsuda)
+          },
           personalCapitalTotal: typeof parsed.personalCapitalTotal === 'number' ? parsed.personalCapitalTotal : 0,
           personalCapitalRecovered: typeof parsed.personalCapitalRecovered === 'number' ? parsed.personalCapitalRecovered : 0,
           shopReserveTotal: typeof parsed.shopReserveTotal === 'number' ? parsed.shopReserveTotal : 0,
           ledgerLogs: Array.isArray(parsed.ledgerLogs) ? parsed.ledgerLogs : [],
-          personal: {
-            capital: typeof pRaw.capital === 'number' ? pRaw.capital : 0,
-            recovered: typeof pRaw.recovered === 'number' ? pRaw.recovered : 0,
-            profit: typeof pRaw.profit === 'number' ? pRaw.profit : 0,
-            sales: typeof pRaw.sales === 'number' ? pRaw.sales : 0,
-            logs: Array.isArray(pRaw.logs) ? pRaw.logs : []
+          members: {
+            me: sanitizeMember(mRaw.me),
+            soy: sanitizeMember(mRaw.soy),
+            chitsuda: sanitizeMember(mRaw.chitsuda)
           },
           vaultLogs: Array.isArray(parsed.vaultLogs) ? parsed.vaultLogs : []
         };
