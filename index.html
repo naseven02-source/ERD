@@ -312,7 +312,7 @@
       padding: 16px;
       z-index: 120;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex !important; }
     .modal-box {
       background: var(--card);
       border: 1px solid var(--gold);
@@ -805,7 +805,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'id_shop_tracker_soy_chitsuda_v6';
+    const STORAGE_KEY = 'id_shop_tracker_soy_chitsuda_v7';
     const MONTHLY_RENT = 110000;
     let mult = 1;
     let periodMode = 'open';
@@ -859,7 +859,6 @@
       const def = defaultState();
       const mRaw = parsed.members || {};
 
-      // Support legacy shares format: { "2": { me, f1, f2 }, "3": { me, f1, f2 } } or { me, soy, chitsuda }
       let shares = { ...def.shares };
       if (parsed.shares && typeof parsed.shares === 'object') {
         if (parsed.shares['3']) {
@@ -877,7 +876,6 @@
         }
       }
 
-      // Support legacy "personal" key -> "me"
       const meSource = mRaw.me || parsed.personal || {};
       const soySource = mRaw.soy || mRaw.f1 || {};
       const chitsudaSource = mRaw.chitsuda || mRaw.f2 || {};
@@ -1445,6 +1443,7 @@
         confirmBtn.className = 'btn-green'; confirmBtn.textContent = 'ບັນທຶກຍອດໃໝ່';
       }
       document.getElementById('modalBackdrop').classList.add('open');
+      setTimeout(() => amtInput.focus(), 50);
     }
 
     function openConfirmResetFund() {
@@ -1465,7 +1464,7 @@
     }
 
     function renderMemberTab(key, idPrefix) {
-      const m = state.members[key];
+      const m = state.members[key] || emptyMember();
       const rem = Math.max(0, m.capital - m.recovered);
       const pct = m.capital > 0 ? Math.min(100, Math.round((m.recovered / m.capital) * 100)) : 0;
 
@@ -1505,6 +1504,7 @@
     }
 
     function addMemberLog(key, entry) {
+      if (!state.members[key]) state.members[key] = emptyMember();
       const now = new Date();
       const dateStr = now.toLocaleDateString('lo-LA', { day: '2-digit', month: '2-digit', year: 'numeric' });
       state.members[key].logs.unshift({ id: Date.now() + Math.random(), date: dateStr, ...entry });
@@ -1536,7 +1536,8 @@
     }
 
     function openMemberModal(key, action) {
-      activeModalContext = { type: 'member_' + action, key };
+      if (!state.members[key]) state.members[key] = emptyMember();
+      activeModalContext = { type: 'member_' + action, key: key };
       const title = getMemberTitle(key);
       const m = state.members[key];
       const amtInput = document.getElementById('modalAmountInput');
@@ -1567,10 +1568,12 @@
         confirmBtn.className = 'btn-green'; confirmBtn.textContent = 'ບັນທຶກກຳໄລ';
       }
       document.getElementById('modalBackdrop').classList.add('open');
+      setTimeout(() => amtInput.focus(), 50);
     }
 
     function openMemberEditModal(key) {
-      activeModalContext = { type: 'member_editAll', key };
+      if (!state.members[key]) state.members[key] = emptyMember();
+      activeModalContext = { type: 'member_editAll', key: key };
       const m = state.members[key];
       document.getElementById('modalTitle').textContent = `ແກ້ຕົວເລກຂອງ ${getMemberTitle(key)} ໂດຍກົງ`;
       document.getElementById('modalDesc').textContent = 'ພິມຕົວເລກທີ່ຕ້ອງການໄດ້ທັນທີ (ໃສ່ 0 ໄດ້)';
@@ -1704,6 +1707,7 @@
       const note = document.getElementById('modalNoteInput').value.trim();
 
       if (type && type.startsWith('member_')) {
+        if (!state.members[key]) state.members[key] = emptyMember();
         const m = state.members[key];
         const title = getMemberTitle(key);
         if (type === 'member_editAll') {
