@@ -617,7 +617,7 @@
 
       <div class="card">
         <div class="card-title">ປະຫວັດບັນຊີໂຕເອງ</div>
-        <div id="meLogList"></div>
+        <div id="pLogList"></div>
       </div>
     </div>
 
@@ -1061,7 +1061,10 @@
 
     function openModalShell() {
       const backdrop = document.getElementById('modalBackdrop');
-      if (backdrop) backdrop.classList.add('open');
+      if (backdrop) {
+        backdrop.style.display = '';
+        backdrop.classList.add('open');
+      }
     }
 
     function forceCloseModal() {
@@ -1531,6 +1534,7 @@
       }
 
       const listEl = document.getElementById(idPrefix + 'LogList');
+      if (!listEl) return;
       if (!m.logs.length) {
         listEl.innerHTML = `<div style="color:var(--muted); font-size:0.9rem;">ຍັງບໍ່ມີປະຫວັດລາຍການຂອງ ${getMemberTitle(key)}</div>`;
       } else {
@@ -1775,8 +1779,8 @@
           m.recovered = Math.max(0, Number(document.getElementById('editRec').value) || 0);
           m.profit = Math.max(0, Number(document.getElementById('editProfit').value) || 0);
           addMemberLog(key, { type: 'edit_direct', note: 'ແກ້ຕົວເລກໂດຍກົງ' });
-          saveState();
           forceCloseModal();
+          saveState();
           showToast(`ອັບເດດຕົວເລກຂອງ ${title} ແລ້ວ`);
           return;
         }
@@ -1784,24 +1788,24 @@
         if (type === 'member_addCap') {
           m.capital += amt;
           addMemberLog(key, { type: 'cap_add', amount: amt, note: note || 'ລົງທຶນເພີ່ມ' });
-          saveState();
           forceCloseModal();
+          saveState();
           showToast(`ບັນທຶກທຶນຂອງ ${title} +${fmt(amt)} ແລ້ວ`);
           return;
         }
         if (type === 'member_addRec') {
           m.recovered += amt;
           addMemberLog(key, { type: 'rec_add', amount: amt, note: note || 'ຄືນທຶນ' });
-          saveState();
           forceCloseModal();
+          saveState();
           showToast(`ບັນທຶກຄືນທຶນໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
           return;
         }
         if (type === 'member_addProfit') {
           m.profit += amt;
           addMemberLog(key, { type: 'profit_add', amount: amt, note: note || 'ກຳໄລ' });
-          saveState();
           forceCloseModal();
+          saveState();
           showToast(`ບັນທຶກກຳໄລໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
           return;
         }
@@ -1816,44 +1820,44 @@
         } catch (e) {}
         document.getElementById('splitBaseInput').value = '0';
         document.getElementById('backupBox').value = '';
-        saveState();
         forceCloseModal();
+        saveState();
         showToast('ລຶບຂໍ້ມູນທັງໝົດເປັນ 0₭ ແລ້ວ');
         return;
       }
       if (type === 'resetFund') {
         state.shopReserveTotal = 0; state.personalCapitalTotal = 0; state.personalCapitalRecovered = 0; state.ledgerLogs = [];
-        saveState();
         forceCloseModal();
+        saveState();
         showToast('ຣີເຊັດກອງກາງ & ຄືນທຶນເປັນ 0₭ ແລ້ວ');
         return;
       }
       if (type === 'editPrice') {
         const item = state.stock.find(x => x.id === id);
         if (item) item.sellPrice = amt;
-        saveState();
         forceCloseModal();
+        saveState();
         showToast('ອັບເດດລາຄາຂາຍແລ້ວ');
         return;
       }
       if (type === 'editShopExact') {
         state.shopReserveTotal = amt; addLedgerLog('edit_direct', amt, 'ແກ້ຍອດກອງກາງຮ້ານໂດຍກົງ');
-        saveState();
         forceCloseModal();
+        saveState();
         showToast(`ຕັ້ງຍອດກອງກາງເປັນ ${fmt(amt)} ແລ້ວ`);
         return;
       }
       if (type === 'editInitialCap') {
         state.personalCapitalTotal = amt; addLedgerLog('edit_direct', amt, 'ແກ້ທຶນຕັ້ງຕົ້ນ');
-        saveState();
         forceCloseModal();
+        saveState();
         showToast(`ຕັ້ງທຶນຕັ້ງຕົ້ນເປັນ ${fmt(amt)} ແລ້ວ`);
         return;
       }
       if (type === 'editRecoveredExact') {
         state.personalCapitalRecovered = amt; addLedgerLog('edit_direct', amt, 'ແກ້ຍອດຖອນຄືນແລ້ວ');
-        saveState();
         forceCloseModal();
+        saveState();
         showToast(`ຕັ້ງຍອດຖອນຄືນເປັນ ${fmt(amt)} ແລ້ວ`);
         return;
       }
@@ -1861,24 +1865,24 @@
       if (type === 'addShop') {
         state.shopReserveTotal = (Number(state.shopReserveTotal) || 0) + amt;
         addLedgerLog('shop_in', amt, note || 'ເພີ່ມເຂົ້າກອງກາງຮ້ານ');
-        saveState();
         forceCloseModal();
+        saveState();
         showToast(`ເພີ່ມ +${fmt(amt)} ເຂົ້າກອງກາງແລ້ວ`);
         return;
       }
       if (type === 'spendShop') {
         if (amt > state.shopReserveTotal) return showToast('ຍອດກອງກາງຮ້ານບໍ່ພໍ');
         state.shopReserveTotal -= amt; addLedgerLog('shop_out', amt, note || 'ໃຊ້ຈ່າຍກອງກາງຮ້ານ');
-        saveState();
         forceCloseModal();
+        saveState();
         showToast(`ຫັກ ${fmt(amt)} ຈາກກອງກາງແລ້ວ`);
         return;
       }
       if (type === 'recoverRoi') {
         state.personalCapitalRecovered = (Number(state.personalCapitalRecovered) || 0) + amt;
         addLedgerLog('roi_in', amt, note || 'ຖອນທຶນຄືນ');
-        saveState();
         forceCloseModal();
+        saveState();
         showToast(`ບັນທຶກຄືນທຶນ +${fmt(amt)} ແລ້ວ`);
         return;
       }
