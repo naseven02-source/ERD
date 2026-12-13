@@ -67,7 +67,7 @@
     .gold { color: var(--gold); }
     .green { color: var(--green); }
     .blue { color: var(--blue); }
-    .red { color: #fca5a5; }
+    .red { color: var(--red); }
     .purple { color: var(--purple); }
 
     .progress-track {
@@ -184,7 +184,7 @@
     .btn-green { background: var(--green); color: #05200e; }
     .btn-blue { background: rgba(56, 189, 248, 0.2); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.4); }
     .btn-purple { background: rgba(192, 132, 252, 0.18); color: var(--purple); border: 1px solid rgba(192, 132, 252, 0.38); }
-    .btn-red { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.38); }
+    .btn-red { background: rgba(239,68,68,0.2); color: #ff8a8a; border: 1px solid rgba(239,68,68,0.45); }
     .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
     .btn-sm { padding: 7px 11px; font-size: 0.82rem; }
 
@@ -299,9 +299,9 @@
     }
 
     .warn-box {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fecaca;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #ff8a8a;
       border-radius: 11px;
       padding: 9px 12px;
       font-size: 0.86rem;
@@ -320,7 +320,7 @@
       padding: 16px;
       z-index: 999;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex !important; }
     .modal-box {
       background: var(--card);
       border: 1px solid var(--gold);
@@ -540,7 +540,7 @@
 
         <div class="stat-banner">
           <div class="stat-row"><span style="color: var(--muted)">ຄ່າເຊົ່າຮ້ານລາຍເດືອນ:</span><b>110,000₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">ສະຖານະຄ່າເຊົ່າເດືອນນີ້:</span><b id="fundRentStatus" class="gold">ຍັງຂາດ 110,000₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">ສະຖານະຄ່າເຊົ່າເດືອນນີ້:</span><b id="fundRentStatus" class="red">ຍັງຂາດ 110,000₭</b></div>
           <div class="stat-row"><span style="color: var(--muted)">ສ່ວນເກີນຈາກຄ່າເຊົ່າ (ທຶນຂະຫຍາຍຮ້ານ):</span><b id="fundSurplusStatus" class="green money-val">0₭</b></div>
         </div>
 
@@ -563,7 +563,7 @@
         <div class="stat-banner">
           <div class="stat-row"><span style="color: var(--muted)">ທຶນຕັ້ງຕົ້ນທັງໝົດ:</span><b class="money-val" id="roiTotalDisplay">0₭</b></div>
           <div class="stat-row"><span style="color: var(--muted)">ຖອນຄືນແລ້ວ:</span><b class="green money-val" id="roiRecoveredDisplay">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="gold money-val" id="roiRemainingDisplay">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="red money-val" id="roiRemainingDisplay">0₭</b></div>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px">
@@ -593,8 +593,8 @@
 
         <div class="stat-banner">
           <div class="stat-row"><span style="color: var(--muted)">1. ທຶນ:</span><b class="gold money-val" id="pCapVal">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນແລ້ວ:</span><b class="blue money-val" id="pRecVal">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="money-val" id="pRemVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນແລ້ວ:</span><b class="green money-val" id="pRecVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="red money-val" id="pRemVal">0₭</b></div>
           <div class="stat-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; margin-top: 6px;">
             <span style="color: var(--muted)">3. ກຳໄລສະສົມ:</span><b class="green money-val" id="pProfitVal">0₭</b>
           </div>
@@ -631,8 +631,8 @@
 
         <div class="stat-banner">
           <div class="stat-row"><span style="color: var(--muted)">1. ທຶນທີ່ ໂສ້ຍ ລົງ:</span><b class="gold money-val" id="soyCapVal">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນໃຫ້ ໂສ້ຍ ແລ້ວ:</span><b class="blue money-val" id="soyRecVal">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="money-val" id="soyRemVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນໃຫ້ ໂສ້ຍ ແລ້ວ:</span><b class="green money-val" id="soyRecVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="red money-val" id="soyRemVal">0₭</b></div>
           <div class="stat-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; margin-top: 6px;">
             <span style="color: var(--muted)">3. ກຳໄລສະສົມຂອງ ໂສ້ຍ:</span><b class="green money-val" id="soyProfitVal">0₭</b>
           </div>
@@ -668,8 +668,8 @@
 
         <div class="stat-banner">
           <div class="stat-row"><span style="color: var(--muted)">1. ທຶນທີ່ ຈິດສຸດາ ລົງ:</span><b class="gold money-val" id="chitsudaCapVal">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນໃຫ້ ຈິດສຸດາ ແລ້ວ:</span><b class="blue money-val" id="chitsudaRecVal">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="money-val" id="chitsudaRemVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">2. ຄືນທຶນໃຫ້ ຈິດສຸດາ ແລ້ວ:</span><b class="green money-val" id="chitsudaRecVal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">• ຍັງຄ້າງຄືນທຶນອີກ:</span><b class="red money-val" id="chitsudaRemVal">0₭</b></div>
           <div class="stat-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; margin-top: 6px;">
             <span style="color: var(--muted)">3. ກຳໄລສະສົມຂອງ ຈິດສຸດາ:</span><b class="green money-val" id="chitsudaProfitVal">0₭</b>
           </div>
@@ -715,9 +715,9 @@
           <div style="font-size: 0.84rem; color: var(--gold); font-weight: 700; margin-bottom: 6px;">
             ແຍກລາຍຈ່າຍຕາມໝວດ (ເພື່ອໃຫ້ຮູ້ວ່າຈ່າຍຫຍັງແດ່):
           </div>
-          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍສ່ວນຕົວ / ທົ່ວໄປ:</span><b class="money-val" id="vCatPersonal">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍກ່ຽວກັບຮ້ານໄອດີ:</span><b class="blue money-val" id="vCatIdShop">0₭</b></div>
-          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍຄ່າເວັບ / ລະບົບ:</span><b class="purple money-val" id="vCatWeb">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍສ່ວນຕົວ / ທົ່ວໄປ:</span><b class="red money-val" id="vCatPersonal">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍກ່ຽວກັບຮ້ານໄອດີ:</span><b class="red money-val" id="vCatIdShop">0₭</b></div>
+          <div class="stat-row"><span style="color: var(--muted)">- ຈ່າຍຄ່າເວັບ / ລະບົບ:</span><b class="red money-val" id="vCatWeb">0₭</b></div>
         </div>
 
         <div class="form-grid">
@@ -965,13 +965,14 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2100);
     }
 
     function switchTab(name, btn) {
-      hideModal();
+      forceCloseModal();
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
       const panel = document.getElementById('panel-' + name);
@@ -996,7 +997,7 @@
       const unitProfit = sellPrice > 0 ? sellPrice - unitCost : 0;
       document.getElementById('formPreview').innerHTML =
         `<span>ທຶນ/ໜ່ວຍ: <b>${fmt(unitCost)}</b></span>` +
-        `<span>ກຳໄລ/ໜ່ວຍ: <b class="${unitProfit >= 0 ? 'green' : ''}">${fmt(unitProfit)}</b></span>`;
+        `<span>ກຳໄລ/ໜ່ວຍ: <b class="${unitProfit >= 0 ? 'green' : 'red'}">${fmt(unitProfit)}</b></span>`;
     }
 
     function addStockItem() {
@@ -1060,7 +1061,20 @@
 
     function openModalShell() {
       const backdrop = document.getElementById('modalBackdrop');
-      backdrop.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
+    }
+
+    function forceCloseModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      if (backdrop) {
+        backdrop.classList.remove('open');
+        backdrop.style.display = 'none';
+      }
+      activeModalContext = null;
+    }
+
+    function hideModal() {
+      forceCloseModal();
     }
 
     function openEditPriceModal(id) {
@@ -1163,7 +1177,7 @@
       if (shopRes >= MONTHLY_RENT) {
         document.getElementById('kpiRentNote').innerHTML = `<span class="green">ຄົບຄ່າເຊົ່າ 110,000₭ ແລ້ວ</span> (ເຫຼືອທຶນຮ້ານ ${fmt(shopRes - MONTHLY_RENT)})`;
       } else {
-        document.getElementById('kpiRentNote').textContent = `ຍັງຂາດຄ່າເຊົ່າອີກ ${fmt(MONTHLY_RENT - shopRes)}`;
+        document.getElementById('kpiRentNote').innerHTML = `<span class="red">ຍັງຂາດຄ່າເຊົ່າອີກ ${fmt(MONTHLY_RENT - shopRes)}</span>`;
       }
 
       const capTotal = Math.max(0, Number(state.personalCapitalTotal) || 0);
@@ -1174,7 +1188,7 @@
       document.getElementById('roiProgressBar').style.width = roiPct + '%';
       if (capTotal === 0) document.getElementById('kpiRoiNote').textContent = 'ຍັງບໍ່ໄດ້ຕັ້ງຍອດທຶນຕັ້ງຕົ້ນ';
       else if (remainingCap === 0) document.getElementById('kpiRoiNote').innerHTML = '<span class="green">ຄືນທຶນເດີມຄົບ 100% ແລ້ວ!</span>';
-      else document.getElementById('kpiRoiNote').textContent = `ຍັງຄ້າງຄືນທຶນ: ${fmt(remainingCap)}`;
+      else document.getElementById('kpiRoiNote').innerHTML = `<span class="red">ຍັງຄ້າງຄືນທຶນ: ${fmt(remainingCap)}</span>`;
 
       const stockEl = document.getElementById('stockList');
       if (!state.stock.length) {
@@ -1190,7 +1204,7 @@
                   <div class="item-name">${escapeHtml(x.name)} <span class="gold">×${x.qty}</span></div>
                   <div class="item-meta">
                     ທຶນ/ໜ່ວຍ: <span class="money-val">${fmt(x.unitCost)}</span> • ທຶນຄ້າງລວມ: <b class="money-val">${fmt(lineCost)}</b><br/>
-                    ລາຄາຂາຍ: ${x.sellPrice > 0 ? `<span class="money-val">${fmt(x.sellPrice)}</span> (ກຳໄລ <span class="money-val">${fmt(unitProfit)}</span>/ໜ່ວຍ)` : '<span style="color:var(--muted)">ຍັງບໍ່ໄດ້ຕັ້ງລາຄາຂາຍ</span>'}
+                    ລາຄາຂາຍ: ${x.sellPrice > 0 ? `<span class="money-val">${fmt(x.sellPrice)}</span> (ກຳໄລ <span class="${unitProfit >= 0 ? 'green' : 'red'} money-val">${fmt(unitProfit)}</span>/ໜ່ວຍ)` : '<span style="color:var(--muted)">ຍັງບໍ່ໄດ້ຕັ້ງລາຄາຂາຍ</span>'}
                   </div>
                 </div>
                 <button type="button" class="btn-red btn-sm" onclick="deleteStock(${x.id})">ລຶບ</button>
@@ -1219,7 +1233,7 @@
                 <div>
                   <div class="item-name">${escapeHtml(s.name)} <span class="green">×${s.qty}</span> ${stBadge}</div>
                   <div class="item-meta">
-                    ວັນທີ: <b>${escapeHtml(s.soldAt || todayISO())}</b> • ຂາຍໄດ້: <b class="money-val">${fmt(lineSales)}</b> • ກຳໄລ: <b class="green money-val">${fmt(lineProfit)}</b>
+                    ວັນທີ: <b>${escapeHtml(s.soldAt || todayISO())}</b> • ຂາຍໄດ້: <b class="money-val">${fmt(lineSales)}</b> • ກຳໄລ: <b class="${lineProfit >= 0 ? 'green' : 'red'} money-val">${fmt(lineProfit)}</b>
                   </div>
                 </div>
                 <div style="display:flex; gap:6px;">
@@ -1384,7 +1398,7 @@
         document.getElementById('fundRentStatus').innerHTML = `<span class="green">ຄົບ 110,000₭ ແລ້ວ ✓</span>`;
         document.getElementById('fundSurplusStatus').textContent = fmt(shopRes - MONTHLY_RENT);
       } else {
-        document.getElementById('fundRentStatus').innerHTML = `<span class="gold">ຍັງຂາດ ${fmt(MONTHLY_RENT - shopRes)}</span>`;
+        document.getElementById('fundRentStatus').innerHTML = `<span class="red">ຍັງຂາດ ${fmt(MONTHLY_RENT - shopRes)}</span>`;
         document.getElementById('fundSurplusStatus').textContent = '0₭';
       }
 
@@ -1399,7 +1413,7 @@
       } else {
         ledgerEl.innerHTML = state.ledgerLogs.map(log => {
           let badge = 'ແກ້ໄຂຍອດໂດຍກົງ', sign = '', colorClass = 'blue', canUndo = false;
-          if (log.type === 'shop_in') { badge = 'ກອງກາງຮ້ານເຂົ້າ'; sign = '+'; colorClass = 'gold'; canUndo = true; }
+          if (log.type === 'shop_in') { badge = 'ກອງກາງຮ້ານເຂົ້າ'; sign = '+'; colorClass = 'green'; canUndo = true; }
           else if (log.type === 'shop_out') { badge = 'ຈ່າຍຈາກກອງກາງ'; sign = '-'; colorClass = 'red'; canUndo = true; }
           else if (log.type === 'roi_in') { badge = 'ຖອນທຶນຄືນ'; sign = '+'; colorClass = 'green'; canUndo = true; }
           return `
@@ -1523,7 +1537,7 @@
         listEl.innerHTML = m.logs.map(log => {
           let label = 'ແກ້ໄຂໂດຍກົງ', valText = 'ປັບຕົວເລກ', colorClass = 'purple', canUndo = false;
           if (log.type === 'cap_add') { label = 'ລົງທຶນເພີ່ມ'; valText = `+${fmt(log.amount)}`; colorClass = 'gold'; canUndo = true; }
-          else if (log.type === 'rec_add') { label = 'ຄືນທຶນແລ້ວ'; valText = `+${fmt(log.amount)}`; colorClass = 'blue'; canUndo = true; }
+          else if (log.type === 'rec_add') { label = 'ຄືນທຶນແລ້ວ'; valText = `+${fmt(log.amount)}`; colorClass = 'green'; canUndo = true; }
           else if (log.type === 'profit_add') { label = 'ກຳໄລເຂົ້າ'; valText = `+${fmt(log.amount)}`; colorClass = 'green'; canUndo = true; }
           else if (log.type === 'sale_profit') { label = 'ບັນທຶກຂາຍ & ກຳໄລ'; valText = `+${fmt(log.profit)}`; colorClass = 'green'; canUndo = false; }
           return `
@@ -1687,9 +1701,12 @@
           else catPersonal += amt;
         }
       }
+      const net = totalIn - totalOut;
       document.getElementById('vTotalIn').textContent = fmt(totalIn);
       document.getElementById('vTotalOut').textContent = fmt(totalOut);
-      document.getElementById('vNetBalance').textContent = fmt(totalIn - totalOut);
+      const netEl = document.getElementById('vNetBalance');
+      netEl.textContent = fmt(net);
+      netEl.className = `money-val ${net >= 0 ? 'green' : 'red'}`;
       document.getElementById('vCatPersonal').textContent = fmt(catPersonal);
       document.getElementById('vCatIdShop').textContent = fmt(catIdShop);
       document.getElementById('vCatWeb').textContent = fmt(catWeb);
@@ -1731,14 +1748,8 @@
       openModalShell();
     }
 
-    function hideModal() {
-      const backdrop = document.getElementById('modalBackdrop');
-      if (backdrop) backdrop.classList.remove('open');
-      activeModalContext = null;
-    }
-
     function closeModal(e) {
-      if (e.target === document.getElementById('modalBackdrop')) hideModal();
+      if (e.target === document.getElementById('modalBackdrop')) forceCloseModal();
     }
 
     function handleModalFormSubmit(e) {
@@ -1748,7 +1759,7 @@
 
     function submitModal() {
       if (!activeModalContext) {
-        hideModal();
+        forceCloseModal();
         return;
       }
       const { type, id, key } = activeModalContext;
@@ -1764,23 +1775,35 @@
           m.recovered = Math.max(0, Number(document.getElementById('editRec').value) || 0);
           m.profit = Math.max(0, Number(document.getElementById('editProfit').value) || 0);
           addMemberLog(key, { type: 'edit_direct', note: 'ແກ້ຕົວເລກໂດຍກົງ' });
-          saveState(); hideModal(); return showToast(`ອັບເດດຕົວເລກຂອງ ${title} ແລ້ວ`);
+          saveState();
+          forceCloseModal();
+          showToast(`ອັບເດດຕົວເລກຂອງ ${title} ແລ້ວ`);
+          return;
         }
         if (amt <= 0) return showToast('ກະລຸນາໃສ່ຈຳນວນເງິນ');
         if (type === 'member_addCap') {
           m.capital += amt;
           addMemberLog(key, { type: 'cap_add', amount: amt, note: note || 'ລົງທຶນເພີ່ມ' });
-          saveState(); hideModal(); return showToast(`ບັນທຶກທຶນຂອງ ${title} +${fmt(amt)} ແລ້ວ`);
+          saveState();
+          forceCloseModal();
+          showToast(`ບັນທຶກທຶນຂອງ ${title} +${fmt(amt)} ແລ້ວ`);
+          return;
         }
         if (type === 'member_addRec') {
           m.recovered += amt;
           addMemberLog(key, { type: 'rec_add', amount: amt, note: note || 'ຄືນທຶນ' });
-          saveState(); hideModal(); return showToast(`ບັນທຶກຄືນທຶນໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
+          saveState();
+          forceCloseModal();
+          showToast(`ບັນທຶກຄືນທຶນໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
+          return;
         }
         if (type === 'member_addProfit') {
           m.profit += amt;
           addMemberLog(key, { type: 'profit_add', amount: amt, note: note || 'ກຳໄລ' });
-          saveState(); hideModal(); return showToast(`ບັນທຶກກຳໄລໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
+          saveState();
+          forceCloseModal();
+          showToast(`ບັນທຶກກຳໄລໃຫ້ ${title} +${fmt(amt)} ແລ້ວ`);
+          return;
         }
       }
 
@@ -1794,45 +1817,70 @@
         document.getElementById('splitBaseInput').value = '0';
         document.getElementById('backupBox').value = '';
         saveState();
-        hideModal();
-        return showToast('ລຶບຂໍ້ມູນທັງໝົດເປັນ 0₭ ແລ້ວ');
+        forceCloseModal();
+        showToast('ລຶບຂໍ້ມູນທັງໝົດເປັນ 0₭ ແລ້ວ');
+        return;
       }
       if (type === 'resetFund') {
         state.shopReserveTotal = 0; state.personalCapitalTotal = 0; state.personalCapitalRecovered = 0; state.ledgerLogs = [];
-        saveState(); hideModal(); return showToast('ຣີເຊັດກອງກາງ & ຄືນທຶນເປັນ 0₭ ແລ້ວ');
+        saveState();
+        forceCloseModal();
+        showToast('ຣີເຊັດກອງກາງ & ຄືນທຶນເປັນ 0₭ ແລ້ວ');
+        return;
       }
       if (type === 'editPrice') {
         const item = state.stock.find(x => x.id === id);
         if (item) item.sellPrice = amt;
-        saveState(); hideModal(); return showToast('ອັບເດດລາຄາຂາຍແລ້ວ');
+        saveState();
+        forceCloseModal();
+        showToast('ອັບເດດລາຄາຂາຍແລ້ວ');
+        return;
       }
       if (type === 'editShopExact') {
         state.shopReserveTotal = amt; addLedgerLog('edit_direct', amt, 'ແກ້ຍອດກອງກາງຮ້ານໂດຍກົງ');
-        saveState(); hideModal(); return showToast(`ຕັ້ງຍອດກອງກາງເປັນ ${fmt(amt)} ແລ້ວ`);
+        saveState();
+        forceCloseModal();
+        showToast(`ຕັ້ງຍອດກອງກາງເປັນ ${fmt(amt)} ແລ້ວ`);
+        return;
       }
       if (type === 'editInitialCap') {
         state.personalCapitalTotal = amt; addLedgerLog('edit_direct', amt, 'ແກ້ທຶນຕັ້ງຕົ້ນ');
-        saveState(); hideModal(); return showToast(`ຕັ້ງທຶນຕັ້ງຕົ້ນເປັນ ${fmt(amt)} ແລ້ວ`);
+        saveState();
+        forceCloseModal();
+        showToast(`ຕັ້ງທຶນຕັ້ງຕົ້ນເປັນ ${fmt(amt)} ແລ້ວ`);
+        return;
       }
       if (type === 'editRecoveredExact') {
         state.personalCapitalRecovered = amt; addLedgerLog('edit_direct', amt, 'ແກ້ຍອດຖອນຄືນແລ້ວ');
-        saveState(); hideModal(); return showToast(`ຕັ້ງຍອດຖອນຄືນເປັນ ${fmt(amt)} ແລ້ວ`);
+        saveState();
+        forceCloseModal();
+        showToast(`ຕັ້ງຍອດຖອນຄືນເປັນ ${fmt(amt)} ແລ້ວ`);
+        return;
       }
       if (amt <= 0) return showToast('ກະລຸນາໃສ່ຈຳນວນເງິນ');
       if (type === 'addShop') {
         state.shopReserveTotal = (Number(state.shopReserveTotal) || 0) + amt;
         addLedgerLog('shop_in', amt, note || 'ເພີ່ມເຂົ້າກອງກາງຮ້ານ');
-        saveState(); hideModal(); return showToast(`ເພີ່ມ +${fmt(amt)} ເຂົ້າກອງກາງແລ້ວ`);
+        saveState();
+        forceCloseModal();
+        showToast(`ເພີ່ມ +${fmt(amt)} ເຂົ້າກອງກາງແລ້ວ`);
+        return;
       }
       if (type === 'spendShop') {
         if (amt > state.shopReserveTotal) return showToast('ຍອດກອງກາງຮ້ານບໍ່ພໍ');
         state.shopReserveTotal -= amt; addLedgerLog('shop_out', amt, note || 'ໃຊ້ຈ່າຍກອງກາງຮ້ານ');
-        saveState(); hideModal(); return showToast(`ຫັກ ${fmt(amt)} ຈາກກອງກາງແລ້ວ`);
+        saveState();
+        forceCloseModal();
+        showToast(`ຫັກ ${fmt(amt)} ຈາກກອງກາງແລ້ວ`);
+        return;
       }
       if (type === 'recoverRoi') {
         state.personalCapitalRecovered = (Number(state.personalCapitalRecovered) || 0) + amt;
         addLedgerLog('roi_in', amt, note || 'ຖອນທຶນຄືນ');
-        saveState(); hideModal(); return showToast(`ບັນທຶກຄືນທຶນ +${fmt(amt)} ແລ້ວ`);
+        saveState();
+        forceCloseModal();
+        showToast(`ບັນທຶກຄືນທຶນ +${fmt(amt)} ແລ້ວ`);
+        return;
       }
     }
 
