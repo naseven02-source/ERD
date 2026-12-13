@@ -45,7 +45,6 @@
     }
     .sub { color: var(--muted); font-size: 0.84rem; }
 
-    /* 6-Card KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -82,7 +81,6 @@
     .progress-fill-gold { height: 100%; background: var(--gold); border-radius: 999px; transition: width 0.25s ease; }
     .progress-fill-green { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
 
-    /* Navigation Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -230,7 +228,7 @@
     }
     .mult-btn.active { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
 
-    .period-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .period-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .period-btn {
       background: var(--card-2);
       color: var(--muted);
@@ -238,7 +236,17 @@
       padding: 8px;
       font-size: 0.82rem;
     }
-    .period-btn.active { background: rgba(56, 189, 248, 0.2); color: var(--blue); border-color: var(--blue); }
+    .period-btn.active { background: rgba(56, 189, 248, 0.22); color: var(--blue); border-color: var(--blue); }
+
+    .period-info-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
 
     .preset-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
     .preset-chip {
@@ -305,14 +313,14 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.78);
+      background: rgba(5, 8, 18, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 120;
+      z-index: 999;
     }
-    .modal-backdrop.open { display: flex !important; }
+    .modal-backdrop.open { display: flex; }
     .modal-box {
       background: var(--card);
       border: 1px solid var(--gold);
@@ -320,7 +328,9 @@
       padding: 18px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      position: relative;
+      z-index: 1000;
     }
     .modal-title { font-weight: 700; font-size: 1.05rem; color: var(--gold); margin-bottom: 6px; }
     .modal-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
@@ -340,7 +350,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 150;
+      z-index: 1200;
       box-shadow: 0 8px 24px rgba(0,0,0,0.4);
       text-align: center;
       max-width: 90vw;
@@ -355,8 +365,8 @@
       <div class="title-row">
         <h1 onclick="handleSecretTitleTap()">ບັນທຶກຂາຍໄອດີ &amp; ບັນຊີຮ້ານ</h1>
         <div class="header-actions">
-          <button class="secret-dot" onclick="openBackupTab()">💾 ສຳຮອງ</button>
-          <button class="secret-dot" id="privacyBtn" onclick="togglePrivacyMode()">👁 ສະແດງ</button>
+          <button type="button" class="secret-dot" onclick="openBackupTab()">💾 ສຳຮອງ</button>
+          <button type="button" class="secret-dot" id="privacyBtn" onclick="togglePrivacyMode()">👁 ສະແດງ</button>
         </div>
       </div>
       <div class="sub">ໂຕເອງ • ໂສ້ຍ • ຈິດສຸດາ • ສະຫຼຸບ ອາທິດ/ເດືອນ ອໍໂຕ້ • ຮອງຮັບ JSON ເກົ່າ</div>
@@ -409,15 +419,15 @@
 
     <!-- 9 NAVIGATION TABS -->
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('stock', this)">ສະຕັອກ</button>
-      <button class="tab-btn" onclick="switchTab('sold', this)">ຂາຍແລ້ວ</button>
-      <button class="tab-btn" onclick="switchTab('split', this)">ແບ່ງກຳໄລ</button>
-      <button class="tab-btn" onclick="switchTab('fund', this)">ກອງກາງ</button>
-      <button class="tab-btn" onclick="switchTab('personal', this)">ໂຕເອງ</button>
-      <button class="tab-btn" onclick="switchTab('soy', this)">ໂສ້ຍ</button>
-      <button class="tab-btn" onclick="switchTab('chitsuda', this)">ຈິດສຸດາ</button>
-      <button class="tab-btn" onclick="switchTab('vault', this)">ເງິນເກັບ</button>
-      <button class="tab-btn" onclick="switchTab('backup', this)">ສຳຮອງ</button>
+      <button type="button" class="tab-btn active" onclick="switchTab('stock', this)">ສະຕັອກ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('sold', this)">ຂາຍແລ້ວ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('split', this)">ແບ່ງກຳໄລ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('fund', this)">ກອງກາງ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('personal', this)">ໂຕເອງ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('soy', this)">ໂສ້ຍ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('chitsuda', this)">ຈິດສຸດາ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('vault', this)">ເງິນເກັບ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('backup', this)">ສຳຮອງ</button>
     </div>
 
     <!-- TAB 1: STOCK -->
@@ -447,7 +457,7 @@
           <span>ກຳໄລ/ໜ່ວຍ: <b>0₭</b></span>
         </div>
         <div style="margin-top: 12px; display: flex; gap: 10px">
-          <button class="btn-gold" style="flex: 1" onclick="addStockItem()">+ ເພີ່ມເຂົ້າສະຕັອກ</button>
+          <button type="button" class="btn-gold" style="flex: 1" onclick="addStockItem()">+ ເພີ່ມເຂົ້າສະຕັອກ</button>
         </div>
       </div>
 
@@ -455,10 +465,10 @@
         <div class="card-title">
           <span>ລາຍການຄ້າງສະຕັອກ (ກົດ +/- ໄວ)</span>
           <div class="mult-group" id="multBar">
-            <button class="mult-btn active" onclick="setMult(1, this)">x1</button>
-            <button class="mult-btn" onclick="setMult(2, this)">x2</button>
-            <button class="mult-btn" onclick="setMult(3, this)">x3</button>
-            <button class="mult-btn" onclick="setMult(5, this)">x5</button>
+            <button type="button" class="mult-btn active" onclick="setMult(1, this)">x1</button>
+            <button type="button" class="mult-btn" onclick="setMult(2, this)">x2</button>
+            <button type="button" class="mult-btn" onclick="setMult(3, this)">x3</button>
+            <button type="button" class="mult-btn" onclick="setMult(5, this)">x5</button>
           </div>
         </div>
         <div id="stockList"></div>
@@ -482,19 +492,23 @@
         <div class="card-title">ສະຫຼຸບ &amp; ແບ່ງກຳໄລອໍໂຕ້ (ອາທິດ / ເດືອນ)</div>
 
         <div class="period-bar">
-          <button class="period-btn active" id="pBtnOpen" onclick="setPeriodMode('open')">ຍັງບໍ່ປິດຍອດ</button>
-          <button class="period-btn" id="pBtnWeek" onclick="setPeriodMode('week')">ອາທິດນີ້ (7 ວັນ)</button>
-          <button class="period-btn" id="pBtnMonth" onclick="setPeriodMode('month')">ເດືອນນີ້</button>
+          <button type="button" class="period-btn active" id="pBtnOpen" onclick="setPeriodMode('open')">ຍັງບໍ່ປິດຍອດ</button>
+          <button type="button" class="period-btn" id="pBtnWeek" onclick="setPeriodMode('week')">ອາທິດນີ້ (7 ວັນ)</button>
+          <button type="button" class="period-btn" id="pBtnMonth" onclick="setPeriodMode('month')">ເດືອນນີ້</button>
         </div>
 
-        <label for="splitBaseInput">ຍອດກຳໄລທີ່ຈະແບ່ງ (₭) — ດຶງອໍໂຕ້ຕາມຊ່ວງເວລາ (ປັບເອງໄດ້)</label>
+        <div class="period-info-box" id="periodInfoText">
+          <b>ຍັງບໍ່ປິດຍອດ:</b> ລວມກຳໄລຈາກບິນທີ່ຂາຍໄປແລ້ວແຕ່ຍັງບໍ່ໄດ້ປິດຍອດ — ກົດເບິ່ງໄດ້ທຸກມື້ ບໍ່ຕ້ອງລໍທ້າຍອາທິດຫຼືທ້າຍເດືອນ.
+        </div>
+
+        <label for="splitBaseInput">ຍອດກຳໄລທີ່ຈະແບ່ງ (₭) — ດຶງອໍໂຕ້ຕາມຊ່ວງເວລາ (ພິມປັບເອງໄດ້)</label>
         <input id="splitBaseInput" type="number" oninput="renderSplit()" style="margin-bottom: 8px" />
 
         <div class="preset-bar">
           <span style="font-size: 0.8rem; color: var(--muted); align-self: center">ຫັກຮ້ານດ່ວນ:</span>
-          <button class="preset-chip" onclick="updateShopFixed(28000)">28,000₭</button>
-          <button class="preset-chip" onclick="updateShopFixed(35000)">35,000₭</button>
-          <button class="preset-chip" onclick="updateShopFixed(50000)">50,000₭</button>
+          <button type="button" class="preset-chip" onclick="updateShopFixed(28000)">28,000₭</button>
+          <button type="button" class="preset-chip" onclick="updateShopFixed(35000)">35,000₭</button>
+          <button type="button" class="preset-chip" onclick="updateShopFixed(50000)">50,000₭</button>
         </div>
 
         <div class="warn-box" id="lowProfitWarn">
@@ -505,12 +519,12 @@
         <div id="splitSummaryBar" class="preview-box" style="margin-top: 10px"></div>
 
         <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
-          <button class="btn-green" onclick="commitAutoClose()">
+          <button type="button" class="btn-green" onclick="commitAutoClose()">
             ⚡ ປິດຍອດອໍໂຕ້ (ໂອນກອງກາງ + ໂຕເອງ + ໂສ້ຍ + ຈິດສຸດາ)
           </button>
           <div style="display: flex; gap: 8px; flex-wrap: wrap">
-            <button class="btn-gold" style="flex: 1" onclick="copySummary()">Copy ສະຫຼຸບຍອດ</button>
-            <button class="btn-ghost" onclick="resetSplitDefault()">ຣີເຊັດ % ເລີ່ມຕົ້ນ</button>
+            <button type="button" class="btn-gold" style="flex: 1" onclick="copySummary()">Copy ສະຫຼຸບຍອດ</button>
+            <button type="button" class="btn-ghost" onclick="resetSplitDefault()">ຣີເຊັດ % ເລີ່ມຕົ້ນ</button>
           </div>
         </div>
       </div>
@@ -531,12 +545,12 @@
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px">
-          <button class="btn-gold btn-sm" style="flex: 1" onclick="openFundModal('addShop')">+ ເພີ່ມເຂົ້າກອງກາງ</button>
-          <button class="btn-red btn-sm" style="flex: 1" onclick="quickPayRent()">- 110,000₭ ຈ່າຍຄ່າເຊົ່າ</button>
+          <button type="button" class="btn-gold btn-sm" style="flex: 1" onclick="openFundModal('addShop')">+ ເພີ່ມເຂົ້າກອງກາງ</button>
+          <button type="button" class="btn-red btn-sm" style="flex: 1" onclick="quickPayRent()">- 110,000₭ ຈ່າຍຄ່າເຊົ່າ</button>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <button class="btn-ghost btn-sm" style="flex: 1" onclick="openFundModal('spendShop')">- ຖອນກອງກາງໃຊ້ຈ່າຍ</button>
-          <button class="btn-blue btn-sm" onclick="openFundModal('editShopExact')">ແກ້ຍອດກອງກາງໂດຍກົງ</button>
+          <button type="button" class="btn-ghost btn-sm" style="flex: 1" onclick="openFundModal('spendShop')">- ຖອນກອງກາງໃຊ້ຈ່າຍ</button>
+          <button type="button" class="btn-blue btn-sm" onclick="openFundModal('editShopExact')">ແກ້ຍອດກອງກາງໂດຍກົງ</button>
         </div>
       </div>
 
@@ -553,17 +567,17 @@
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px">
-          <button class="btn-green btn-sm" style="flex: 1" onclick="openFundModal('recoverRoi')">+ ບັນທຶກຖອນທຶນຄືນ</button>
-          <button class="btn-blue btn-sm" onclick="openFundModal('editInitialCap')">ແກ້ທຶນຕັ້ງຕົ້ນ</button>
-          <button class="btn-ghost btn-sm" onclick="openFundModal('editRecoveredExact')">ແກ້ຍອດຖອນຄືນແລ້ວ</button>
+          <button type="button" class="btn-green btn-sm" style="flex: 1" onclick="openFundModal('recoverRoi')">+ ບັນທຶກຖອນທຶນຄືນ</button>
+          <button type="button" class="btn-blue btn-sm" onclick="openFundModal('editInitialCap')">ແກ້ທຶນຕັ້ງຕົ້ນ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="openFundModal('editRecoveredExact')">ແກ້ຍອດຖອນຄືນແລ້ວ</button>
         </div>
-        <button class="btn-red btn-sm" style="width: 100%" onclick="openConfirmResetFund()">ຣີເຊັດສ່ວນກອງກາງ &amp; ຄືນທຶນເປັນ 0₭</button>
+        <button type="button" class="btn-red btn-sm" style="width: 100%" onclick="openConfirmResetFund()">ຣີເຊັດສ່ວນກອງກາງ &amp; ຄືນທຶນເປັນ 0₭</button>
       </div>
 
       <div class="card">
         <div class="card-title">
           <span>ປະຫວັດກອງກາງ &amp; ຄືນທຶນ</span>
-          <button class="btn-ghost btn-sm" onclick="undoLastShopLedger()">↩ ຍ້ອນຄືນລາຍການຫຼ້າສຸດ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="undoLastShopLedger()">↩ ຍ້ອນຄືນລາຍການຫຼ້າສຸດ</button>
         </div>
         <div id="ledgerList"></div>
       </div>
@@ -588,16 +602,16 @@
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
-          <button class="btn-gold btn-sm" onclick="openMemberModal('me', 'addCap')">+ ເພີ່ມທຶນ</button>
-          <button class="btn-blue btn-sm" onclick="openMemberModal('me', 'addRec')">+ ບັນທຶກຄືນທຶນ</button>
-          <button class="btn-green btn-sm" onclick="openMemberModal('me', 'addProfit')">+ ບັນທຶກກຳໄລ</button>
-          <button class="btn-ghost btn-sm" onclick="openMemberEditModal('me')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
+          <button type="button" class="btn-gold btn-sm" onclick="openMemberModal('me', 'addCap')">+ ເພີ່ມທຶນ</button>
+          <button type="button" class="btn-blue btn-sm" onclick="openMemberModal('me', 'addRec')">+ ບັນທຶກຄືນທຶນ</button>
+          <button type="button" class="btn-green btn-sm" onclick="openMemberModal('me', 'addProfit')">+ ບັນທຶກກຳໄລ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="openMemberEditModal('me')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <button class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('me')">Copy ສະຫຼຸບໂຕເອງ</button>
-          <button class="btn-ghost btn-sm" onclick="undoMemberLog('me')">↩ ຍ້ອນຄືນ</button>
-          <button class="btn-red btn-sm" onclick="resetMember('me')">ລ້າງເປັນ 0</button>
+          <button type="button" class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('me')">Copy ສະຫຼຸບໂຕເອງ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="undoMemberLog('me')">↩ ຍ້ອນຄືນ</button>
+          <button type="button" class="btn-red btn-sm" onclick="resetMember('me')">ລ້າງເປັນ 0</button>
         </div>
       </div>
 
@@ -625,16 +639,16 @@
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
-          <button class="btn-gold btn-sm" onclick="openMemberModal('soy', 'addCap')">+ ໂສ້ຍ ລົງທຶນເພີ່ມ</button>
-          <button class="btn-blue btn-sm" onclick="openMemberModal('soy', 'addRec')">+ ຄືນທຶນໃຫ້ ໂສ້ຍ</button>
-          <button class="btn-green btn-sm" onclick="openMemberModal('soy', 'addProfit')">+ ບັນທຶກກຳໄລ ໂສ້ຍ</button>
-          <button class="btn-ghost btn-sm" onclick="openMemberEditModal('soy')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
+          <button type="button" class="btn-gold btn-sm" onclick="openMemberModal('soy', 'addCap')">+ ໂສ້ຍ ລົງທຶນເພີ່ມ</button>
+          <button type="button" class="btn-blue btn-sm" onclick="openMemberModal('soy', 'addRec')">+ ຄືນທຶນໃຫ້ ໂສ້ຍ</button>
+          <button type="button" class="btn-green btn-sm" onclick="openMemberModal('soy', 'addProfit')">+ ບັນທຶກກຳໄລ ໂສ້ຍ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="openMemberEditModal('soy')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <button class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('soy')">Copy ສະຫຼຸບ ໂສ້ຍ</button>
-          <button class="btn-ghost btn-sm" onclick="undoMemberLog('soy')">↩ ຍ້ອນຄືນ</button>
-          <button class="btn-red btn-sm" onclick="resetMember('soy')">ລ້າງເປັນ 0</button>
+          <button type="button" class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('soy')">Copy ສະຫຼຸບ ໂສ້ຍ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="undoMemberLog('soy')">↩ ຍ້ອນຄືນ</button>
+          <button type="button" class="btn-red btn-sm" onclick="resetMember('soy')">ລ້າງເປັນ 0</button>
         </div>
       </div>
 
@@ -662,16 +676,16 @@
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
-          <button class="btn-gold btn-sm" onclick="openMemberModal('chitsuda', 'addCap')">+ ຈິດສຸດາ ລົງທຶນເພີ່ມ</button>
-          <button class="btn-blue btn-sm" onclick="openMemberModal('chitsuda', 'addRec')">+ ຄືນທຶນໃຫ້ ຈິດສຸດາ</button>
-          <button class="btn-green btn-sm" onclick="openMemberModal('chitsuda', 'addProfit')">+ ບັນທຶກກຳໄລ ຈິດສຸດາ</button>
-          <button class="btn-ghost btn-sm" onclick="openMemberEditModal('chitsuda')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
+          <button type="button" class="btn-gold btn-sm" onclick="openMemberModal('chitsuda', 'addCap')">+ ຈິດສຸດາ ລົງທຶນເພີ່ມ</button>
+          <button type="button" class="btn-blue btn-sm" onclick="openMemberModal('chitsuda', 'addRec')">+ ຄືນທຶນໃຫ້ ຈິດສຸດາ</button>
+          <button type="button" class="btn-green btn-sm" onclick="openMemberModal('chitsuda', 'addProfit')">+ ບັນທຶກກຳໄລ ຈິດສຸດາ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="openMemberEditModal('chitsuda')">✎ ແກ້ຕົວເລກໂດຍກົງ</button>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
-          <button class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('chitsuda')">Copy ສະຫຼຸບ ຈິດສຸດາ</button>
-          <button class="btn-ghost btn-sm" onclick="undoMemberLog('chitsuda')">↩ ຍ້ອນຄືນ</button>
-          <button class="btn-red btn-sm" onclick="resetMember('chitsuda')">ລ້າງເປັນ 0</button>
+          <button type="button" class="btn-gold btn-sm" style="flex: 1" onclick="copyMemberSummary('chitsuda')">Copy ສະຫຼຸບ ຈິດສຸດາ</button>
+          <button type="button" class="btn-ghost btn-sm" onclick="undoMemberLog('chitsuda')">↩ ຍ້ອນຄືນ</button>
+          <button type="button" class="btn-red btn-sm" onclick="resetMember('chitsuda')">ລ້າງເປັນ 0</button>
         </div>
       </div>
 
@@ -732,7 +746,7 @@
           </div>
         </div>
 
-        <button class="btn-gold" style="width: 100%; margin-top: 12px;" onclick="addVaultEntry()">
+        <button type="button" class="btn-gold" style="width: 100%; margin-top: 12px;" onclick="addVaultEntry()">
           + ບັນທຶກລາຍການເງິນເກັບ / ລາຍຈ່າຍ
         </button>
       </div>
@@ -740,7 +754,7 @@
       <div class="card">
         <div class="card-title">
           <span>ປະຫວັດເງິນເກັບ &amp; ລາຍຈ່າຍ</span>
-          <button class="btn-red btn-sm" onclick="clearVaultLogs()">ລ້າງປະຫວັດເງິນເກັບ</button>
+          <button type="button" class="btn-red btn-sm" onclick="clearVaultLogs()">ລ້າງປະຫວັດເງິນເກັບ</button>
         </div>
         <div id="vaultList"></div>
       </div>
@@ -757,11 +771,11 @@
           ກົດ <b>Export</b> ເພື່ອສ້າງ JSON ປັດຈຸບັນ, ກົດ <b>Copy JSON</b> ຫຼື <b>ໂຫຼດໄຟລ໌ .json</b> ເກັບໄວ້. ຖ້າຈະກູ້ຄືນ ໃຫ້ວາງ JSON ລົງໃນກ່ອງແລ້ວກົດ <b>Import</b>.
         </div>
         <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap">
-          <button class="btn-gold btn-sm" onclick="exportData()">Export ຂໍ້ມູນ</button>
-          <button class="btn-blue btn-sm" onclick="copyBackupJson()">Copy JSON</button>
-          <button class="btn-purple btn-sm" onclick="downloadBackupFile()">ໂຫຼດໄຟລ໌ .json</button>
-          <button class="btn-green btn-sm" onclick="importData()">Import ຂໍ້ມູນ</button>
-          <button class="btn-red btn-sm" onclick="openConfirmClear()">ລຶບທັງໝົດ</button>
+          <button type="button" class="btn-gold btn-sm" onclick="exportData()">Export ຂໍ້ມູນ</button>
+          <button type="button" class="btn-blue btn-sm" onclick="copyBackupJson()">Copy JSON</button>
+          <button type="button" class="btn-purple btn-sm" onclick="downloadBackupFile()">ໂຫຼດໄຟລ໌ .json</button>
+          <button type="button" class="btn-green btn-sm" onclick="importData()">Import ຂໍ້ມູນ</button>
+          <button type="button" class="btn-red btn-sm" onclick="openConfirmClear()">ລຶບທັງໝົດ</button>
         </div>
         <textarea id="backupBox" rows="8" placeholder="ກົດ Export ເພື່ອສ້າງ JSON ຫຼື ວາງ JSON ທີ່ສຳຮອງໄວ້ແລ້ວກົດ Import..."></textarea>
       </div>
@@ -773,32 +787,34 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-title" id="modalTitle">ຫົວຂໍ້</div>
       <div class="modal-desc" id="modalDesc">ລາຍລະອຽດ</div>
-      <div id="modalInputArea">
-        <label for="modalAmountInput" id="modalAmountLabel">ຈຳນວນເງິນ (₭)</label>
-        <input id="modalAmountInput" type="number" min="0" placeholder="0" />
-        <div id="modalNoteWrap" style="margin-top: 10px">
-          <label for="modalNoteInput">ໝາຍເຫດ (ເຊັ່ນ: ໄອດີໃດ, ລົງທຶນຊຸດໃດ)</label>
-          <input id="modalNoteInput" placeholder="ເຊັ່ນ: ໄອດີ 2 ຜົນແດງ..." />
+      <form id="modalForm" onsubmit="handleModalFormSubmit(event)">
+        <div id="modalInputArea">
+          <label for="modalAmountInput" id="modalAmountLabel">ຈຳນວນເງິນ (₭)</label>
+          <input id="modalAmountInput" type="number" min="0" step="any" placeholder="0" />
+          <div id="modalNoteWrap" style="margin-top: 10px">
+            <label for="modalNoteInput">ໝາຍເຫດ (ເຊັ່ນ: ໄອດີໃດ, ລົງທຶນຊຸດໃດ)</label>
+            <input id="modalNoteInput" placeholder="ເຊັ່ນ: ໄອດີ 2 ຜົນແດງ..." />
+          </div>
         </div>
-      </div>
-      <div id="modalEditAllArea" style="display: none">
-        <div style="margin-bottom: 8px">
-          <label for="editCap">1. ທຶນ (₭)</label>
-          <input id="editCap" type="number" min="0" placeholder="0" />
+        <div id="modalEditAllArea" style="display: none">
+          <div style="margin-bottom: 8px">
+            <label for="editCap">1. ທຶນ (₭)</label>
+            <input id="editCap" type="number" min="0" step="any" placeholder="0" />
+          </div>
+          <div style="margin-bottom: 8px">
+            <label for="editRec">2. ຄືນທຶນແລ້ວ (₭)</label>
+            <input id="editRec" type="number" min="0" step="any" placeholder="0" />
+          </div>
+          <div>
+            <label for="editProfit">3. ກຳໄລສະສົມ (₭)</label>
+            <input id="editProfit" type="number" min="0" step="any" placeholder="0" />
+          </div>
         </div>
-        <div style="margin-bottom: 8px">
-          <label for="editRec">2. ຄືນທຶນແລ້ວ (₭)</label>
-          <input id="editRec" type="number" min="0" placeholder="0" />
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" style="flex: 1" onclick="hideModal()">ຍົກເລີກ</button>
+          <button type="submit" class="btn-gold" id="modalConfirmBtn" style="flex: 1">ຢືນຢັນ</button>
         </div>
-        <div>
-          <label for="editProfit">3. ກຳໄລສະສົມ (₭)</label>
-          <input id="editProfit" type="number" min="0" placeholder="0" />
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button class="btn-ghost" style="flex: 1" onclick="hideModal()">ຍົກເລີກ</button>
-        <button class="btn-gold" id="modalConfirmBtn" style="flex: 1" onclick="submitModal()">ຢືນຢັນ</button>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -913,7 +929,9 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
       renderAll();
     }
 
@@ -953,9 +971,11 @@
     }
 
     function switchTab(name, btn) {
+      hideModal();
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('panel-' + name).classList.add('active');
+      const panel = document.getElementById('panel-' + name);
+      if (panel) panel.classList.add('active');
       if (btn) btn.classList.add('active');
       if (name === 'split') syncSplitBaseByPeriod();
       else renderAll();
@@ -1038,6 +1058,11 @@
       showToast(`ຍ້ອນຄືນ "${s.name}" ×${s.qty} ກັບສະຕັອກແລ້ວ`);
     }
 
+    function openModalShell() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('open');
+    }
+
     function openEditPriceModal(id) {
       const item = state.stock.find(x => x.id === id);
       if (!item) return;
@@ -1051,7 +1076,8 @@
       document.getElementById('modalNoteWrap').style.display = 'none';
       document.getElementById('modalConfirmBtn').className = 'btn-gold';
       document.getElementById('modalConfirmBtn').textContent = 'ບັນທຶກລາຄາ';
-      document.getElementById('modalBackdrop').classList.add('open');
+      openModalShell();
+      setTimeout(() => document.getElementById('modalAmountInput').focus(), 60);
     }
 
     function deleteStock(id) {
@@ -1090,6 +1116,18 @@
       return getSoldSummary().profit;
     }
 
+    function updatePeriodInfoText(mode) {
+      const box = document.getElementById('periodInfoText');
+      if (!box) return;
+      if (mode === 'open') {
+        box.innerHTML = '<b>ຍັງບໍ່ປິດຍອດ:</b> ລວມກຳໄລຈາກບິນທີ່ຂາຍໄປແລ້ວແຕ່ຍັງບໍ່ໄດ້ປິດຍອດ — ກົດເບິ່ງໄດ້ທຸກມື້ ບໍ່ຕ້ອງລໍທ້າຍອາທິດຫຼືທ້າຍເດືອນ.';
+      } else if (mode === 'week') {
+        box.innerHTML = '<b>ອາທິດນີ້ (7 ວັນຫຼ້າສຸດ):</b> ຄິດໄລ່ອໍໂຕ້ຈາກວັນທີບິນໃນ 7 ມື້ຜ່ານມາ — ກົດເບິ່ງໄດ້ທຸກເມື່ອໂດຍບໍ່ຕ້ອງເດົາວ່າແມ່ນທ້າຍອາທິດຫຼືບໍ່.';
+      } else {
+        box.innerHTML = '<b>ເດືອນນີ້:</b> ຄິດໄລ່ອໍໂຕ້ຈາກບິນທັງໝົດໃນເດືອນປັດຈຸບັນ — ກົດເບິ່ງໄດ້ທຸກມື້ເພື່ອກຽມຄ່າເຊົ່າ 110,000₭ ແລະ ແບ່ງຍອດ.';
+      }
+    }
+
     function setPeriodMode(mode) {
       periodMode = mode;
       syncSplitBaseByPeriod();
@@ -1099,6 +1137,7 @@
       document.getElementById('pBtnOpen').classList.toggle('active', periodMode === 'open');
       document.getElementById('pBtnWeek').classList.toggle('active', periodMode === 'week');
       document.getElementById('pBtnMonth').classList.toggle('active', periodMode === 'month');
+      updatePeriodInfoText(periodMode);
       document.getElementById('splitBaseInput').value = Math.round(getPeriodProfit(periodMode));
       renderSplit();
     }
@@ -1154,12 +1193,12 @@
                     ລາຄາຂາຍ: ${x.sellPrice > 0 ? `<span class="money-val">${fmt(x.sellPrice)}</span> (ກຳໄລ <span class="money-val">${fmt(unitProfit)}</span>/ໜ່ວຍ)` : '<span style="color:var(--muted)">ຍັງບໍ່ໄດ້ຕັ້ງລາຄາຂາຍ</span>'}
                   </div>
                 </div>
-                <button class="btn-red btn-sm" onclick="deleteStock(${x.id})">ລຶບ</button>
+                <button type="button" class="btn-red btn-sm" onclick="deleteStock(${x.id})">ລຶບ</button>
               </div>
               <div class="quick-bar">
-                <button class="btn-ghost btn-sm" onclick="adjustStock(${x.id}, 1)">+ ຄ້າງ</button>
-                <button class="btn-green btn-sm" onclick="adjustStock(${x.id}, -1)">- ຂາຍອອກ</button>
-                <button class="btn-ghost btn-sm" onclick="openEditPriceModal(${x.id})">ຕັ້ງລາຄາຂາຍ</button>
+                <button type="button" class="btn-ghost btn-sm" onclick="adjustStock(${x.id}, 1)">+ ຄ້າງ</button>
+                <button type="button" class="btn-green btn-sm" onclick="adjustStock(${x.id}, -1)">- ຂາຍອອກ</button>
+                <button type="button" class="btn-ghost btn-sm" onclick="openEditPriceModal(${x.id})">ຕັ້ງລາຄາຂາຍ</button>
               </div>
             </div>
           `;
@@ -1184,8 +1223,8 @@
                   </div>
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button class="btn-ghost btn-sm" onclick="returnSoldToStock(${s.id})">↩ ຍ້ອນຄືນ</button>
-                  <button class="btn-red btn-sm" onclick="deleteSold(${s.id})">ລຶບ</button>
+                  <button type="button" class="btn-ghost btn-sm" onclick="returnSoldToStock(${s.id})">↩ ຍ້ອນຄືນ</button>
+                  <button type="button" class="btn-red btn-sm" onclick="deleteSold(${s.id})">ລຶບ</button>
                 </div>
               </div>
             </div>
@@ -1371,7 +1410,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <b class="${colorClass} money-val">${sign}${fmt(log.amount)}</b>
-                <button class="btn-red btn-sm" style="padding:5px 9px;" onclick="undoLedgerLog(${log.id})">${canUndo ? 'ຍ້ອນຄືນ' : 'ລຶບ'}</button>
+                <button type="button" class="btn-red btn-sm" style="padding:5px 9px;" onclick="undoLedgerLog(${log.id})">${canUndo ? 'ຍ້ອນຄືນ' : 'ລຶບ'}</button>
               </div>
             </div>
           `;
@@ -1407,7 +1446,7 @@
 
       if (type === 'addShop') {
         titleEl.textContent = 'ເພີ່ມເງິນເຂົ້າກອງກາງຮ້ານ';
-        descEl.textContent = 'ບັນທຶກເງິນສະສົມເຂົ້າກອງກາງຮ້ານ';
+        descEl.textContent = 'ບັນທຶກເງິນສະສົມເຂົ້າກອງກາງຮ້ານ (ໄວ້ຈ່າຍຄ່າເຊົ່າ 110,000₭ / ທຶນຮ້ານ)';
         amtLabel.textContent = 'ຈຳນວນເງິນທີ່ເພີ່ມ (₭)';
         confirmBtn.className = 'btn-gold'; confirmBtn.textContent = 'ເພີ່ມເຂົ້າກອງກາງ';
       } else if (type === 'spendShop') {
@@ -1442,8 +1481,8 @@
         noteWrap.style.display = 'none';
         confirmBtn.className = 'btn-green'; confirmBtn.textContent = 'ບັນທຶກຍອດໃໝ່';
       }
-      document.getElementById('modalBackdrop').classList.add('open');
-      setTimeout(() => amtInput.focus(), 50);
+      openModalShell();
+      setTimeout(() => amtInput.focus(), 60);
     }
 
     function openConfirmResetFund() {
@@ -1454,7 +1493,7 @@
       document.getElementById('modalEditAllArea').style.display = 'none';
       document.getElementById('modalConfirmBtn').className = 'btn-red';
       document.getElementById('modalConfirmBtn').textContent = 'ຣີເຊັດເປັນ 0₭';
-      document.getElementById('modalBackdrop').classList.add('open');
+      openModalShell();
     }
 
     function getMemberTitle(key) {
@@ -1495,7 +1534,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <b class="${colorClass} money-val">${valText}</b>
-                <button class="btn-red btn-sm" style="padding:5px 9px;" onclick="undoMemberLogItem('${key}', ${log.id})">${canUndo ? 'ຍ້ອນຄືນ' : 'ລຶບ'}</button>
+                <button type="button" class="btn-red btn-sm" style="padding:5px 9px;" onclick="undoMemberLogItem('${key}', ${log.id})">${canUndo ? 'ຍ້ອນຄືນ' : 'ລຶບ'}</button>
               </div>
             </div>
           `;
@@ -1567,8 +1606,8 @@
         document.getElementById('modalAmountLabel').textContent = 'ຈຳນວນກຳໄລ (₭)';
         confirmBtn.className = 'btn-green'; confirmBtn.textContent = 'ບັນທຶກກຳໄລ';
       }
-      document.getElementById('modalBackdrop').classList.add('open');
-      setTimeout(() => amtInput.focus(), 50);
+      openModalShell();
+      setTimeout(() => amtInput.focus(), 60);
     }
 
     function openMemberEditModal(key) {
@@ -1584,7 +1623,8 @@
       document.getElementById('editProfit').value = m.profit;
       document.getElementById('modalConfirmBtn').className = 'btn-gold';
       document.getElementById('modalConfirmBtn').textContent = 'ບັນທຶກທັງໝົດ';
-      document.getElementById('modalBackdrop').classList.add('open');
+      openModalShell();
+      setTimeout(() => document.getElementById('editCap').focus(), 60);
     }
 
     function copyMemberSummary(key) {
@@ -1672,7 +1712,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <b class="${isIn ? 'green' : 'red'} money-val">${isIn ? '+' : '-'}${fmt(item.amount)}</b>
-                <button class="btn-red btn-sm" style="padding:5px 9px;" onclick="deleteVaultEntry(${item.id})">ລຶບ</button>
+                <button type="button" class="btn-red btn-sm" style="padding:5px 9px;" onclick="deleteVaultEntry(${item.id})">ລຶບ</button>
               </div>
             </div>
           `;
@@ -1683,16 +1723,17 @@
     function openConfirmClear() {
       activeModalContext = { type: 'clearAll' };
       document.getElementById('modalTitle').textContent = 'ຢືນຢັນລຶບຂໍ້ມູນທັງໝົດ?';
-      document.getElementById('modalDesc').textContent = 'ຂໍ້ມູນທຸກໜ້າຈະຖືກລ້າງເປັນ 0 ທັງໝົດ.';
+      document.getElementById('modalDesc').textContent = 'ກົດ "ລຶບທັງໝົດ" ຂໍ້ມູນທຸກໜ້າຈະຖືກລ້າງເປັນ 0₭ ທັນທີ.';
       document.getElementById('modalInputArea').style.display = 'none';
       document.getElementById('modalEditAllArea').style.display = 'none';
       document.getElementById('modalConfirmBtn').className = 'btn-red';
       document.getElementById('modalConfirmBtn').textContent = 'ລຶບທັງໝົດ';
-      document.getElementById('modalBackdrop').classList.add('open');
+      openModalShell();
     }
 
     function hideModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
+      const backdrop = document.getElementById('modalBackdrop');
+      if (backdrop) backdrop.classList.remove('open');
       activeModalContext = null;
     }
 
@@ -1700,8 +1741,16 @@
       if (e.target === document.getElementById('modalBackdrop')) hideModal();
     }
 
+    function handleModalFormSubmit(e) {
+      if (e) e.preventDefault();
+      submitModal();
+    }
+
     function submitModal() {
-      if (!activeModalContext) return;
+      if (!activeModalContext) {
+        hideModal();
+        return;
+      }
       const { type, id, key } = activeModalContext;
       const amt = Math.max(0, Number(document.getElementById('modalAmountInput').value) || 0);
       const note = document.getElementById('modalNoteInput').value.trim();
@@ -1736,7 +1785,17 @@
       }
 
       if (type === 'clearAll') {
-        state = defaultState(); saveState(); hideModal(); return showToast('ລຶບຂໍ້ມູນທັງໝົດແລ້ວ');
+        state = defaultState();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem('id_shop_tracker_clean_v1');
+          localStorage.removeItem('id_shop_tracker_clean_v2');
+        } catch (e) {}
+        document.getElementById('splitBaseInput').value = '0';
+        document.getElementById('backupBox').value = '';
+        saveState();
+        hideModal();
+        return showToast('ລຶບຂໍ້ມູນທັງໝົດເປັນ 0₭ ແລ້ວ');
       }
       if (type === 'resetFund') {
         state.shopReserveTotal = 0; state.personalCapitalTotal = 0; state.personalCapitalRecovered = 0; state.ledgerLogs = [];
